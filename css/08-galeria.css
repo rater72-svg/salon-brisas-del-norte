@@ -1,0 +1,28 @@
+/* =========================================================
+   8. GALERÍA + LIGHTBOX
+   ========================================================= */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:var(--header-h);background:var(--white);padding:12px 0;z-index:5}
+.filter{border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.2s}
+.filter:hover{background:var(--ice)}
+.filter[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:var(--white)}
+.filter .count{opacity:.8;font-weight:500;margin-left:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.g-item{border:0;padding:0;background:var(--pastel);border-radius:var(--radius);overflow:hidden;position:relative;text-align:left;aspect-ratio:4/3;
+  animation:fadeIn .4s var(--ease)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.g-item:hover img{transform:scale(1.06)}
+.g-item .g-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:var(--white);font-weight:700;font-size:.92rem;
+  background:linear-gradient(180deg,transparent,rgba(20,36,58,.82))}
+.g-item .g-tag{position:absolute;top:12px;left:12px;background:var(--white);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,36,58,.94);display:none;flex-direction:column}
+.lightbox.open{display:flex;animation:fadeIn .3s}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:var(--white)}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:var(--white);display:grid;place-items:center;transition:.2s}
+.lb-btn:hover{background:var(--slate);border-color:var(--slate)}
+.lb-btn svg{width:22px;height:22px}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;min-height:0}
+.lb-figure{margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-height:100%;min-width:0}
+.lb-figure img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb-figure figcaption{color:var(--white);text-align:center;margin-top:16px;max-width:680px}
+.lb-figure figcaption b{display:block;font-size:1.1rem}
+.lb-figure figcaption span{color:var(--ice)}

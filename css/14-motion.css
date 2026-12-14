@@ -1,0 +1,32 @@
+/* =========================================================
+   14. MOTION GRAPHICS (Anime.js): intro de portada y montañas SVG
+   ========================================================= */
+.intro-lock{overflow:hidden}
+.intro-on body > *:not(#intro){visibility:hidden}
+.intro{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,var(--white) 0%,var(--ice) 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.intro-inner{position:relative;z-index:2;text-align:center;padding:0 24px;margin-top:-6vh}
+.intro-img{display:block;width:min(340px,72vw);height:auto;margin:0 auto;opacity:0}
+.intro-kicker{margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);opacity:0}
+.intro-ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh;z-index:1}
+.intro-ridges path{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linejoin:round;opacity:.9}
+.intro-ridges path:nth-child(2){stroke:var(--steel)}
+.intro-ridges path:nth-child(3){stroke:var(--sky)}
+.intro-skip{position:absolute;right:24px;bottom:24px;z-index:3;background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem}
+.intro-skip:hover{background:var(--ink);color:var(--white)}
+.intro svg path.pre{stroke-dasharray:3000;stroke-dashoffset:3000}
+
+/* Franjas de cordillera: 3 capas con parallax + línea de cresta que se dibuja */
+.ridge{position:relative;height:clamp(80px,11vw,160px);background:var(--ridge-bg,var(--white));overflow:hidden;margin-bottom:-1px}
+.ridge svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
+.ridge .r-line{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linejoin:round}
+.ridge-light{--ridge-bg:var(--ice)}
+.ridge-light .l1{fill:var(--pastel)}
+.ridge-light .l2{fill:var(--sky);opacity:.55}
+.ridge-light .l3{fill:var(--white)}
+.ridge-dark .l1{fill:var(--pastel)}
+.ridge-dark .l2{fill:var(--steel)}
+.ridge-dark .l3{fill:var(--slate)}
+.mg .ridge:not(.drawn) .r-layer{opacity:0}
+@media (prefers-reduced-motion:reduce){ .intro{display:none!important} .mg .ridge .r-layer{opacity:1!important} }

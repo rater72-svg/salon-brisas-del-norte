@@ -1,0 +1,28 @@
+/* =========================================================
+   3. HEADER STICKY + NAVEGACIÓN
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);height:var(--header-h)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink)}
+/* Logo "Cordillera en línea": trazo de montaña + ola de brisa, con BRISAS / DEL NORTE */
+/* Logo oficial: montaña con brisa (imagen) + BRISAS / DEL NORTE en los colores del logo */
+.logo-img{height:40px;width:auto;flex:none;display:block;transition:transform .5s var(--ease)}
+.logo:hover .logo-img{transform:translateY(-2px) rotate(-2deg)}
+.logo-word{display:flex;flex-direction:column;line-height:1}
+.logo-word b{font-weight:800;font-size:1.32rem;letter-spacing:.03em;color:var(--logo-main,#243959)}
+.logo-word small{font-weight:800;font-size:.68rem;letter-spacing:.24em;color:var(--logo-sub,#4F6685);margin-top:3px}
+.main-nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.main-nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);transition:background .2s,color .2s}
+.main-nav a:hover{background:var(--ice)}
+.main-nav a.active{background:var(--slate);color:var(--white)}
+.header-cta{display:flex;align-items:center;gap:10px}
+.header-cta .btn{padding:10px 18px;font-size:.92rem}
+.hamburger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--pastel);background:var(--white);
+  align-items:center;justify-content:center}
+.hamburger span,.hamburger span::before,.hamburger span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s var(--ease)}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0}
+.hamburger span::before{top:-6px}.hamburger span::after{top:6px}
+.hamburger[aria-expanded="true"] span{background:transparent}
+.hamburger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.hamburger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}

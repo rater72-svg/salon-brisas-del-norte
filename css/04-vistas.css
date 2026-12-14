@@ -1,0 +1,9 @@
+/* =========================================================
+   4. VISTAS SPA
+   ========================================================= */
+.view{display:none;animation:fadeIn .45s var(--ease)}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section{padding:56px 0}
+.section-tint{background:linear-gradient(180deg,var(--ice) 0%,rgba(173,208,255,.25) 100%)}
+.section-head{max-width:700px;margin-bottom:32px}

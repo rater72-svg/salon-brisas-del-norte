@@ -1,0 +1,51 @@
+/* =========================================================
+   6. QUIÉNES SOMOS
+   ========================================================= */
+.page-hero{position:relative;min-height:360px;display:flex;align-items:flex-end;overflow:hidden;background:var(--slate)}
+.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,58,.05) 0%,rgba(20,36,58,.78) 100%)}
+.page-hero .container{position:relative;z-index:1;color:var(--white);padding-top:80px;padding-bottom:40px;width:100%}
+.page-hero h1{color:var(--white);font-size:clamp(2.4rem,5vw,4rem)}
+.page-hero .t-serif em{color:var(--ice)}
+.page-hero p{max-width:640px;font-size:1.1rem;opacity:.95}
+.page-hero .eyebrow{background:var(--ice);color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rounded-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--pastel)}
+.rounded-img img{width:100%;height:420px;object-fit:cover}
+.mv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mv-card{border-radius:var(--radius);padding:28px;background:var(--white);border:1.5px solid var(--pastel)}
+.mv-card .icon-bubble{margin-bottom:14px}
+.events-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.event-type{background:var(--white);border-radius:var(--radius);padding:22px 16px;text-align:center;border:1.5px solid var(--pastel);transition:.25s var(--ease)}
+.event-type:hover{background:var(--ice);transform:translateY(-3px)}
+.event-type .icon-bubble{margin:0 auto 12px;background:var(--pastel)}
+.event-type h3{font-size:1rem;margin:0}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--pastel)}
+.timeline li{position:relative;padding:0 0 22px 24px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--slate);border:3px solid var(--white);box-shadow:0 0 0 2px var(--pastel)}
+.timeline b{display:block;color:var(--ink)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.number{background:var(--slate);color:var(--white);border-radius:var(--radius);padding:24px;text-align:center}
+.number b{display:block;font-size:2rem;font-weight:800}
+.number span{font-weight:600}
+
+/* Quienes Somos: fotos apiladas, columnas editoriales, fila de eventos */
+.stack-photos{position:relative;padding:0 0 70px 0}
+.sp-main{border-radius:4px;overflow:hidden;background:var(--pastel);margin-right:70px}
+.sp-main img{width:100%;height:460px;object-fit:cover}
+.sp-over{position:absolute;right:0;bottom:0;width:46%;height:260px;overflow:hidden;background:var(--pastel)}
+.sp-over img{width:100%;height:100%;object-fit:cover}
+.sp-note{position:absolute;left:0;bottom:20px;font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--ink-2)}
+.ed-cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.ed-cols article{padding:8px 36px}
+.ed-cols article+article{border-left:1px solid var(--sky)}
+.ed-cols article:first-child{padding-left:0}
+.ed-cols h3{font-size:1.7rem;margin:14px 0 10px}
+.events-row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--pastel);border-bottom:1px solid var(--pastel)}
+.events-row .event-type{padding:28px 12px;text-align:center;transition:background .25s}
+.events-row .event-type+.event-type{border-left:1px solid var(--pastel)}
+.events-row .event-type:hover{background:var(--ice)}
+.events-row svg{width:30px;height:30px;color:var(--slate);margin:0 auto 10px;display:block}
+.events-row h3{font-size:1rem;margin:0}
+.standards{max-width:760px;margin-top:64px}
+.nums-4{grid-template-columns:repeat(2,1fr)}

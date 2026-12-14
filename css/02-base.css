@@ -1,0 +1,52 @@
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+.muted{color:var(--ink-2)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:var(--ice);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:6px}
+/* --- Sistema tipográfico editorial ---
+   .t-serif → secciones emotivas (portada, historia, galería, reseñas, legales)
+   .t-bold  → secciones de datos y acción (paquetes, cifras, contacto)   */
+.t-serif{font-family:"Fraunces",Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.06}
+.t-serif em{font-style:italic;color:var(--slate)}
+.t-bold{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}
+.t-bold > span:not(.w){color:var(--slate)}
+.kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.band-ice{background:var(--ice)}
+.band-dark{background:var(--slate);color:var(--white)}
+.band-dark .t-bold > span:not(.w),.band-dark .t-serif em{color:var(--gold)}
+.band-dark .kicker{color:var(--ice)}
+.band-dark .muted{color:var(--white);opacity:.92}
+.framed{border:8px solid var(--white)!important;box-shadow:0 22px 50px rgba(20,36,58,.28)}
+.rule{height:1px;background:var(--slate);opacity:.45;border:0;margin:20px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:14px 22px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--slate);color:var(--white);box-shadow:0 6px 18px rgba(0,62,143,.35)}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(0,62,143,.45)}
+.btn-secondary{background:var(--white);color:var(--ink);border:1.5px solid var(--steel)}
+.btn-secondary:hover{background:var(--ice)}
+.btn-soft{background:var(--ice);color:var(--ink)}
+.btn-soft:hover{background:var(--pastel)}
+.btn-block{width:100%}
+.btn svg{width:20px;height:20px}

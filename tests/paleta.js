@@ -1,7 +1,12 @@
 // Paleta 2: #003E8F #4F3B15 #8F5E01 #14243A #FFD482 #ADD0FF (+ blanco). Devuelve {ok, fallos}.
 (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
-  const html = await (await fetch('/index.html?' + Date.now())).text();
+  const get = async f => (await fetch('/' + f + '?' + Date.now())).text();
+  const index = await get('index.html');
+  const doc = new DOMParser().parseFromString(index, 'text/html');
+  const locales = [...doc.querySelectorAll('link[rel=stylesheet][href^="css/"], script[src^="js/"]')]
+    .map(e => e.getAttribute('href') || e.getAttribute('src'));
+  const html = index + (await Promise.all(locales.map(get))).join('\n');
   for (const old of ['#C8F0FC','#B7DBF4','#9AB8DC','#84A2CF','#6C82BB','#1E293B','200,240,252','108,130,187','30,41,59'])
     ck(!html.toUpperCase().includes(old.toUpperCase()), 'queda color viejo ' + old);
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim().toUpperCase();

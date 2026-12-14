@@ -1,0 +1,48 @@
+/* =========================================================
+   7. PAQUETES
+   ========================================================= */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pkg{position:relative;border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+.pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.pkg.tier-1{background:var(--ice);border:1.5px solid var(--pastel)}
+.pkg.tier-2{background:var(--slate);color:var(--white);box-shadow:0 18px 40px rgba(0,62,143,.4);transform:scale(1.03)}
+.pkg.tier-2:hover{transform:scale(1.03) translateY(-6px)}
+.pkg.tier-3{background:var(--pastel);border:1.5px solid var(--sky)}
+.pkg .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);font-size:.78rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.pkg .tag{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--white);color:var(--ink);margin-bottom:14px}
+.pkg h3{font-size:1.4rem}
+.pkg .price{font-size:3rem;line-height:1;margin:14px 0 4px}
+.pkg .price small{letter-spacing:0}
+.pkg{overflow:hidden}
+.pkg-num{position:absolute;right:18px;top:6px;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:6rem;line-height:1;opacity:.14;pointer-events:none}
+.pkg.tier-2{overflow:visible}
+.pkg > *:not(.pkg-num):not(.badge):not(.pkg-glare){position:relative}
+.pkg .price small{font-size:1rem;font-weight:600}
+.pkg .specs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.pkg .spec{background:var(--white);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.pkg .spec svg{width:16px;height:16px;color:var(--slate)}
+.pkg ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.pkg li{display:flex;gap:10px;padding:7px 0;font-size:.95rem;align-items:flex-start}
+.pkg li svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--slate)}
+.pkg.tier-2 li svg{color:var(--gold)}
+.pkg.tier-2 .badge{background:var(--gold);color:var(--ink)}
+.pkg.tier-2 .btn-primary{background:var(--gold);color:var(--ink);box-shadow:none}
+.pkg.tier-2 .btn-primary:hover{background:var(--white)}
+.pkg.tier-2 .muted{color:var(--white);opacity:.92}
+.compare-wrap{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--pastel);margin-top:48px}
+table.compare{width:100%;border-collapse:collapse;min-width:640px;background:var(--white)}
+.compare th,.compare td{padding:14px 18px;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
+.compare th:first-child,.compare td:first-child{text-align:left;font-weight:600}
+.compare thead th{background:var(--ice);font-weight:800}
+.compare thead th.hl{background:var(--slate);color:var(--white)}
+.compare td.hl{background:rgba(173,208,255,.45);font-weight:600}
+.yes{color:var(--slate);font-weight:800}
+.no{color:var(--ink-2)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--slate);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:var(--ink-2)}

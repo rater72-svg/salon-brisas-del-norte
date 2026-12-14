@@ -1,0 +1,35 @@
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+.site-footer{background:var(--slate);color:var(--white);margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
+.site-footer h4{color:var(--ice);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.site-footer p{font-weight:500;font-size:1rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-footer a{color:var(--white);text-decoration:none;font-weight:600;font-size:1rem}
+.site-footer a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.site-footer .logo{color:var(--white);margin-bottom:16px}
+.site-footer .logo{--logo-main:var(--white);--logo-sub:var(--ice)}
+/* Sobre el azul pizarra la montaña pierde contraste: va sobre un recuadro blanco */
+.site-footer .logo-img{height:46px;padding:6px 8px;background:var(--white);border-radius:12px;box-sizing:content-box}
+.site-footer .logo:hover{text-decoration:none;color:var(--white)}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--ice);color:var(--ink)}
+.socials svg{width:20px;height:20px}
+.contact-mini li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.contact-mini svg{width:20px;height:20px;flex:none;color:var(--ice);margin-top:3px}
+.footer-bottom{border-top:1px solid rgba(173,208,255,.35);padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.95rem;font-weight:500}
+.footer-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Botón flotante WhatsApp */
+.fab-wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--slate);color:var(--white);
+  display:grid;place-items:center;box-shadow:var(--shadow-lg);transition:transform .2s}
+.fab-wa:hover{transform:scale(1.08)}
+.fab-wa svg{width:28px;height:28px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--white);padding:12px 18px;border-radius:12px;
+  font-weight:600;z-index:120;transition:transform .35s var(--ease);box-shadow:var(--shadow-lg);max-width:90vw}
+.toast{visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}

@@ -1,0 +1,26 @@
+/* =========================================================
+   1. TOKENS DE DISEÑO (paleta obligatoria + neutros)
+   ========================================================= */
+:root{
+  /* Paleta 2: #003E8F #4F3B15 #8F5E01 #14243A #FFD482 #ADD0FF + blanco */
+  --ice:   #EAF2FF;  /* Tinte claro de #ADD0FF: fondos suaves, hover sutil */
+  --pastel:#ADD0FF;  /* Azul claro: tarjetas secundarias, bordes */
+  --sky:   #FFD482;  /* Dorado claro: bordes y detalles cálidos */
+  --steel: #8F5E01;  /* Ámbar: iconos, botones secundarios */
+  --slate: #003E8F;  /* Azul real: CTA, encabezados clave, pie */
+  --gold:  #FFD482;
+  --amber: #8F5E01;
+  --earth: #4F3B15;  /* Café: texto secundario */
+  --white: #FFFFFF;
+  --ink:   #14243A;  /* Azul noche: texto principal */
+  --ink-2: var(--earth);
+  --line:  #E3EAF5;  /* Divisores neutros */
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 6px 24px rgba(20,36,58,.08);
+  --shadow-lg: 0 14px 40px rgba(20,36,58,.14);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --max: 1200px;
+  --header-h: 76px;
+}
