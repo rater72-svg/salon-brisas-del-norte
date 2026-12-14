@@ -5,7 +5,7 @@
 .filter{border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.2s}
 .filter:hover{background:var(--ice)}
 .filter[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:var(--white)}
-.filter .count{opacity:.8;font-weight:500;margin-left:4px}
+.filter .count{opacity:.8;font-weight:400;margin-left:4px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .g-item{border:0;padding:0;background:var(--pastel);border-radius:var(--radius);overflow:hidden;position:relative;text-align:left;aspect-ratio:4/3;
   animation:fadeIn .4s var(--ease)}

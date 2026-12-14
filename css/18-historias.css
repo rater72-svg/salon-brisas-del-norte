@@ -53,7 +53,7 @@
   box-shadow:0 10px 28px rgba(20,36,58,.18);transform:translate(var(--x),var(--y)) rotate(var(--r));
   transition:transform .55s var(--ease),box-shadow .35s,opacity .6s;cursor:zoom-in}
 .polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
-.polaroid span{position:absolute;left:8px;right:8px;bottom:8px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.82rem;color:var(--ink);
+.polaroid span{position:absolute;left:8px;right:8px;bottom:8px;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:.82rem;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .polaroid::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:74px;height:22px;margin-left:-37px;
   background:color-mix(in srgb,var(--gold) 72%,transparent);transform:rotate(calc(var(--r) * -1.4));box-shadow:0 1px 3px rgba(20,36,58,.12)}
@@ -72,7 +72,7 @@
 .st-chip svg{width:16px;height:16px;color:var(--slate)}
 .st-stars{display:flex;gap:3px;margin:18px 0 10px;color:var(--amber)}
 .st-stars svg{width:20px;height:20px}
-.st-quote{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.38;color:var(--ink);position:relative;isolation:isolate}
+.st-quote{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.38;color:var(--ink);position:relative;isolation:isolate}
 .st-name{margin:22px 0 2px;font-weight:800;color:var(--ink)}
 .st-meta{margin:0 0 22px;color:var(--earth);font-size:.92rem}
 .st-open svg{width:16px;height:16px}
@@ -126,7 +126,7 @@
 .sv-tap-prev{left:0;width:35%}
 .sv-tap-next{right:0;width:65%}
 .sv-caption{position:absolute;z-index:4;left:20px;right:20px;bottom:20px;margin:0;color:var(--white);pointer-events:none}
-.sv-caption q{display:block;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1rem,2vh,1.2rem);line-height:1.4}
+.sv-caption q{display:block;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1rem,2vh,1.2rem);line-height:1.4}
 .sv-caption b{display:block;font-size:1.1rem}
 .sv-caption small{display:block;margin-top:8px;color:var(--gold);font-weight:700;font-size:.82rem}
 .sv-nav{flex:0 0 auto}

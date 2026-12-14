@@ -12,7 +12,7 @@
 .hero-photos .hero-over{transform:translateY(var(--py,0px))}
 .hero-photos .hero-over:hover{transform:translateY(calc(var(--py,0px) - 6px)) rotate(-1deg)}
 .hero-photos .hero-over img{width:100%;height:100%;object-fit:cover}
-.hero-caption{position:absolute;left:32px;bottom:76px;z-index:3;color:var(--white);font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.05rem;pointer-events:none}
+.hero-caption{position:absolute;left:32px;bottom:76px;z-index:3;color:var(--white);font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:1.05rem;pointer-events:none}
 .hero-photos .show-all{position:absolute;left:32px;bottom:28px;z-index:3;background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;display:flex;gap:8px;align-items:center;text-decoration:none;box-shadow:var(--shadow)}
 .hero-photos .show-all:hover{background:var(--ice)}
 .hero-panel{padding:64px 48px 48px 96px;display:flex;flex-direction:column;justify-content:center}
@@ -42,7 +42,7 @@
 .highlight p{margin:0;color:var(--ink-2);font-size:.95rem}
 .amenities{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:0;padding:0;list-style:none}
 .amenities li{padding:14px 0;border-bottom:1px solid var(--line)}
-.amenities li{display:flex;align-items:center;gap:12px;font-weight:500}
+.amenities li{display:flex;align-items:center;gap:12px;font-weight:600}
 .amenities svg{width:24px;height:24px;color:var(--steel);flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{padding:8px 14px;border-radius:999px;background:var(--white);border:1.5px solid var(--pastel);font-weight:600;font-size:.9rem;color:var(--ink)}
