@@ -21,11 +21,23 @@
   const hdrImg = $('.site-header .logo-img');
   ck(hdrImg && hdrImg.getBoundingClientRect().height >= 34, 'montaña del encabezado de buen tamaño');
 
-  const fav = document.querySelector('link[rel="icon"]');
-  ck(fav && /favicon\.png/.test(fav.href), 'ícono de pestaña con la montaña');
-  ck(!!document.querySelector('link[rel="apple-touch-icon"]'), 'ícono para celulares');
-  for (const f of ['logo.png', 'favicon.png', 'logo-marca.webp', 'logo-intro.webp']) {
+  // Se lee index.html (no la página en vivo: algunas extensiones reemplazan el ícono de la pestaña)
+  const src = new DOMParser().parseFromString(await (await fetch('/index.html?' + Date.now())).text(), 'text/html');
+  const iconos = [...src.querySelectorAll('link[rel="icon"]')].map(l => l.getAttribute('href'));
+  ck(iconos.some(h => /favicon\.png/.test(h)), 'ícono de pestaña con la montaña');
+  ck(iconos.some(h => /favicon-32\.png/.test(h)), 'ícono de pestaña de 32 px');
+  ck(!!src.querySelector('link[rel="apple-touch-icon"]'), 'ícono para celulares');
+  for (const f of ['logo.png', 'favicon.png', 'favicon-32.png', 'apple-touch-icon.png', 'logo-marca.webp', 'logo-intro.webp']) {
     const r = await fetch('/assets/' + f); ck(r.ok, 'archivo assets/' + f);
+  }
+  // El ícono debe tener fondo azul de marca sólido para verse en pestañas claras y oscuras
+  for (const f of ['favicon.png', 'favicon-32.png', 'apple-touch-icon.png']) {
+    const img = new Image(); img.src = '/assets/' + f + '?' + Date.now();
+    if (!await img.decode().then(() => true, () => false)) continue;
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const [r, g, b, a] = x.getImageData(Math.floor(c.width / 2), Math.floor(c.height * 0.12), 1, 1).data;
+    ck(a === 255 && r < 20 && Math.abs(g - 62) < 20 && Math.abs(b - 143) < 20, `${f}: fondo azul #003E8F sólido (es ${r},${g},${b},${a})`);
   }
 
   // Intro: logo completo
