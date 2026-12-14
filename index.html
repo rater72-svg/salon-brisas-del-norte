@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/14-motion.css">
 <link rel="stylesheet" href="css/15-tarjetas-paquetes.css">
 <link rel="stylesheet" href="css/16-collages.css">
+<link rel="stylesheet" href="css/17-videos.css">
 </head>
 
 <body>
@@ -212,6 +213,29 @@
     </div>
   </div>
 
+  <!-- Video: ventana que se expande con el scroll -->
+  <div class="reel-sec">
+    <div class="reel" data-vid>
+      <div class="reel-frame">
+        <video class="reel-video" muted loop playsinline preload="none" poster="assets/video/fiesta-gala-poster.webp"
+               aria-label="Video: mesa decorada y ambiente de fiesta en un salón de eventos">
+          <source src="assets/video/fiesta-gala.mp4" type="video/mp4">
+        </video>
+        <div class="reel-shade" aria-hidden="true"></div>
+        <div class="reel-copy">
+          <span class="kicker">Vívelo</span>
+          <h2 class="t-serif reel-title">Tu fiesta, <em>en movimiento</em></h2>
+          <p>Mesas listas, luces cálidas y la brisa de la montaña. Así se siente celebrar en Brisas del Norte.</p>
+          <a class="btn btn-gold" href="#/contacto">Reservar fecha</a>
+        </div>
+        <button class="vid-toggle" type="button" aria-pressed="false" aria-label="Pausar video">
+          <span class="vt-pause" aria-hidden="true"></span><span class="vt-play" aria-hidden="true"></span>
+        </button>
+        <div class="vid-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Momentos: collage tipo bento -->
   <div class="section moments-sec">
     <div class="container">
@@ -288,6 +312,41 @@
         <div class="ac-c framed fx-img" style="--d:400ms" data-parallax="0.08"><img data-src="about-garden" alt="Ceremonia en el jardín al atardecer"></div>
         <span class="ac-badge"><b>2019</b>desde</span>
         <span class="sp-note">Barrio El Centro · 3ª Av. Sur #14</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video: el entorno, dentro de un arco que se revela -->
+  <div class="section film-sec">
+    <div class="container film-grid">
+      <div class="about-film" data-vid>
+        <div class="film-arch">
+          <div class="film-inner" data-parallax="0.06">
+            <video class="film-video" muted loop playsinline preload="none" poster="assets/video/montanas-poster.webp"
+                   aria-label="Video: neblina sobre montañas verdes y bosque">
+              <source src="assets/video/montanas.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="film-tint" aria-hidden="true"></div>
+          <svg class="film-ridge" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 70 L60 38 L95 55 L150 18 L205 50 L250 30 L300 58 L345 26 L400 52" pathLength="1"/>
+          </svg>
+          <button class="vid-toggle" type="button" aria-pressed="false" aria-label="Pausar video">
+            <span class="vt-pause" aria-hidden="true"></span><span class="vt-play" aria-hidden="true"></span>
+          </button>
+          <div class="vid-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <span class="film-badge"><svg><use href="#i-mountain"/></svg>Vista a la sierra</span>
+      </div>
+      <div class="film-copy">
+        <span class="kicker">Nuestro entorno</span>
+        <h2 class="t-serif sec-title">La montaña es parte de <em>cada fiesta</em></h2>
+        <p>Chalatenango nos regala neblina por la mañana, atardeceres dorados y una brisa fresca que llega hasta el jardín. Diseñamos el salón para abrirse a ese paisaje.</p>
+        <ul class="film-points">
+          <li><svg><use href="#i-tree"/></svg>Jardín panorámico para ceremonias</li>
+          <li><svg><use href="#i-spark"/></svg>Fotos al atardecer con la sierra de fondo</li>
+          <li><svg><use href="#i-snow"/></svg>Salón con aire acondicionado central</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -748,6 +807,7 @@
 <script src="js/07-efectos.js"></script>
 <script src="js/08-motion.js"></script>
 <script src="js/09-tarjetas-paquetes.js"></script>
-<script src="js/10-main.js"></script>
+<script src="js/10-videos.js"></script>
+<script src="js/11-main.js"></script>
 </body>
 </html>

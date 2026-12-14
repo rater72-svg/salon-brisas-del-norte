@@ -20,6 +20,7 @@ function router(){
   FX.replay(document.querySelector(`.view[data-view="${route}"]`));
   MG.replay(document.querySelector(`.view[data-view="${route}"]`));
   PK.replay(route);
+  VID.replay(document.querySelector(`.view[data-view="${route}"]`));
   closeMenu();
   if (route === 'contacto') applyContactParams(params);
   const target = params.get('s');

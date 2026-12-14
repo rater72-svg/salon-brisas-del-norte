@@ -1,0 +1,88 @@
+/* =========================================================
+   17. VIDEOS (Inicio: ventana que se expande · Quiénes somos: arco que se revela)
+   ========================================================= */
+/* --- Controles compartidos --- */
+.vid-toggle{position:absolute;right:20px;bottom:22px;z-index:3;width:48px;height:48px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.7);background:rgba(20,36,58,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.vid-toggle:hover{transform:scale(1.08);background:rgba(20,36,58,.55)}
+.vid-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.vt-pause{width:14px;height:16px;border-left:4px solid #fff;border-right:4px solid #fff}
+.vt-play{width:0;height:0;margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;display:none}
+.vid-toggle[aria-pressed="true"] .vt-pause{display:none}
+.vid-toggle[aria-pressed="true"] .vt-play{display:block}
+.vid-progress{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.18)}
+.vid-progress span{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--t,0));transition:transform .3s linear}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 22px rgba(143,94,1,.35)}
+.btn-gold:hover{background:var(--white);color:var(--ink)}
+
+/* --- Inicio: la tarjeta de video crece hasta ocupar todo el ancho (--p: 0 → 1 con el scroll) --- */
+.reel-sec{background:linear-gradient(var(--slate) 0 22%, var(--white) 22%);padding-bottom:clamp(40px,6vw,80px)}
+.reel{--p:0;position:relative;height:min(86vh,760px)}
+.reel-frame{position:relative;height:100%;overflow:hidden;background:var(--ink);
+  clip-path:inset(calc((1 - var(--p)) * 7%) calc((1 - var(--p)) * 11%) round calc((1 - var(--p)) * 36px));
+  will-change:clip-path}
+.reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(calc(1.22 - var(--p) * .22));will-change:transform}
+.reel-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(20,36,58,.85) 0%,rgba(20,36,58,.45) 45%,rgba(20,36,58,0) 75%),
+  linear-gradient(0deg,rgba(20,36,58,.55) 0%,rgba(20,36,58,0) 40%)}
+/* Destello dorado que cruza la imagen una vez al aparecer */
+.reel-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,212,130,.28) 50%,transparent 65%);transform:translateX(-110%)}
+.reel.in .reel-frame::after{transform:translateX(110%);transition:transform 1.8s var(--ease) .3s}
+.reel-copy{position:absolute;z-index:2;left:clamp(24px,8vw,120px);bottom:clamp(48px,10vh,110px);max-width:520px;color:var(--white);
+  opacity:clamp(0, calc((var(--p) - .35) * 2.6), 1);transform:translateY(calc((1 - var(--p)) * 40px))}
+.reel .vid-toggle{right:clamp(20px,7vw,110px)}   /* lejos del botón flotante de WhatsApp */
+.reel-copy .kicker{color:var(--gold)!important}
+.reel-title{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin-bottom:14px;color:var(--white)}
+.reel-title em{color:var(--gold)}
+.reel-copy p{color:rgba(255,255,255,.88);font-size:1.08rem;margin-bottom:22px}
+
+/* --- Quiénes somos: video dentro de un arco, con marco dorado y cordillera que se dibuja --- */
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.about-film{position:relative;isolation:isolate;max-width:480px;justify-self:center;width:100%}
+.about-film::before{content:"";position:absolute;inset:22px -22px -22px 22px;z-index:-1;border:2px solid var(--gold);
+  border-radius:999px 999px 28px 28px;opacity:0;transform:translate(-14px,-14px);transition:opacity .8s, transform 1.2s var(--ease) .5s}
+.about-film.in::before{opacity:1;transform:none}
+.film-arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--pastel);
+  box-shadow:var(--shadow-lg);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.about-film.in .film-arch{clip-path:inset(0 0 0 0)}
+.film-inner{position:absolute;inset:-9% 0;transform:translateY(var(--py,0px))}
+.film-video{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 2.4s var(--ease)}
+.about-film.in .film-video{transform:scale(1)}
+.film-tint{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(255,212,130,.28),transparent 60%),
+  linear-gradient(0deg,rgba(0,62,143,.55) 0%,rgba(0,62,143,0) 45%)}
+.film-ridge{position:absolute;left:0;right:0;bottom:8%;width:100%;height:18%;pointer-events:none}
+.film-ridge path{fill:none;stroke:var(--gold);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .9s}
+.about-film.in .film-ridge path{stroke-dashoffset:0}
+.film-badge{position:absolute;left:-18px;bottom:22%;z-index:4;display:flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--ink);font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateX(-20px);transition:opacity .6s 1.1s, transform .8s var(--ease) 1.1s}
+.film-badge svg{width:18px;height:18px;color:var(--amber)}
+.about-film.in .film-badge{opacity:1;transform:none;animation:film-float 5s ease-in-out 2s infinite}
+@keyframes film-float{50%{transform:translateY(-8px)}}
+.film-points{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.film-points li{display:flex;align-items:center;gap:12px;font-weight:600}
+.film-points svg{width:34px;height:34px;padding:8px;border-radius:10px;background:var(--ice);color:var(--slate);flex:none}
+
+@media (max-width:860px){
+  .film-grid{grid-template-columns:1fr}
+  .about-film{max-width:400px}
+  .reel{height:72vh}
+}
+@media (max-width:600px){
+  .reel-copy{left:20px;right:20px;bottom:84px}
+  .reel-copy p{font-size:1rem}
+  .about-film::before{inset:14px -12px -14px 12px}
+  .film-badge{left:-8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel{--p:1!important}
+  .reel-video,.film-video{transform:none!important}
+  .film-arch,.about-film::before,.film-badge,.film-ridge path{transition:none!important;clip-path:none;opacity:1;transform:none;stroke-dashoffset:0}
+  .about-film.in .film-badge{animation:none}
+  .reel-frame::after{display:none}
+}
