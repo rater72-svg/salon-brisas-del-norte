@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/15-tarjetas-paquetes.css">
 <link rel="stylesheet" href="css/16-collages.css">
 <link rel="stylesheet" href="css/17-videos.css">
+<link rel="stylesheet" href="css/18-historias.css">
 </head>
 
 <body>
@@ -484,6 +485,20 @@
       <div class="gallery" id="gallery"></div>
     </div>
   </div>
+
+  <!-- Experiencias vividas: historias de clientes (datos en js/11-historias.js) -->
+  <div class="section stories-sec" role="region" aria-labelledby="st-title">
+    <div class="container">
+      <div class="section-head st-head">
+        <span class="kicker">Experiencias vividas</span>
+        <h2 id="st-title" class="t-serif sec-title">Historias que <em>se viven</em> aquí</h2>
+        <p class="muted">Así celebraron algunos de nuestros clientes. Toca un círculo para ver su historia completa o pasa el cursor sobre un video para verlo en movimiento.</p>
+      </div>
+      <div class="st-rings" id="storyRings" role="group" aria-label="Historias de clientes"></div>
+      <div class="stories" id="stories"></div>
+      <p class="st-note">Historias ilustrativas: los nombres y reseñas son ejemplos mientras reunimos testimonios de nuestros clientes. Fotos y videos de referencia.</p>
+    </div>
+  </div>
 </section>
 
 <!-- =========================================================
@@ -778,6 +793,25 @@
 <a class="fab-wa" href="https://wa.me/50378459210" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +503 7845-9210"><svg><use href="#i-wa"/></svg></a>
 
 <!-- Lightbox de la galería -->
+<!-- Visor de historias de clientes -->
+<div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Historia de cliente">
+  <button class="lb-btn sv-nav sv-prev-story" aria-label="Historia anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <div class="sv-card">
+    <div class="sv-stage"></div>
+    <div class="sv-segs" aria-hidden="true"></div>
+    <div class="sv-head">
+      <img class="sv-avatar" src="assets/video/historia-boda-poster.webp" alt="">
+      <div class="sv-who"><b class="sv-name"></b><span class="sv-meta"></span></div>
+      <button class="sv-btn sv-pause" aria-pressed="false" aria-label="Pausar historia"></button>
+      <button class="sv-btn sv-close" aria-label="Cerrar historia"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sv-tap sv-tap-prev" aria-hidden="true"></div>
+    <div class="sv-tap sv-tap-next" aria-hidden="true"></div>
+    <p class="sv-caption" aria-live="polite"></p>
+  </div>
+  <button class="lb-btn sv-nav sv-next-story" aria-label="Historia siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos">
   <div class="lb-top">
     <span id="lbCount" aria-live="polite"></span>
@@ -809,6 +843,7 @@
 <script src="js/08-motion.js"></script>
 <script src="js/09-tarjetas-paquetes.js"></script>
 <script src="js/10-videos.js"></script>
-<script src="js/11-main.js"></script>
+<script src="js/11-historias.js"></script>
+<script src="js/12-main.js"></script>
 </body>
 </html>
