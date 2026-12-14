@@ -1,0 +1,10 @@
+# Notas de trabajo de Claude
+.superpowers/
+
+# Copias de respaldo locales (el historial de git las reemplaza)
+index.v*.html
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

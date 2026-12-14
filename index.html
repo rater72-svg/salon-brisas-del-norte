@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/logo-intro.webp">
+<title>Salón Brisas del Norte · Salón de eventos en Chalatenango, El Salvador</title>
+<meta name="description" content="Salón Brisas del Norte: salón de eventos con vista a las montañas en Barrio El Centro, Chalatenango. Bodas, quince años, graduaciones y eventos corporativos para hasta 200 invitados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+/* Si la intro no se ha visto en esta sesión, oculta la página hasta que el overlay aparezca */
+try{ if(!sessionStorage.getItem('introVista') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.classList.add('intro-on','intro-lock'); }catch(e){}
+/* Seguro: si por un error la intro nunca aparece, no dejar la página oculta */
+setTimeout(function(){ if(!document.getElementById('intro')) document.documentElement.classList.remove('intro-on','intro-lock'); }, 4000);
+</script>
+<style>
+/* =========================================================
+   1. TOKENS DE DISEÑO (paleta obligatoria + neutros)
+   ========================================================= */
+:root{
+  /* Paleta 2: #003E8F #4F3B15 #8F5E01 #14243A #FFD482 #ADD0FF + blanco */
+  --ice:   #EAF2FF;  /* Tinte claro de #ADD0FF: fondos suaves, hover sutil */
+  --pastel:#ADD0FF;  /* Azul claro: tarjetas secundarias, bordes */
+  --sky:   #FFD482;  /* Dorado claro: bordes y detalles cálidos */
+  --steel: #8F5E01;  /* Ámbar: iconos, botones secundarios */
+  --slate: #003E8F;  /* Azul real: CTA, encabezados clave, pie */
+  --gold:  #FFD482;
+  --amber: #8F5E01;
+  --earth: #4F3B15;  /* Café: texto secundario */
+  --white: #FFFFFF;
+  --ink:   #14243A;  /* Azul noche: texto principal */
+  --ink-2: var(--earth);
+  --line:  #E3EAF5;  /* Divisores neutros */
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 6px 24px rgba(20,36,58,.08);
+  --shadow-lg: 0 14px 40px rgba(20,36,58,.14);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --max: 1200px;
+  --header-h: 76px;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+.muted{color:var(--ink-2)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:var(--ice);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:6px}
+/* --- Sistema tipográfico editorial ---
+   .t-serif → secciones emotivas (portada, historia, galería, reseñas, legales)
+   .t-bold  → secciones de datos y acción (paquetes, cifras, contacto)   */
+.t-serif{font-family:"Fraunces",Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.06}
+.t-serif em{font-style:italic;color:var(--slate)}
+.t-bold{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}
+.t-bold > span:not(.w){color:var(--slate)}
+.kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.band-ice{background:var(--ice)}
+.band-dark{background:var(--slate);color:var(--white)}
+.band-dark .t-bold > span:not(.w),.band-dark .t-serif em{color:var(--gold)}
+.band-dark .kicker{color:var(--ice)}
+.band-dark .muted{color:var(--white);opacity:.92}
+.framed{border:8px solid var(--white)!important;box-shadow:0 22px 50px rgba(20,36,58,.28)}
+.rule{height:1px;background:var(--slate);opacity:.45;border:0;margin:20px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:14px 22px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--slate);color:var(--white);box-shadow:0 6px 18px rgba(0,62,143,.35)}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(0,62,143,.45)}
+.btn-secondary{background:var(--white);color:var(--ink);border:1.5px solid var(--steel)}
+.btn-secondary:hover{background:var(--ice)}
+.btn-soft{background:var(--ice);color:var(--ink)}
+.btn-soft:hover{background:var(--pastel)}
+.btn-block{width:100%}
+.btn svg{width:20px;height:20px}
+
+/* =========================================================
+   3. HEADER STICKY + NAVEGACIÓN
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);height:var(--header-h)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink)}
+/* Logo "Cordillera en línea": trazo de montaña + ola de brisa, con BRISAS / DEL NORTE */
+/* Logo oficial: montaña con brisa (imagen) + BRISAS / DEL NORTE en los colores del logo */
+.logo-img{height:40px;width:auto;flex:none;display:block;transition:transform .5s var(--ease)}
+.logo:hover .logo-img{transform:translateY(-2px) rotate(-2deg)}
+.logo-word{display:flex;flex-direction:column;line-height:1}
+.logo-word b{font-weight:800;font-size:1.32rem;letter-spacing:.03em;color:var(--logo-main,#243959)}
+.logo-word small{font-weight:800;font-size:.68rem;letter-spacing:.24em;color:var(--logo-sub,#4F6685);margin-top:3px}
+.main-nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.main-nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);transition:background .2s,color .2s}
+.main-nav a:hover{background:var(--ice)}
+.main-nav a.active{background:var(--slate);color:var(--white)}
+.header-cta{display:flex;align-items:center;gap:10px}
+.header-cta .btn{padding:10px 18px;font-size:.92rem}
+.hamburger{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--pastel);background:var(--white);
+  align-items:center;justify-content:center}
+.hamburger span,.hamburger span::before,.hamburger span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s var(--ease)}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0}
+.hamburger span::before{top:-6px}.hamburger span::after{top:6px}
+.hamburger[aria-expanded="true"] span{background:transparent}
+.hamburger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.hamburger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* =========================================================
+   4. VISTAS SPA
+   ========================================================= */
+.view{display:none;animation:fadeIn .45s var(--ease)}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section{padding:56px 0}
+.section-tint{background:linear-gradient(180deg,var(--ice) 0%,rgba(173,208,255,.25) 100%)}
+.section-head{max-width:700px;margin-bottom:32px}
+
+/* =========================================================
+   5. HOME — encabezado tipo listing + cuadrícula de fotos
+   ========================================================= */
+/* Hero editorial: foto del salón (62 %) + panel celeste (38 %) + foto superpuesta con marco */
+.hero-ed{display:grid;grid-template-columns:62fr 38fr;min-height:min(640px,calc(100vh - var(--header-h)));position:relative}
+.hero-photos{position:relative;z-index:2}
+.hero-photos .hero-main{position:absolute;inset:0;border:0;padding:0;margin:0;overflow:hidden;background:var(--pastel)}
+.hero-photos .hero-main img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hero-photos .hero-main:hover img{transform:scale(1.03)}
+.hero-photos .hero-main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,36,58,.15),rgba(20,36,58,.5));pointer-events:none}
+.hero-photos .hero-over{position:absolute;right:-48px;bottom:56px;width:220px;height:280px;padding:0;background:var(--pastel);overflow:hidden;z-index:3;transition:transform .4s var(--ease)}
+.hero-photos .hero-over{transform:translateY(var(--py,0px))}
+.hero-photos .hero-over:hover{transform:translateY(calc(var(--py,0px) - 6px)) rotate(-1deg)}
+.hero-photos .hero-over img{width:100%;height:100%;object-fit:cover}
+.hero-caption{position:absolute;left:32px;bottom:76px;z-index:3;color:var(--white);font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.05rem;pointer-events:none}
+.hero-photos .show-all{position:absolute;left:32px;bottom:28px;z-index:3;background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;display:flex;gap:8px;align-items:center;text-decoration:none;box-shadow:var(--shadow)}
+.hero-photos .show-all:hover{background:var(--ice)}
+.hero-panel{padding:64px 48px 48px 96px;display:flex;flex-direction:column;justify-content:center}
+.hero-panel h1{font-size:clamp(2.4rem,4.4vw,3.7rem);margin:0 0 18px}
+.hero-panel p{font-size:1.02rem;max-width:420px}
+.hero-meta{display:flex;gap:28px;font-size:.85rem;color:var(--ink-2)}
+.hero-meta b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.9rem;color:var(--ink);line-height:1.1}
+.hero-meta a{text-decoration:none;color:inherit}
+.hero-actions{display:flex;align-items:center;gap:20px;margin-top:30px;flex-wrap:wrap}
+.btn-dark{background:var(--ink);color:var(--white);border-radius:4px;font-size:.95rem;padding:15px 26px}
+.btn-dark:hover{background:var(--slate)}
+.link-arrow{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--slate);padding-bottom:2px}
+.link-arrow:hover{color:var(--slate)}
+
+.listing-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;padding:40px 0 56px}
+.host-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.host-avatar{width:56px;height:56px;border-radius:50%;background:var(--slate);color:var(--white);display:grid;place-items:center;font-weight:800;flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
+.stat{background:var(--white);border:1.5px solid var(--pastel);border-radius:var(--radius-sm);padding:14px;text-align:left}
+.stat b{display:block;font-size:1.4rem;font-weight:800;color:var(--ink)}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+.highlights{padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:20px}
+.highlight{display:flex;gap:16px;align-items:flex-start}
+.icon-bubble{width:44px;height:44px;flex:none;border-radius:12px;background:var(--ice);display:grid;place-items:center;color:var(--slate)}
+.icon-bubble svg{width:22px;height:22px}
+.highlight h3{font-size:1rem;margin-bottom:2px}
+.highlight p{margin:0;color:var(--ink-2);font-size:.95rem}
+.amenities{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:0;padding:0;list-style:none}
+.amenities li{padding:14px 0;border-bottom:1px solid var(--line)}
+.amenities li{display:flex;align-items:center;gap:12px;font-weight:500}
+.amenities svg{width:24px;height:24px;color:var(--steel);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--white);border:1.5px solid var(--pastel);font-weight:600;font-size:.9rem;color:var(--ink)}
+
+/* Tarjeta flotante de cotización */
+.quote-card{border-top:4px solid var(--slate)!important;position:sticky;top:calc(var(--header-h) + 24px);background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:24px}
+.quote-price{display:flex;align-items:baseline;gap:6px;margin-bottom:16px}
+.quote-price b{font-size:1.6rem;font-weight:800}
+.quote-fields{border:1.5px solid var(--sky);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.qf{padding:10px 14px;display:block}
+.qf + .qf{border-top:1.5px solid var(--sky)}
+.qf-row{display:grid;grid-template-columns:1fr 1fr}
+.qf-row .qf + .qf{border-top:0;border-left:1.5px solid var(--sky)}
+.qf label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.qf input,.qf select{width:100%;border:0;padding:2px 0 0;font:inherit;font-size:.95rem;color:var(--ink);background:transparent;outline:none}
+.quote-lines{margin-top:16px;font-size:.95rem}
+.quote-lines div{display:flex;justify-content:space-between;padding:4px 0;color:var(--ink-2)}
+.quote-lines .total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--ink);font-weight:800}
+.quote-note{font-size:.82rem;color:var(--ink-2);text-align:center;margin:10px 0 0}
+.quote-warn{font-size:.85rem;color:var(--ink);background:var(--ice);border-left:3px solid var(--slate);padding:8px 10px;border-radius:6px;margin-top:10px;display:none}
+
+/* Títulos de sección y encabezados divididos */
+.sec-title{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:16px}
+.big-title{font-size:clamp(2.4rem,5vw,3.8rem);margin:0}
+.lead{font-size:1.05rem;max-width:560px}
+.split-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.split-head p{margin-bottom:12px}
+/* Filas editoriales numeradas */
+.ed-rows{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--pastel)}
+.ed-rows li{display:block;padding:20px 0;border-bottom:1px solid var(--pastel)}
+.ed-num{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:2rem;line-height:1;color:var(--slate)}
+.ed-rows h3{margin-bottom:4px}
+.ed-rows p{margin:0;color:var(--ink-2)}
+/* Mini tarjetas de paquetes en Home */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mini-pkg{border-radius:20px;padding:28px;background:var(--white);transition:transform .25s var(--ease),box-shadow .25s;display:flex;flex-direction:column}
+.mini-pkg:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.mini-pkg .mp-tag{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
+.mini-pkg h3{font-size:1.15rem;margin:10px 0 0}
+.mini-pkg .price{font-weight:800;letter-spacing:-.04em;font-size:2.8rem;line-height:1;margin:14px 0 6px}
+.mini-pkg .btn{margin-top:auto}
+.mini-pkg.pop{background:var(--slate);color:var(--white)}
+.mini-pkg.pop .mp-tag{color:var(--ice)}
+.mini-pkg.pop .muted{color:var(--white);opacity:.92}
+.mini-pkg.pop .btn{background:var(--white);color:var(--ink);box-shadow:none}
+/* Cifras */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nums div{background:rgba(255,255,255,.14);border:1px solid rgba(173,208,255,.35);border-radius:18px;padding:20px;font-weight:600;font-size:.92rem}
+.nums b{display:block;font-weight:800;letter-spacing:-.04em;font-size:2.6rem;line-height:1;margin-bottom:6px}
+/* Reseñas */
+.testimonial{margin:0;padding:24px 0 0;border-top:2px solid var(--slate)}
+.testimonial p{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:1.25rem;line-height:1.45;color:var(--ink)}
+.testimonial footer{display:flex;flex-direction:column;font-size:.92rem}
+
+/* =========================================================
+   6. QUIÉNES SOMOS
+   ========================================================= */
+.page-hero{position:relative;min-height:360px;display:flex;align-items:flex-end;overflow:hidden;background:var(--slate)}
+.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,36,58,.05) 0%,rgba(20,36,58,.78) 100%)}
+.page-hero .container{position:relative;z-index:1;color:var(--white);padding-top:80px;padding-bottom:40px;width:100%}
+.page-hero h1{color:var(--white);font-size:clamp(2.4rem,5vw,4rem)}
+.page-hero .t-serif em{color:var(--ice)}
+.page-hero p{max-width:640px;font-size:1.1rem;opacity:.95}
+.page-hero .eyebrow{background:var(--ice);color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rounded-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--pastel)}
+.rounded-img img{width:100%;height:420px;object-fit:cover}
+.mv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mv-card{border-radius:var(--radius);padding:28px;background:var(--white);border:1.5px solid var(--pastel)}
+.mv-card .icon-bubble{margin-bottom:14px}
+.events-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.event-type{background:var(--white);border-radius:var(--radius);padding:22px 16px;text-align:center;border:1.5px solid var(--pastel);transition:.25s var(--ease)}
+.event-type:hover{background:var(--ice);transform:translateY(-3px)}
+.event-type .icon-bubble{margin:0 auto 12px;background:var(--pastel)}
+.event-type h3{font-size:1rem;margin:0}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--pastel)}
+.timeline li{position:relative;padding:0 0 22px 24px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--slate);border:3px solid var(--white);box-shadow:0 0 0 2px var(--pastel)}
+.timeline b{display:block;color:var(--ink)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.number{background:var(--slate);color:var(--white);border-radius:var(--radius);padding:24px;text-align:center}
+.number b{display:block;font-size:2rem;font-weight:800}
+.number span{font-weight:600}
+
+/* Quienes Somos: fotos apiladas, columnas editoriales, fila de eventos */
+.stack-photos{position:relative;padding:0 0 70px 0}
+.sp-main{border-radius:4px;overflow:hidden;background:var(--pastel);margin-right:70px}
+.sp-main img{width:100%;height:460px;object-fit:cover}
+.sp-over{position:absolute;right:0;bottom:0;width:46%;height:260px;overflow:hidden;background:var(--pastel)}
+.sp-over img{width:100%;height:100%;object-fit:cover}
+.sp-note{position:absolute;left:0;bottom:20px;font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--ink-2)}
+.ed-cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.ed-cols article{padding:8px 36px}
+.ed-cols article+article{border-left:1px solid var(--sky)}
+.ed-cols article:first-child{padding-left:0}
+.ed-cols h3{font-size:1.7rem;margin:14px 0 10px}
+.events-row{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--pastel);border-bottom:1px solid var(--pastel)}
+.events-row .event-type{padding:28px 12px;text-align:center;transition:background .25s}
+.events-row .event-type+.event-type{border-left:1px solid var(--pastel)}
+.events-row .event-type:hover{background:var(--ice)}
+.events-row svg{width:30px;height:30px;color:var(--slate);margin:0 auto 10px;display:block}
+.events-row h3{font-size:1rem;margin:0}
+.standards{max-width:760px;margin-top:64px}
+.nums-4{grid-template-columns:repeat(2,1fr)}
+
+/* =========================================================
+   7. PAQUETES
+   ========================================================= */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pkg{position:relative;border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+.pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.pkg.tier-1{background:var(--ice);border:1.5px solid var(--pastel)}
+.pkg.tier-2{background:var(--slate);color:var(--white);box-shadow:0 18px 40px rgba(0,62,143,.4);transform:scale(1.03)}
+.pkg.tier-2:hover{transform:scale(1.03) translateY(-6px)}
+.pkg.tier-3{background:var(--pastel);border:1.5px solid var(--sky)}
+.pkg .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);font-size:.78rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.pkg .tag{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--white);color:var(--ink);margin-bottom:14px}
+.pkg h3{font-size:1.4rem}
+.pkg .price{font-size:3rem;line-height:1;margin:14px 0 4px}
+.pkg .price small{letter-spacing:0}
+.pkg{overflow:hidden}
+.pkg-num{position:absolute;right:18px;top:6px;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:6rem;line-height:1;opacity:.14;pointer-events:none}
+.pkg.tier-2{overflow:visible}
+.pkg > *:not(.pkg-num):not(.badge):not(.pkg-glare){position:relative}
+.pkg .price small{font-size:1rem;font-weight:600}
+.pkg .specs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.pkg .spec{background:var(--white);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.pkg .spec svg{width:16px;height:16px;color:var(--slate)}
+.pkg ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.pkg li{display:flex;gap:10px;padding:7px 0;font-size:.95rem;align-items:flex-start}
+.pkg li svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--slate)}
+.pkg.tier-2 li svg{color:var(--gold)}
+.pkg.tier-2 .badge{background:var(--gold);color:var(--ink)}
+.pkg.tier-2 .btn-primary{background:var(--gold);color:var(--ink);box-shadow:none}
+.pkg.tier-2 .btn-primary:hover{background:var(--white)}
+.pkg.tier-2 .muted{color:var(--white);opacity:.92}
+.compare-wrap{overflow-x:auto;border-radius:var(--radius);border:1.5px solid var(--pastel);margin-top:48px}
+table.compare{width:100%;border-collapse:collapse;min-width:640px;background:var(--white)}
+.compare th,.compare td{padding:14px 18px;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
+.compare th:first-child,.compare td:first-child{text-align:left;font-weight:600}
+.compare thead th{background:var(--ice);font-weight:800}
+.compare thead th.hl{background:var(--slate);color:var(--white)}
+.compare td.hl{background:rgba(173,208,255,.45);font-weight:600}
+.yes{color:var(--slate);font-weight:800}
+.no{color:var(--ink-2)}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--slate);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:var(--ink-2)}
+
+/* =========================================================
+   8. GALERÍA + LIGHTBOX
+   ========================================================= */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:var(--header-h);background:var(--white);padding:12px 0;z-index:5}
+.filter{border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.2s}
+.filter:hover{background:var(--ice)}
+.filter[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:var(--white)}
+.filter .count{opacity:.8;font-weight:500;margin-left:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.g-item{border:0;padding:0;background:var(--pastel);border-radius:var(--radius);overflow:hidden;position:relative;text-align:left;aspect-ratio:4/3;
+  animation:fadeIn .4s var(--ease)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.g-item:hover img{transform:scale(1.06)}
+.g-item .g-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:var(--white);font-weight:700;font-size:.92rem;
+  background:linear-gradient(180deg,transparent,rgba(20,36,58,.82))}
+.g-item .g-tag{position:absolute;top:12px;left:12px;background:var(--white);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,36,58,.94);display:none;flex-direction:column}
+.lightbox.open{display:flex;animation:fadeIn .3s}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:var(--white)}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:var(--white);display:grid;place-items:center;transition:.2s}
+.lb-btn:hover{background:var(--slate);border-color:var(--slate)}
+.lb-btn svg{width:22px;height:22px}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;min-height:0}
+.lb-figure{margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-height:100%;min-width:0}
+.lb-figure img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb-figure figcaption{color:var(--white);text-align:center;margin-top:16px;max-width:680px}
+.lb-figure figcaption b{display:block;font-size:1.1rem}
+.lb-figure figcaption span{color:var(--ice)}
+
+/* =========================================================
+   9. CONTACTO
+   ========================================================= */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.9rem}
+.field label .req{color:var(--slate)}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);padding:12px 14px;border:1.5px solid var(--sky);border-radius:12px;background:var(--white);transition:border .2s,box-shadow .2s}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--slate);box-shadow:0 0 0 4px var(--ice)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--ink);border-width:2px;background:#fff}
+.error-msg{font-size:.84rem;color:var(--ink);font-weight:600;display:none;align-items:center;gap:6px}
+.error-msg::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--slate);color:var(--white);font-size:.75rem;font-weight:800}
+.field.invalid .error-msg{display:flex}
+.hint{font-size:.82rem;color:var(--ink-2)}
+.pkg-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pkg-option input{position:absolute;opacity:0;pointer-events:none}
+.pkg-option span{display:block;border:1.5px solid var(--sky);border-radius:12px;padding:12px;cursor:pointer;transition:.2s;height:100%}
+.pkg-option span b{display:block}
+.pkg-option span small{color:var(--ink-2)}
+.pkg-option:hover span{background:var(--ice)}
+.pkg-option input:checked + span{border:2px solid var(--slate);background:var(--ice);box-shadow:0 0 0 3px rgba(0,62,143,.18)}
+.pkg-option input:focus-visible + span{outline:3px solid var(--slate);outline-offset:2px}
+.form-actions{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.success{display:none;text-align:left}
+.success.show{display:block;animation:fadeIn .4s}
+.success-icon{width:64px;height:64px;border-radius:50%;background:var(--ice);color:var(--slate);display:grid;place-items:center;margin-bottom:16px}
+.success-icon svg{width:34px;height:34px}
+.summary{background:var(--ice);border-radius:14px;padding:18px 20px;margin:18px 0}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+.summary dt{font-weight:700}
+.summary dd{margin:0;word-break:break-word}
+.info-card{background:var(--white);border:1.5px solid var(--pastel);border-radius:20px;padding:26px;margin-bottom:20px}
+.info-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.info-list li{display:flex;gap:14px;align-items:flex-start}
+.info-list a{font-weight:600;text-decoration:none;color:var(--ink);border-bottom:1.5px solid var(--sky)}
+.info-list a:hover{border-color:var(--slate)}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:6px 0;border-bottom:1px dashed var(--pastel)}
+.hours td:last-child{text-align:right;font-weight:600}
+.open-badge{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ice)}
+.open-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--slate)}
+.map-wrap{border-radius:20px;overflow:hidden;border:1.5px solid var(--pastel);background:var(--ice);position:relative}
+.map-wrap iframe{width:100%;height:280px;border:0;display:block}
+.map-foot{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--white)}
+.wa-btn{background:var(--slate);color:var(--white)}
+
+/* =========================================================
+   10. LEGALES
+   ========================================================= */
+.legal{max-width:820px;margin:0 auto}
+.legal h2{font-size:1.25rem;margin-top:32px}
+.legal ul{padding-left:20px}
+.legal li{margin-bottom:6px}
+.legal-meta{color:var(--ink-2);font-size:.92rem}
+.legal-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+
+/* Ajustes de la Tarea 6: galería en mosaico, contacto, franja de cierre del footer */
+.gallery{grid-auto-flow:dense}
+.contact-info{padding:24px;border-radius:24px}
+.contact-info .info-card{border:0}
+.contact-info .map-wrap{border:0}
+.footer-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:56px 0;border-bottom:1px solid rgba(173,208,255,.35)}
+.site-footer .t-bold > span:not(.w){color:var(--gold)}
+.btn-light,.site-footer .btn-light{background:var(--white);color:var(--ink)}
+.btn-light:hover{background:var(--ice);color:var(--ink)!important;text-decoration:none!important}
+.view h1{scroll-margin-top:var(--header-h)}
+
+/* Correcciones de la revisión final */
+.events-row .event-type{border:0;border-radius:0;background:none;min-width:0}
+.events-row .event-type+.event-type{border-left:1px solid var(--pastel)}
+.events-row .event-type:hover{transform:none;background:var(--ice)}
+.events-row h3{overflow-wrap:anywhere;hyphens:auto}
+.field,.contact-grid > *,.form-grid > *{min-width:0}
+.field select{max-width:100%}
+/* Contraste AA del texto pequeño sobre bloques de color */
+.band-ice .kicker,.band-ice .mp-tag,.kicker{color:var(--ink)}
+.band-dark .kicker,.site-footer .kicker,.page-hero .kicker{color:var(--white)!important}
+.band-dark .muted,.mini-pkg.pop .muted,.mini-pkg.pop .mp-tag{color:var(--white);opacity:1}
+.nums div{color:var(--white)}
+/* Anillo de foco visible sobre fondos azul pizarra */
+.site-footer :focus-visible,.band-dark :focus-visible,.mini-pkg.pop :focus-visible,.pkg.tier-2 :focus-visible{outline-color:var(--ice)}
+#reviews{scroll-margin-top:var(--header-h)}
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+.site-footer{background:var(--slate);color:var(--white);margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
+.site-footer h4{color:var(--ice);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.site-footer p{font-weight:500;font-size:1rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-footer a{color:var(--white);text-decoration:none;font-weight:600;font-size:1rem}
+.site-footer a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
+.site-footer .logo{color:var(--white);margin-bottom:16px}
+.site-footer .logo{--logo-main:var(--white);--logo-sub:var(--ice)}
+/* Sobre el azul pizarra la montaña pierde contraste: va sobre un recuadro blanco */
+.site-footer .logo-img{height:46px;padding:6px 8px;background:var(--white);border-radius:12px;box-sizing:content-box}
+.site-footer .logo:hover{text-decoration:none;color:var(--white)}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--ice);color:var(--ink)}
+.socials svg{width:20px;height:20px}
+.contact-mini li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.contact-mini svg{width:20px;height:20px;flex:none;color:var(--ice);margin-top:3px}
+.footer-bottom{border-top:1px solid rgba(173,208,255,.35);padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.95rem;font-weight:500}
+.footer-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Botón flotante WhatsApp */
+.fab-wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--slate);color:var(--white);
+  display:grid;place-items:center;box-shadow:var(--shadow-lg);transition:transform .2s}
+.fab-wa:hover{transform:scale(1.08)}
+.fab-wa svg{width:28px;height:28px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--white);padding:12px 18px;border-radius:12px;
+  font-weight:600;z-index:120;transition:transform .35s var(--ease);box-shadow:var(--shadow-lg);max-width:90vw}
+.toast{visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* =========================================================
+   12. RESPONSIVE
+   ========================================================= */
+@media (max-width:1024px){
+  .main-nav a{padding:10px 10px;font-size:.9rem}
+  .header-cta .btn-label{display:none}
+  .listing-body{grid-template-columns:1fr;gap:32px}
+  .quote-card{position:static}
+  .events-grid{grid-template-columns:repeat(3,1fr)}
+  .events-row{grid-template-columns:repeat(3,1fr)}
+  .events-row .event-type:nth-child(4){border-left:0}
+  .events-row .event-type:nth-child(n+4){border-top:1px solid var(--pastel)}
+  .pkg-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .pkg.tier-2,.pkg.tier-2:hover{transform:none}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid > div:first-child{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .hamburger{display:inline-flex}
+  .header-cta .btn{display:none}
+  .main-nav{position:fixed;top:var(--header-h);left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-lg);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.28s var(--ease)}
+  .main-nav.open{transform:none;opacity:1;pointer-events:auto}
+  .main-nav ul{flex-direction:column;padding:12px 16px 20px}
+  .main-nav a{padding:14px 16px;font-size:1rem;border-radius:12px}
+  .hero-ed{grid-template-columns:1fr;min-height:0}
+  .hero-photos{height:380px}
+  .hero-photos .hero-over{right:20px;bottom:-56px;width:130px;height:165px;border-width:6px!important}
+  .hero-caption{bottom:72px;left:20px}
+  .hero-photos .show-all{left:20px;bottom:24px}
+  .hero-panel{padding:80px 24px 44px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .two-col,.mv-grid,.cards-3,.split-head{grid-template-columns:1fr}
+  .split-head{gap:16px;align-items:start}
+  .numbers{grid-template-columns:repeat(2,1fr)}
+  .rounded-img img{height:300px}
+  .sp-main img{height:320px}
+  .sp-over{height:180px}
+  .ed-cols{grid-template-columns:1fr}
+  .ed-cols article{padding:20px 0}
+  .ed-cols article+article{border-left:0;border-top:1px solid var(--sky)}
+}
+@media (max-width:600px){
+  .container{padding:0 18px}
+  .section{padding:40px 0}
+  .amenities{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr}
+  .events-grid{grid-template-columns:repeat(2,1fr)}
+  .form-card{padding:22px}
+  .form-grid{grid-template-columns:1fr}
+  .pkg-picker{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .lb-stage{padding:0 8px;gap:6px}
+  .g-item:nth-child(5n+1){grid-column:auto}
+  .contact-info{padding:16px}
+  .lb-btn{width:42px;height:42px}
+  .hero-photos{height:300px}
+  .hero-meta{gap:18px}
+  .summary dl{grid-template-columns:1fr;gap:2px}
+  .summary dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:400px){
+  .hero-photos .hero-over{width:104px;height:132px;bottom:-48px;right:14px}
+  .hero-caption{bottom:auto;top:18px;left:18px}
+  .hero-photos .show-all{left:18px;bottom:18px;font-size:.8rem;padding:7px 12px}
+}
+
+/* =========================================================
+   13. EFECTOS GRÁFICOS
+   Solo se activan cuando JS añade .fx a <html>; sin JS todo se ve normal.
+   ========================================================= */
+/* Títulos: cada palabra sube desde una máscara, en cascada */
+.fx .fx-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}
+.fx .fx-title .wi{display:inline-block;transform:translateY(110%);opacity:0;
+  transition:transform .9s var(--ease),opacity .7s ease;transition-delay:calc(var(--i,0) * 70ms)}
+.fx .fx-title.in .wi{transform:none;opacity:1}
+/* Palabra destacada: solo color (sin trazo de marcador) */
+/* Imágenes: revelado con cortina de abajo hacia arriba + leve zoom de salida */
+/* Una cortina celeste se retira hacia arriba y la foto se asienta con un leve zoom de salida.
+   (Se usa una cortina en vez de recortar la <img>: una imagen recortada al 100 % no dispara la carga diferida.) */
+.sp-main{position:relative}
+.fx .fx-img::before{content:"";position:absolute;inset:0;z-index:1;background:var(--pastel);transform-origin:top;
+  transition:transform 1.1s var(--ease) var(--d,0ms);pointer-events:none}
+.fx .fx-img.in::before{transform:scaleY(0)}
+.fx .fx-img:not(.hero-main) img{transform:scale(1.18);transition:transform 1.6s var(--ease) var(--d,0ms)}
+.fx .fx-img.in img{transform:none}
+.fx .g-item.done img{transition:transform .5s var(--ease)}
+.fx .g-item.in:hover img{transform:scale(1.07)}
+/* Zoom lento continuo (efecto Ken Burns) en las fotos de portada */
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero-photos .hero-main img,.page-hero > img{animation:kenburns 22s ease-in-out infinite alternate}
+/* Parallax suave en las fotos con marco */
+.sp-over{transform:translateY(var(--py,0px));transition:transform .2s linear}
+/* Galería: velo azul y leyenda que sube al pasar el cursor */
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,62,143,0) 35%,rgba(0,62,143,.55));opacity:0;transition:opacity .45s;pointer-events:none}
+.g-item:hover::after,.g-item:focus-visible::after{opacity:1}
+.g-item .g-tag,.g-item .g-cap{z-index:2}
+.g-item .g-cap{transition:transform .45s var(--ease);transform:translateY(4px)}
+.g-item:hover .g-cap{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .fx .fx-title .wi,.fx .fx-img img{transform:none!important;opacity:1!important;transition:none!important}
+  .fx .fx-img::before{display:none}
+  .hero-photos .hero-main img,.page-hero > img{animation:none!important}
+  .hero-photos .hero-over,.sp-over{transform:none!important}
+}
+
+/* =========================================================
+   14. MOTION GRAPHICS (Anime.js): intro de portada y montañas SVG
+   ========================================================= */
+.intro-lock{overflow:hidden}
+.intro-on body > *:not(#intro){visibility:hidden}
+.intro{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,var(--white) 0%,var(--ice) 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.intro-inner{position:relative;z-index:2;text-align:center;padding:0 24px;margin-top:-6vh}
+.intro-img{display:block;width:min(340px,72vw);height:auto;margin:0 auto;opacity:0}
+.intro-kicker{margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);opacity:0}
+.intro-ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh;z-index:1}
+.intro-ridges path{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linejoin:round;opacity:.9}
+.intro-ridges path:nth-child(2){stroke:var(--steel)}
+.intro-ridges path:nth-child(3){stroke:var(--sky)}
+.intro-skip{position:absolute;right:24px;bottom:24px;z-index:3;background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem}
+.intro-skip:hover{background:var(--ink);color:var(--white)}
+.intro svg path.pre{stroke-dasharray:3000;stroke-dashoffset:3000}
+
+/* Franjas de cordillera: 3 capas con parallax + línea de cresta que se dibuja */
+.ridge{position:relative;height:clamp(80px,11vw,160px);background:var(--ridge-bg,var(--white));overflow:hidden;margin-bottom:-1px}
+.ridge svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
+.ridge .r-line{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linejoin:round}
+.ridge-light{--ridge-bg:var(--ice)}
+.ridge-light .l1{fill:var(--pastel)}
+.ridge-light .l2{fill:var(--sky);opacity:.55}
+.ridge-light .l3{fill:var(--white)}
+.ridge-dark .l1{fill:var(--pastel)}
+.ridge-dark .l2{fill:var(--steel)}
+.ridge-dark .l3{fill:var(--slate)}
+.mg .ridge:not(.drawn) .r-layer{opacity:0}
+@media (prefers-reduced-motion:reduce){ .intro{display:none!important} .mg .ridge .r-layer{opacity:1!important} }
+
+/* =========================================================
+   15. TARJETAS DE PAQUETES DINÁMICAS
+   ========================================================= */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.pkg-grid{perspective:1400px}
+/* El precio va en un <span> dentro de .t-bold: que no herede el azul de "palabra destacada" */
+.pkg .t-bold > .pkg-amount{color:inherit}
+.pkg{transform-style:preserve-3d;will-change:transform}
+/* Brillo que sigue al cursor */
+.pkg-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.6),transparent 48%)}
+.pkg.tier-2 .pkg-glare{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(173,208,255,.35),transparent 48%)}
+.pkg:hover .pkg-glare{opacity:1}
+/* El número decorativo se mueve en sentido contrario (profundidad) */
+.pkg-num{transform:translate(calc(var(--tx,0) * 1px),calc(var(--ty,0) * 1px));transition:transform .2s}
+/* Paquete popular: borde degradado giratorio + halo que respira */
+.pkg.tier-2::before{content:"";position:absolute;inset:-3px;border-radius:23px;padding:3px;pointer-events:none;
+  background:conic-gradient(from var(--ang),var(--ice),var(--steel) 25%,var(--white) 50%,var(--pastel) 75%,var(--ice));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:pk-spin 4s linear infinite}
+@keyframes pk-spin{to{--ang:360deg}}
+.pkg.tier-2{animation:pk-glow 3.2s ease-in-out infinite}
+@keyframes pk-glow{0%,100%{box-shadow:0 18px 40px rgba(0,62,143,.35)}50%{box-shadow:0 22px 60px rgba(0,62,143,.6),0 0 0 6px rgba(173,208,255,.35)}}
+@keyframes pk-float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+/* Destello que cruza el botón al pasar el cursor por la tarjeta */
+.pkg .btn{position:relative;overflow:hidden}
+.pkg .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .8s var(--ease);pointer-events:none}
+.pkg:hover .btn::after{transform:translateX(120%)}
+/* Íconos de la lista: rebote al pasar el cursor */
+.pkg li svg{transition:transform .35s var(--ease)}
+.pkg li:hover svg{transform:scale(1.25) rotate(-8deg)}
+/* Antes de la entrada animada */
+.pk-anim:not(.pk-in) .pkg,.pk-anim:not(.pk-in) .pkg li,.pk-anim:not(.pk-in) .pkg .spec{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .pkg.tier-2,.pkg.tier-2::before,.pkg .badge{animation:none!important}
+  .pkg .btn::after{display:none}
+}
+
+/* =========================================================
+   16. COLLAGES (portada, Momentos, Quiénes Somos, galería bento)
+   ========================================================= */
+/* Portada: tercera foto apilada arriba */
+.hero-photos .hero-top{position:absolute;right:-28px;top:44px;width:190px;height:140px;padding:0;background:var(--pastel);overflow:hidden;z-index:3;
+  transform:translateY(var(--py,0px)) rotate(3deg);transition:transform .4s var(--ease)}
+.hero-photos .hero-top:hover{transform:translateY(calc(var(--py,0px) - 6px)) rotate(1deg)}
+.hero-photos .hero-top img{width:100%;height:100%;object-fit:cover}
+
+/* Momentos: bento de 6 */
+.moments{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;
+  grid-template-areas:"a a b c" "a a d c" "e f f c"}
+.mo-item{position:relative;border:0;padding:0;overflow:hidden;border-radius:var(--radius);background:var(--pastel);cursor:zoom-in}
+.mo-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.mo-item:hover img{transform:scale(1.06)}
+.mo-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,36,58,.7));opacity:0;transition:opacity .4s}
+.mo-item:hover::after,.mo-item:focus-visible::after{opacity:1}
+.mo-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:var(--white);font-weight:700;font-size:.9rem;text-align:left;
+  opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
+.mo-item:hover .mo-cap,.mo-item:focus-visible .mo-cap{opacity:1;transform:none}
+.mo-1{grid-area:a}.mo-2{grid-area:b}.mo-3{grid-area:c}.mo-4{grid-area:d}.mo-5{grid-area:e}.mo-6{grid-area:f}
+.mo-1{border-radius:28px 6px 6px 6px}.mo-3{border-radius:6px 28px 6px 6px}
+
+/* Quiénes Somos: collage de 3 escalonado */
+.about-collage{position:relative;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:230px 170px 120px;gap:14px;padding-bottom:36px}
+.about-collage > div{overflow:hidden;background:var(--pastel)}
+.about-collage img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-a{grid-column:1;grid-row:1 / 3;border-radius:120px 120px 6px 6px}
+.ac-b{grid-column:2;grid-row:1;border-radius:6px;margin-top:40px}
+.ac-c{grid-column:2;grid-row:2 / 4;border-radius:6px;margin-left:-60px;position:relative;z-index:2;transform:translateY(var(--py,0px))}
+.ac-badge{position:absolute;left:24px;top:24px;z-index:3;width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--ink);
+  display:grid;place-content:center;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;box-shadow:var(--shadow)}
+.ac-badge b{display:block;font-size:1.35rem;letter-spacing:0;order:2}
+.about-collage .sp-note{left:0;bottom:0}
+
+/* Galería: bento que se repite cada 8 fotos */
+.gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
+.gallery .g-item{aspect-ratio:auto;height:100%}
+.gallery .g-item:nth-child(8n+1){grid-column:span 2;grid-row:span 2}
+.gallery .g-item:nth-child(8n+4){grid-row:span 2}
+.gallery .g-item:nth-child(8n+6){grid-column:span 2}
+.gallery .g-item:nth-child(8n+7){grid-row:span 2}
+
+@media (max-width:860px){
+  .hero-photos .hero-top{right:20px;top:20px;width:120px;height:90px;border-width:5px!important}
+  .moments{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "d c" "e f"}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .gallery .g-item:nth-child(8n+6){grid-column:span 2}
+}
+@media (max-width:600px){
+  .about-collage{grid-template-rows:180px 130px 100px}
+  .ac-c{margin-left:-36px}
+  .ac-badge{width:70px;height:70px;left:14px;top:14px}
+  .hero-photos .hero-top{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .hero-photos .hero-top,.ac-c{transform:none!important} }
+</style>
+</head>
+
+<body>
+<a class="sr-only" href="#main">Saltar al contenido</a>
+
+<!-- =========================================================
+     SPRITE DE ICONOS SVG (reutilizados con <use>)
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path fill="none" stroke="#14243A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 19l6-9 4 5 3-4 7 8H2z"/><path fill="none" stroke="#003E8F" stroke-width="1.8" stroke-linecap="round" d="M4 6c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M3 13l2-6h14l2 6v5H3v-5zM3 13h18"/><circle cx="7" cy="17" r="1.6" fill="currentColor"/><circle cx="17" cy="17" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22v-6M7 16h10l-3-4h2l-4-5h1.5L12 2 8.5 7H10l-4 5h2l-3 4z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10M8 3v10M16 3v10M10 3v10M14 3v10M6 13h12l-1 3H7l-1-3zM7 16l-1 6M17 16l1 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5l3 3 6-6.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 6.6 7.2.7-5.4 4.9 1.6 7.1L12 17.6 5.6 21.3l1.6-7.1L1.8 9.3 9 8.6z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M22 9L12 4 2 9l10 5 10-5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2 20l7-12 4 6 3-4 6 10z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h5v5H3zM10 3h4v5h-4zM16 3h5v5h-5zM3 10h5v4H3zM10 10h4v4h-4zM16 10h5v4h-5zM3 16h5v5H3zM10 16h4v5h-4zM16 16h5v5h-5z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2H14c-3.4 0-4 2.5-4 4.2v2.3H7.5V12H10v10h4V12h3l.5-3.5z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6A7.9 7.9 0 0 0 21 10V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  </defs>
+</svg>
+
+<!-- =========================================================
+     HEADER FIJO
+     ========================================================= -->
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#/home" data-link aria-label="Salón Brisas del Norte, ir al inicio">
+      <img class="logo-img" src="assets/logo-marca.webp" alt="" width="240" height="129">
+      <span class="logo-word"><b>BRISAS</b><small>DEL NORTE</small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#/home" data-route="home">Inicio</a></li>
+        <li><a href="#/quienes-somos" data-route="quienes-somos">Quiénes somos</a></li>
+        <li><a href="#/paquetes" data-route="paquetes">Paquetes</a></li>
+        <li><a href="#/galeria" data-route="galeria">Galería</a></li>
+        <li><a href="#/contacto" data-route="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn-primary" href="#/contacto"><svg><use href="#i-cal"/></svg><span class="btn-label">Reservar fecha</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =========================================================
+     VISTA: HOME
+     ========================================================= -->
+<section class="view" data-view="home" aria-labelledby="home-title">
+  <!-- Hero editorial: foto principal + foto superpuesta (renderizadas por JS) y panel celeste -->
+  <div class="hero-ed">
+    <div class="hero-photos" id="heroGrid"></div>
+    <div class="hero-panel band-ice">
+      <span class="kicker">Salón de eventos · Chalatenango</span>
+      <h1 id="home-title" class="t-serif">Celebra con la <em>brisa</em> de las montañas</h1>
+      <p class="muted">Bodas, quince años, graduaciones y eventos corporativos para hasta 200 invitados, a dos cuadras del Parque Central José Matías Delgado.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#/contacto">Reservar fecha</a>
+        <a class="link-arrow" href="#/paquetes">Ver paquetes</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ridge ridge-light" aria-hidden="true"></div>
+
+  <div class="container listing-body">
+    <!-- Columna izquierda: el espacio (estilo serif, emotivo) -->
+    <div>
+      <span class="kicker">El espacio</span>
+      <h2 class="t-serif sec-title">Un salón con vista a la <em>sierra chalateca</em></h2>
+      <p class="muted lead">Salón climatizado, jardín panorámico y parqueo privado en Barrio El Centro. Todo lo que necesitas para recibir hasta 200 invitados con comodidad.</p>
+
+      <ol class="ed-rows">
+        <li><div><h3>Vista panorámica a las montañas</h3><p>Jardín y terraza con vista a la sierra chalateca, ideal para ceremonias al atardecer.</p></div></li>
+        <li><div><h3>Ubicación céntrica</h3><p>A 2 cuadras del Parque Central José Matías Delgado: fácil de encontrar para tus invitados.</p></div></li>
+        <li><div><h3>Coordinación personalizada</h3><p>Un coordinador te acompaña desde la primera visita hasta el cierre del evento.</p></div></li>
+      </ol>
+
+      <span class="kicker" style="margin-top:40px">Instalaciones</span>
+      <ul class="amenities">
+        <li><svg><use href="#i-car"/></svg>Estacionamiento privado para 40 vehículos</li>
+        <li><svg><use href="#i-snow"/></svg>Aire acondicionado central</li>
+        <li><svg><use href="#i-tree"/></svg>Jardín panorámico</li>
+        <li><svg><use href="#i-sound"/></svg>Sistema de audio profesional</li>
+        <li><svg><use href="#i-chair"/></svg>Mobiliario tipo Tiffany</li>
+        <li><svg><use href="#i-shield"/></svg>Seguridad y planta eléctrica de respaldo</li>
+      </ul>
+
+      <span class="kicker" style="margin-top:40px">Ideal para</span>
+      <div class="chips">
+        <span class="chip">Bodas</span><span class="chip">Quince años</span><span class="chip">Eventos corporativos</span>
+        <span class="chip">Graduaciones</span><span class="chip">Reuniones familiares</span>
+      </div>
+    </div>
+
+    <!-- Columna derecha: tarjeta flotante de cotización rápida -->
+    <aside aria-label="Cotización rápida">
+      <form class="quote-card" id="quickQuote" novalidate>
+        <div class="quote-price"><b id="qqFrom">$650</b><span class="muted">USD · por evento</span></div>
+        <div class="quote-fields">
+          <div class="qf-row">
+            <div class="qf"><label for="qqDate">Fecha</label><input type="date" id="qqDate" required></div>
+            <div class="qf"><label for="qqGuests">Invitados</label><input type="number" id="qqGuests" min="1" max="200" value="100" required></div>
+          </div>
+          <div class="qf"><label for="qqType">Tipo de evento</label>
+            <select id="qqType">
+              <option>Boda</option><option>Quince años</option><option>Evento corporativo</option>
+              <option>Graduación</option><option>Reunión familiar</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="qf"><label for="qqPkg">Paquete</label>
+            <select id="qqPkg"></select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Solicitar cotización</button>
+        <p class="quote-note">Cotizar no tiene costo ni compromiso.</p>
+        <div class="quote-warn" id="qqWarn" role="status"></div>
+        <div class="quote-lines" id="qqLines"></div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Paquetes (estilo grueso: datos y acción) -->
+  <div class="section band-ice">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <span class="kicker">Paquetes</span>
+          <h2 class="t-bold big-title">Elige tu <span>fiesta.</span></h2>
+        </div>
+        <div>
+          <p class="muted">Tres paquetes con precios referenciales claros. Personalizamos cada uno según tu evento.</p>
+          <a class="link-arrow" href="#/paquetes">Comparar paquetes en detalle</a>
+        </div>
+      </div>
+      <div class="cards-3" id="miniPkgs"></div>
+    </div>
+  </div>
+
+  <!-- Cifras (estilo grueso sobre azul pizarra) -->
+  <div class="ridge ridge-dark" style="--ridge-bg:var(--ice)" aria-hidden="true"></div>
+  <div class="section band-dark">
+    <div class="container split-head" style="margin-bottom:0">
+      <div>
+        <span class="kicker">En cifras</span>
+        <h2 class="t-bold big-title">600+ fiestas <span>y contando.</span></h2>
+      </div>
+      <div class="nums">
+        <div><b>200</b>invitados de capacidad</div>
+        <div><b>40</b>parqueos privados</div>
+        <div><b>4.97</b>promedio en 128 reseñas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Momentos: collage tipo bento -->
+  <div class="section moments-sec">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <span class="kicker">Galería</span>
+          <h2 class="t-serif sec-title">Momentos en <em>Brisas del Norte</em></h2>
+        </div>
+        <a class="link-arrow" href="#/galeria">Ver galería completa</a>
+      </div>
+      <div class="moments" id="moments"></div>
+    </div>
+  </div>
+
+  <!-- Reseñas (estilo serif) -->
+  <div class="section" id="reviews">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <span class="kicker">★ 4.97 · 128 reseñas</span>
+          <h2 class="t-serif sec-title">Lo que dicen <em>nuestros invitados</em></h2>
+        </div>
+        <p class="muted">Familias y empresas que celebraron sus momentos más importantes con nosotros.</p>
+      </div>
+      <div class="cards-3">
+        <blockquote class="testimonial">
+          <p>“La boda fue un sueño. El jardín al atardecer con las montañas de fondo fue lo que más comentaron nuestros invitados.”</p>
+          <footer><b>Andrea y Mario</b><span class="muted">Boda · marzo 2026</span></footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“Organizamos los quince de nuestra hija con el Paquete Celebración. Todo puntual, limpio y el audio excelente.”</p>
+          <footer><b>Familia Landaverde</b><span class="muted">Quince años · julio 2026</span></footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“Para nuestra convención anual fue perfecto: aire acondicionado, parqueo amplio y atención muy profesional.”</p>
+          <footer><b>Cooperativa del Norte</b><span class="muted">Evento corporativo · 2025</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: QUIÉNES SOMOS
+     ========================================================= -->
+<section class="view" data-view="quienes-somos" aria-labelledby="about-title">
+  <div class="page-hero">
+    <img data-src="about-hero" alt="Montañas de Chalatenango al atardecer">
+    <div class="container">
+      <span class="kicker" style="color:var(--ice)">Desde 2019</span>
+      <h1 id="about-title" class="t-serif">Hospitalidad <em>chalateca</em> con vista a las montañas</h1>
+      <p>Desde 2019 creamos un espacio moderno donde las familias y empresas del norte celebran sus momentos más importantes.</p>
+    </div>
+  </div>
+
+  <!-- Historia: texto + fotos superpuestas -->
+  <div class="section">
+    <div class="container two-col">
+      <div>
+        <span class="kicker">Nuestra historia</span>
+        <h2 class="t-serif sec-title">Nacimos en el <em>corazón</em> de Chalatenango</h2>
+        <p>Salón Brisas del Norte abrió sus puertas en <strong>2019</strong> en Barrio El Centro, a solo dos cuadras del Parque Central José Matías Delgado. Lo soñamos como un lugar moderno y luminoso donde la brisa fresca de la montaña y la calidez de nuestra gente fueran parte de cada celebración.</p>
+        <p>Hoy somos el salón de referencia en Chalatenango Sur para bodas, quince años, graduaciones, eventos corporativos y reuniones familiares, con capacidad para hasta 200 invitados.</p>
+        <ol class="timeline" style="margin-top:28px">
+          <li><b>2019 · Apertura</b><span class="muted">Inauguramos el salón principal y el jardín panorámico.</span></li>
+          <li><b>2021 · Climatización total</b><span class="muted">Instalamos aire acondicionado central y planta eléctrica.</span></li>
+          <li><b>2023 · Audio profesional</b><span class="muted">Sumamos sistema de sonido e iluminación escénica.</span></li>
+          <li><b>2026 · +600 eventos</b><span class="muted">Más de seiscientas celebraciones realizadas con éxito.</span></li>
+        </ol>
+      </div>
+      <div class="about-collage">
+        <div class="ac-a fx-img"><img data-src="about-story" alt="Salón principal montado para una boda"></div>
+        <div class="ac-b fx-img" style="--d:200ms"><img data-src="about-team" alt="Recepción con sillas tipo Tiffany"></div>
+        <div class="ac-c framed fx-img" style="--d:400ms" data-parallax="0.08"><img data-src="about-garden" alt="Ceremonia en el jardín al atardecer"></div>
+        <span class="ac-badge"><b>2019</b>desde</span>
+        <span class="sp-note">Barrio El Centro · 3ª Av. Sur #14</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misión, visión y propuesta: columnas editoriales -->
+  <div class="section band-ice">
+    <div class="container">
+      <div class="ed-cols">
+        <article><h3 class="t-serif">Misión</h3><p class="muted">Ofrecer un espacio cómodo, seguro y elegante con atención personalizada, para que cada cliente disfrute su evento sin preocupaciones.</p></article>
+        <article><h3 class="t-serif">Visión</h3><p class="muted">Ser el salón de eventos más recomendado del norte de El Salvador por la calidad de su servicio y la belleza de su entorno.</p></article>
+        <article><h3 class="t-serif">Propuesta de valor</h3><p class="muted">Instalaciones modernas, precios transparentes, coordinador dedicado y la hospitalidad local que nos caracteriza.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Versatilidad y estándares -->
+  <div class="section">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <span class="kicker">Versatilidad</span>
+          <h2 class="t-serif sec-title">Un espacio, <em>cientos</em> de celebraciones</h2>
+        </div>
+        <p class="muted">Adaptamos montaje, iluminación y mobiliario al tipo de evento que imaginas.</p>
+      </div>
+      <div class="events-row">
+        <div class="event-type"><svg><use href="#i-heart"/></svg><h3>Bodas</h3></div>
+        <div class="event-type"><svg><use href="#i-crown"/></svg><h3>Quince años</h3></div>
+        <div class="event-type"><svg><use href="#i-brief"/></svg><h3>Corporativos</h3></div>
+        <div class="event-type"><svg><use href="#i-cap"/></svg><h3>Graduaciones</h3></div>
+        <div class="event-type"><svg><use href="#i-home"/></svg><h3>Familiares</h3></div>
+      </div>
+
+      <div class="standards">
+        <span class="kicker">Nuestros estándares</span>
+        <ol class="ed-rows">
+          <li><div><h3>Coordinador asignado</h3><p>Una sola persona de contacto antes y durante tu evento.</p></div></li>
+          <li><div><h3>Limpieza y seguridad</h3><p>Protocolos de higiene, personal de seguridad y planta eléctrica.</p></div></li>
+          <li><div><h3>Proveedores locales</h3><p>Trabajamos con talento chalateco en catering, flores y música.</p></div></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#/paquetes">Ver paquetes</a>
+          <a class="link-arrow" href="#/galeria">Ver galería</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cifras -->
+  <div class="ridge ridge-dark" aria-hidden="true"></div>
+  <div class="section band-dark">
+    <div class="container split-head" style="margin-bottom:0">
+      <div>
+        <span class="kicker">En cifras</span>
+        <h2 class="t-bold big-title">7 años <span>celebrando.</span></h2>
+      </div>
+      <div class="nums">
+        <div><b>600+</b>eventos realizados</div>
+        <div><b>200</b>invitados de capacidad</div>
+        <div><b>4.97</b>promedio en 128 reseñas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: NUESTROS PAQUETES
+     ========================================================= -->
+<section class="view" data-view="paquetes" aria-labelledby="pkg-title">
+  <div class="section band-ice pkg-page">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <span class="kicker">Paquetes</span>
+          <h1 id="pkg-title" class="t-bold big-title">Paquetes para cada <span>celebración.</span></h1>
+        </div>
+        <p class="muted">Precios referenciales en USD. Al cotizar, ajustamos montaje, menú y decoración a tu evento.</p>
+      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+
+      <!-- Tabla comparativa -->
+      <h2 class="t-bold" style="font-size:clamp(1.8rem,3vw,2.4rem);margin:72px 0 0">Compara <span>en detalle.</span></h2>
+      <div class="compare-wrap" style="margin-top:24px">
+        <table class="compare" aria-label="Comparación de paquetes">
+          <thead>
+            <tr><th scope="col">Incluye</th><th scope="col">Esencial</th><th scope="col" class="hl">Celebración</th><th scope="col">Todo Incluido</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Precio referencial</td><td>$350</td><td class="hl">$650</td><td>$1,150</td></tr>
+            <tr><td>Capacidad</td><td>60 invitados</td><td class="hl">120 invitados</td><td>200 invitados</td></tr>
+            <tr><td>Horas de alquiler</td><td>4 horas</td><td class="hl">6 horas</td><td>8 horas</td></tr>
+            <tr><td>Aire acondicionado y parqueo</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Mobiliario tipo Tiffany</td><td>Básico</td><td class="hl">Completo</td><td>Completo + lounge</td></tr>
+            <tr><td>Sistema de audio profesional</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓ + DJ</td></tr>
+            <tr><td>Uso del jardín panorámico</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Decoración temática</td><td class="no">—</td><td class="hl">Centros de mesa</td><td>Integral</td></tr>
+            <tr><td>Menú / bocadillos</td><td class="no">—</td><td class="hl">Bocadillos</td><td>Menú 3 tiempos</td></tr>
+            <tr><td>Coordinador de evento</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓ + meseros</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="section-head" style="margin:0 auto 24px;text-align:center">
+        <span class="kicker">Antes de reservar</span>
+        <h2 class="t-bold" style="font-size:clamp(1.8rem,3vw,2.4rem)">Preguntas <span>frecuentes.</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Cómo aparto mi fecha?</summary><p>Envía tu solicitud desde Contacto. Te confirmamos disponibilidad en menos de 24 horas hábiles y la fecha queda reservada con un anticipo del 30 %.</p></details>
+        <details><summary>¿Puedo traer mis propios proveedores?</summary><p>Sí. En los paquetes Esencial y Celebración puedes traer catering y decoración propios, siguiendo nuestras políticas de uso.</p></details>
+        <details><summary>¿Hay horas adicionales?</summary><p>Sí, cada hora adicional tiene un costo referencial de $60 USD, sujeto a disponibilidad.</p></details>
+        <details><summary>¿Puedo visitar el salón antes de reservar?</summary><p>Claro. Agenda tu visita de lunes a sábado de 8:00 a.m. a 6:00 p.m. por WhatsApp al +503 7845-9210.</p></details>
+      </div>
+      <p style="text-align:center;margin-top:28px"><a class="link-arrow" href="#/politicas">Leer las políticas de reserva</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: GALERY
+     ========================================================= -->
+<section class="view" data-view="galeria" aria-labelledby="gal-title">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Galería</span>
+        <h1 id="gal-title" class="t-serif sec-title" style="font-size:clamp(2.4rem,4.6vw,3.6rem)">Recorre <em>Brisas del Norte</em></h1>
+        <p class="muted">Filtra por categoría y haz clic en cualquier foto para verla en pantalla completa.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar fotos por categoría" id="filters"></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: CONTACTO
+     ========================================================= -->
+<section class="view" data-view="contacto" aria-labelledby="contact-title">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Contacto</span>
+        <h1 id="contact-title" class="t-bold big-title">Reserva tu <span>fecha.</span></h1>
+        <p class="muted">Cuéntanos sobre tu evento y te responderemos en menos de 24 horas hábiles.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Formulario -->
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="fName">Nombre completo <span class="req">*</span></label>
+                <input id="fName" name="nombre" type="text" autocomplete="name" placeholder="Ej. María José Hernández">
+                <span class="error-msg" id="eName">Ingresa tu nombre y apellido.</span>
+              </div>
+              <div class="field">
+                <label for="fEmail">Correo electrónico <span class="req">*</span></label>
+                <input id="fEmail" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                <span class="error-msg">Ingresa un correo válido.</span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Teléfono / WhatsApp <span class="req">*</span></label>
+                <input id="fPhone" name="telefono" type="tel" autocomplete="tel" placeholder="+503 7000-0000">
+                <span class="error-msg">Ingresa un número de al menos 8 dígitos.</span>
+              </div>
+              <div class="field">
+                <label for="fDate">Fecha tentativa del evento <span class="req">*</span></label>
+                <input id="fDate" name="fecha" type="date">
+                <span class="error-msg">Elige una fecha a partir de mañana.</span>
+              </div>
+              <div class="field">
+                <label for="fGuests">Cantidad estimada de invitados <span class="req">*</span></label>
+                <input id="fGuests" name="invitados" type="number" min="1" max="200" placeholder="Ej. 100">
+                <span class="error-msg" id="eGuests">Indica entre 1 y 200 invitados.</span>
+                <span class="hint" id="guestHint"></span>
+              </div>
+              <div class="field full">
+                <label for="fPkg">Tipo de paquete <span class="req">*</span></label>
+                <select id="fPkg" name="paquete"></select>
+                <div class="pkg-picker" id="pkgPicker" aria-hidden="true" style="margin-top:6px"></div>
+                <span class="error-msg">Selecciona un paquete.</span>
+              </div>
+              <div class="field full">
+                <label for="fType">Tipo de evento</label>
+                <select id="fType" name="evento">
+                  <option>Boda</option><option>Quince años</option><option>Evento corporativo</option>
+                  <option>Graduación</option><option>Reunión familiar</option><option>Otro</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="fMsg">Mensaje <span class="req">*</span></label>
+                <textarea id="fMsg" name="mensaje" maxlength="800" placeholder="Cuéntanos sobre tu evento: horario, decoración, menú, necesidades especiales…"></textarea>
+                <span class="error-msg">Escribe un mensaje de al menos 10 caracteres.</span>
+                <span class="hint"><span id="msgCount">0</span>/800 caracteres</span>
+              </div>
+              <div class="field full">
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
+                  <input type="checkbox" id="fTerms" style="margin-top:5px;width:18px;height:18px;accent-color:var(--slate)">
+                  <span>Acepto las <a href="#/politicas">Políticas de Reserva y Uso</a> y la <a href="#/privacidad">Política de Privacidad</a>.</span>
+                </label>
+                <span class="error-msg">Debes aceptar las políticas para continuar.</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit"><svg><use href="#i-mail"/></svg>Enviar solicitud</button>
+              <span class="hint">Los campos con <b>*</b> son obligatorios.</span>
+            </div>
+          </form>
+
+          <!-- Confirmación visual -->
+          <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+            <div class="success-icon"><svg><use href="#i-check"/></svg></div>
+            <h2 class="t-bold" style="font-size:2.2rem">¡Solicitud <span>recibida!</span></h2>
+            <p class="muted">Gracias. Hemos registrado tu solicitud con el folio <b id="folio"></b>. Un coordinador te contactará en menos de 24 horas hábiles.</p>
+            <div class="summary"><dl id="summaryList"></dl></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn btn-primary" id="waConfirm" href="https://wa.me/50378459210" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Confirmar por WhatsApp</a>
+              <button class="btn btn-secondary" type="button" id="newRequest">Enviar otra solicitud</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información directa -->
+        <div class="contact-info band-ice">
+          <div class="info-card">
+            <h2 style="font-size:1.2rem">Información de contacto</h2>
+            <ul class="info-list">
+              <li><span class="icon-bubble"><svg><use href="#i-pin"/></svg></span><div><b>Dirección</b><br>Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, Chalatenango Sur, El Salvador<br><span class="muted">A 2 cuadras del Parque Central José Matías Delgado</span></div></li>
+              <li><span class="icon-bubble"><svg><use href="#i-phone"/></svg></span><div><b>Teléfono</b><br><a href="tel:+50323014890">+503 2301-4890</a></div></li>
+              <li><span class="icon-bubble"><svg><use href="#i-wa"/></svg></span><div><b>WhatsApp</b><br><a href="https://wa.me/50378459210" target="_blank" rel="noopener">+503 7845-9210</a></div></li>
+              <li><span class="icon-bubble"><svg><use href="#i-mail"/></svg></span><div><b>Correo</b><br><a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a></div></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+              <h2 style="font-size:1.2rem;margin:0">Horario de atención</h2>
+              <span class="open-badge" id="openBadge">—</span>
+            </div>
+            <table class="hours">
+              <tr><td>Lunes a Sábado</td><td>8:00 a.m. – 6:00 p.m.</td></tr>
+              <tr><td>Domingo</td><td>Solo eventos programados</td></tr>
+            </table>
+            <a class="btn wa-btn btn-block" style="margin-top:18px" href="https://wa.me/50378459210?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Sal%C3%B3n%20Brisas%20del%20Norte" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          </div>
+
+          <div class="map-wrap">
+            <iframe title="Mapa de ubicación: Barrio El Centro, Chalatenango, El Salvador" loading="lazy"
+              src="https://www.google.com/maps?q=Parque%20Central%20Chalatenango%2C%20El%20Salvador&z=16&output=embed"></iframe>
+            <div class="map-foot">
+              <span><b>Chalatenango, El Salvador</b><br><span class="muted">Barrio El Centro</span></span>
+              <a class="btn btn-soft" href="https://www.google.com/maps/search/?api=1&query=Parque+Central+Chalatenango+El+Salvador" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: POLÍTICAS DE RESERVA Y USO
+     ========================================================= -->
+<section class="view" data-view="politicas" aria-labelledby="pol-title">
+  <div class="section">
+    <div class="container legal">
+      <span class="kicker">Legal</span>
+      <h1 id="pol-title" class="t-serif sec-title">Políticas de Reserva y Uso</h1>
+      <p class="legal-meta">Última actualización: 1 de diciembre de 2026 · Salón Brisas del Norte, Chalatenango, El Salvador.</p>
+
+      <h2>1. Solicitud y confirmación de reserva</h2>
+      <p>Toda reserva inicia con una solicitud enviada desde nuestro formulario, por WhatsApp (+503 7845-9210), teléfono (+503 2301-4890) o correo (reservas@brisasdelnortesv.com). La fecha queda <strong>confirmada únicamente</strong> al recibir el anticipo y firmar el contrato de servicio.</p>
+
+      <h2>2. Anticipo y forma de pago</h2>
+      <ul>
+        <li>Se requiere un anticipo del <strong>30 %</strong> del valor del paquete para bloquear la fecha.</li>
+        <li>El saldo restante debe liquidarse a más tardar <strong>7 días antes</strong> del evento.</li>
+        <li>Aceptamos transferencia bancaria, depósito y efectivo en nuestras oficinas. Todos los precios están expresados en dólares estadounidenses (USD).</li>
+        <li>Los precios publicados son referenciales y pueden variar según fecha, temporada y servicios adicionales.</li>
+      </ul>
+
+      <h2>3. Cambios de fecha y cancelaciones</h2>
+      <ul>
+        <li>Cambio de fecha sin costo con al menos <strong>30 días</strong> de anticipación, sujeto a disponibilidad (una sola vez).</li>
+        <li>Cancelaciones con más de 60 días: se reembolsa el 50 % del anticipo.</li>
+        <li>Cancelaciones con menos de 60 días: el anticipo no es reembolsable.</li>
+        <li>En caso de fuerza mayor declarada por autoridades, se reprogramará el evento sin penalidad.</li>
+      </ul>
+
+      <h2>4. Horarios y tiempo de uso</h2>
+      <p>Las horas de alquiler corresponden a cada paquete (4, 6 u 8 horas) e incluyen el desarrollo del evento. Se otorgan 2 horas previas sin costo para montaje de proveedores. Cada hora adicional tiene un costo referencial de $60 USD. Los eventos deben concluir a más tardar a la 1:00 a.m., conforme a la normativa municipal.</p>
+
+      <h2>5. Capacidad y seguridad</h2>
+      <ul>
+        <li>La capacidad máxima del salón es de <strong>200 personas</strong>; no se permite exceder el aforo del paquete contratado.</li>
+        <li>Está prohibido el uso de pirotecnia, velas sin protector y confeti metálico dentro del salón.</li>
+        <li>No se permite fumar en áreas cerradas; existe un área designada en el jardín.</li>
+        <li>El estacionamiento privado tiene cupo para 40 vehículos y es vigilado durante el evento.</li>
+      </ul>
+
+      <h2>6. Proveedores externos</h2>
+      <p>El cliente puede contratar proveedores externos de catering, decoración y música, quienes deberán registrarse con el coordinador al menos 5 días antes y respetar los horarios de montaje y desmontaje.</p>
+
+      <h2>7. Daños y depósito de garantía</h2>
+      <p>Se solicita un depósito de garantía reembolsable de $100 USD, que se devuelve dentro de los 5 días hábiles posteriores al evento si no hay daños en instalaciones o mobiliario.</p>
+
+      <h2>8. Contacto</h2>
+      <p>Para dudas sobre estas políticas escríbenos a <a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a> o visítanos en Barrio El Centro, 3ª Avenida Sur #14, Chalatenango.</p>
+
+      <div class="legal-nav">
+        <a class="btn btn-primary" href="#/contacto">Reservar fecha</a>
+        <a class="btn btn-secondary" href="#/privacidad">Ver Política de Privacidad</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     VISTA: POLÍTICA DE PRIVACIDAD
+     ========================================================= -->
+<section class="view" data-view="privacidad" aria-labelledby="priv-title">
+  <div class="section">
+    <div class="container legal">
+      <span class="kicker">Legal</span>
+      <h1 id="priv-title" class="t-serif sec-title">Política de Privacidad</h1>
+      <p class="legal-meta">Última actualización: 1 de diciembre de 2026.</p>
+
+      <h2>1. Responsable de los datos</h2>
+      <p>Salón Brisas del Norte, con domicilio en Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, El Salvador, es responsable del tratamiento de los datos personales que nos proporcionas.</p>
+
+      <h2>2. Datos que recopilamos</h2>
+      <ul>
+        <li>Nombre completo, correo electrónico y teléfono/WhatsApp.</li>
+        <li>Detalles del evento: fecha tentativa, paquete, cantidad de invitados y mensaje.</li>
+        <li>Datos de facturación al formalizar un contrato.</li>
+      </ul>
+
+      <h2>3. Finalidad del tratamiento</h2>
+      <ul>
+        <li>Responder tu solicitud de cotización o reserva.</li>
+        <li>Gestionar contratos, pagos y la coordinación de tu evento.</li>
+        <li>Enviarte información relacionada con tu reserva. Solo enviaremos promociones si nos das tu consentimiento expreso.</li>
+      </ul>
+
+      <h2>4. Conservación y seguridad</h2>
+      <p>Conservamos tus datos únicamente durante el tiempo necesario para cumplir las finalidades descritas y las obligaciones legales aplicables. Aplicamos medidas técnicas y administrativas razonables para protegerlos contra acceso no autorizado.</p>
+
+      <h2>5. Compartición con terceros</h2>
+      <p>No vendemos ni alquilamos tus datos. Solo los compartimos con proveedores que participan en tu evento (por ejemplo, catering) cuando sea necesario y con tu autorización, o cuando lo exija una autoridad competente.</p>
+
+      <h2>6. Tus derechos</h2>
+      <p>Puedes solicitar el acceso, rectificación, actualización o eliminación de tus datos, así como retirar tu consentimiento, escribiendo a <a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a>. Responderemos en un plazo máximo de 10 días hábiles.</p>
+
+      <h2>7. Cookies</h2>
+      <p>Este sitio no utiliza cookies de seguimiento publicitario. El mapa embebido puede usar cookies propias del proveedor del mapa.</p>
+
+      <h2>8. Cambios a esta política</h2>
+      <p>Podemos actualizar esta política. Publicaremos cualquier cambio en esta misma página con su fecha de actualización.</p>
+
+      <div class="legal-nav">
+        <a class="btn btn-primary" href="#/contacto">Ir a contacto</a>
+        <a class="btn btn-secondary" href="#/politicas">Ver Políticas de Reserva y Uso</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <!-- Franja de cierre (estilo grueso: acción) -->
+    <div class="footer-cta">
+      <h2 class="t-bold big-title">¿Listo para <span>celebrar?</span></h2>
+      <a class="btn btn-light" href="#/contacto">Reservar fecha</a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#/home" aria-label="Salón Brisas del Norte, ir al inicio">
+          <img class="logo-img" src="assets/logo-marca.webp" alt="" width="240" height="129">
+          <span class="logo-word"><b>BRISAS</b><small>DEL NORTE</small></span>
+        </a>
+        <p>Salón de eventos moderno con vista a las montañas chalatecas. Bodas, quince años, graduaciones y eventos corporativos para hasta 200 invitados, en el corazón de Chalatenango Sur.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#/home">Inicio</a></li>
+          <li><a href="#/quienes-somos">Quiénes somos</a></li>
+          <li><a href="#/paquetes">Paquetes</a></li>
+          <li><a href="#/galeria">Galería</a></li>
+          <li><a href="#/contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto directo</h4>
+        <ul class="contact-mini">
+          <li><svg><use href="#i-pin"/></svg><span>Barrio El Centro, 3ª Av. Sur #14, Chalatenango Sur</span></li>
+          <li><svg><use href="#i-phone"/></svg><span><a href="tel:+50323014890">+503 2301-4890</a> / <a href="https://wa.me/50378459210" target="_blank" rel="noopener">+503 7845-9210</a></span></li>
+          <li><svg><use href="#i-mail"/></svg><a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://instagram.com/salonbrisasdelnorte" target="_blank" rel="noopener" aria-label="Instagram @salonbrisasdelnorte"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://facebook.com/salonbrisasdelnorte" target="_blank" rel="noopener" aria-label="Facebook Salón Brisas del Norte Chalatenango"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://tiktok.com/@brisasdelnortesv" target="_blank" rel="noopener" aria-label="TikTok @brisasdelnortesv"><svg><use href="#i-tt"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Salón Brisas del Norte. Todos los derechos reservados.</span>
+      <nav aria-label="Enlaces legales">
+        <a href="#/politicas">Políticas de Reserva y Uso</a>
+        <a href="#/privacidad">Política de Privacidad</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="fab-wa" href="https://wa.me/50378459210" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +503 7845-9210"><svg><use href="#i-wa"/></svg></a>
+
+<!-- Lightbox de la galería -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+  <div class="lb-top">
+    <span id="lbCount" aria-live="polite"></span>
+    <button class="lb-btn" id="lbClose" aria-label="Cerrar visor"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-btn" id="lbPrev" aria-label="Foto anterior"><svg><use href="#i-left"/></svg></button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption><b id="lbTitle"></b><span id="lbDesc"></span></figcaption>
+    </figure>
+    <button class="lb-btn" id="lbNext" aria-label="Foto siguiente"><svg><use href="#i-right"/></svg></button>
+  </div>
+  <div style="height:24px"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Anime.js 3.2.2 (motion graphics). Si no carga, el sitio funciona igual sin la intro. -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+/* =========================================================
+   DATOS DEL NEGOCIO
+   ========================================================= */
+const PACKAGES = [
+  { id:'esencial', name:'Paquete Esencial', price:350, guests:60, hours:4, tier:'tier-1', tag:'Íntimo',
+    desc:'Para reuniones familiares, cumpleaños y celebraciones pequeñas.',
+    items:['Salón climatizado por 4 horas','Mesas y sillas tipo Tiffany (básico)','Mantelería blanca','Estacionamiento privado','Limpieza antes y después del evento'] },
+  { id:'celebracion', name:'Paquete Celebración', price:650, guests:120, hours:6, tier:'tier-2', tag:'Mediano', popular:true,
+    desc:'El equilibrio perfecto para quince años, graduaciones y bodas medianas.',
+    items:['Todo lo del Paquete Esencial','Salón + jardín panorámico por 6 horas','Mobiliario Tiffany completo y mantelería de color','Sistema de audio profesional','Centros de mesa decorativos','Bocadillos para todos los invitados','Coordinador de evento'] },
+  { id:'todo', name:'Paquete Todo Incluido', price:1150, guests:200, hours:8, tier:'tier-3', tag:'Premium',
+    desc:'Sin preocupaciones: menú, decoración y entretenimiento incluidos.',
+    items:['Todo lo del Paquete Celebración','Uso exclusivo de instalaciones por 8 horas','Menú de 3 tiempos y bebidas','Decoración temática integral y lounge','DJ con iluminación escénica','Pastel decorativo o mesa de postres','Equipo de meseros y coordinador dedicado'] }
+];
+const pkgById = id => PACKAGES.find(p => p.id === id);
+const money = n => '$' + n.toLocaleString('en-US');
+
+/* Fotografías (Unsplash). Si una imagen no carga, se reemplaza por un placeholder con la paleta. */
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=75`;
+const PHOTOS = [
+  { src:U('photo-1519167758481-83f550bb49b3'), cat:'salon',  title:'Salón principal montado para gala', desc:'Mesas redondas con mantelería fina y capacidad para 200 invitados.' },
+  { src:U('photo-1464366400600-7168b8af9bc3'), cat:'deco',   title:'Mesa de novios', desc:'Montaje floral en tonos claros para una boda de primavera.' },
+  { src:U('photo-1478146896981-b80fe463b330'), cat:'deco',   title:'Detalles de centro de mesa', desc:'Centros de mesa con flores naturales y cristalería.' },
+  { src:U('photo-1506744038136-46273834b3fb'), cat:'exterior',title:'Vista a las montañas', desc:'El paisaje chalateco que rodea nuestro jardín panorámico.' },
+  { src:U('photo-1492684223066-81342ee5ff30'), cat:'noche',  title:'Pista de baile iluminada', desc:'Iluminación escénica y audio profesional para la fiesta.' },
+  { src:U('photo-1511795409834-ef04bbd61622'), cat:'salon',  title:'Recepción con sillas Tiffany', desc:'Mobiliario tipo Tiffany incluido en todos los paquetes.' },
+  { src:U('photo-1469371670807-013ccf25f16a'), cat:'exterior',title:'Ceremonia en el jardín', desc:'Montaje de ceremonia civil al aire libre al atardecer.' },
+  { src:U('photo-1530103862676-de8c9debad1d'), cat:'deco',   title:'Decoración de quince años', desc:'Arco de globos y mesa de postres temática.' },
+  { src:U('photo-1470229722913-7c0e2dbbafd3'), cat:'noche',  title:'Show en vivo', desc:'Escenario para bandas y DJ en eventos nocturnos.' },
+  { src:U('photo-1519225421980-715cb0215aed'), cat:'salon',  title:'Salón para ceremonia', desc:'Pasillo central y sillas alineadas para ceremonia interior.' },
+  { src:U('photo-1464822759023-fed622ff2c3b'), cat:'exterior',title:'Atardecer en la sierra', desc:'Las montañas del norte vistas desde la terraza.' },
+  { src:U('photo-1533174072545-7a4b6ad7a6c3'), cat:'noche',  title:'Celebración nocturna', desc:'Luces cálidas y ambiente festivo bajo las estrellas.' },
+  { src:U('photo-1510076857177-7470076d4098'), cat:'salon',  title:'Salón con techo de luces', desc:'Cortinas de luz cálida y montaje de banquete para bodas.' },
+  { src:U('photo-1587271407850-8d438ca9fdf2'), cat:'salon',  title:'Montaje de gala con candelabro', desc:'Escenario floral y mesas para una recepción formal.' },
+  { src:U('photo-1561912774-79769a0a0a7a'),    cat:'salon',  title:'Banquete listo para recibir', desc:'Mesas vestidas con mantelería blanca y cristalería.' },
+  { src:U('photo-1540575467063-178a50c2df87'), cat:'salon',  title:'Evento corporativo', desc:'Auditorio para conferencias y presentaciones de empresa.' },
+  { src:U('photo-1523438885200-e635ba2c371e'), cat:'deco',   title:'Pérgola floral para ceremonia', desc:'Arco con rosas y follaje para el momento del sí.' },
+  { src:U('photo-1522413452208-996ff3f3e740'), cat:'deco',   title:'Mesa con camino de follaje', desc:'Vajilla, cubiertos dorados y eucalipto natural.' },
+  { src:U('photo-1486427944299-d1955d23e34d'), cat:'deco',   title:'Mesa de cupcakes', desc:'Postres decorados con los colores de cada celebración.' },
+  { src:U('photo-1472653431158-6364773b2a56'), cat:'exterior',title:'Fiesta bajo carpa', desc:'Toldo blanco para eventos al aire libre en el jardín.' },
+  { src:U('photo-1470770841072-f978cf4d019e'), cat:'exterior',title:'Lago entre montañas', desc:'Paisajes del norte que inspiran nuestras celebraciones.' },
+  { src:U('photo-1519681393784-d120267933ba'), cat:'exterior',title:'Noche estrellada en la sierra', desc:'Cielos despejados para fotografías nocturnas inolvidables.' },
+  { src:U('photo-1527529482837-4698179dc6ce'), cat:'noche',  title:'Brindis con luces colgantes', desc:'Guirnaldas de luz cálida para cenas al aire libre.' },
+  { src:U('photo-1496337589254-7e19d01cec44'), cat:'noche',  title:'DJ en cabina', desc:'Música y efectos de luz para que nadie deje de bailar.' },
+  { src:U('photo-1505236858219-8359eb29e329'), cat:'noche',  title:'Lluvia de confeti', desc:'El momento cumbre de la fiesta con cañones de confeti.' }
+];
+const CATS = [
+  { id:'all', label:'Todos' }, { id:'salon', label:'Salón Principal' }, { id:'deco', label:'Decoración y Montajes' },
+  { id:'exterior', label:'Área Exterior' }, { id:'noche', label:'Eventos Nocturnos' }
+];
+const catLabel = id => CATS.find(c => c.id === id).label;
+/* Imágenes para vistas con data-src */
+const NAMED = { 'about-hero':U('photo-1464822759023-fed622ff2c3b'), 'about-story':PHOTOS[0].src, 'about-team':PHOTOS[5].src, 'about-garden':PHOTOS[6].src };
+
+/* Placeholder SVG si una foto externa falla (respeta la paleta) */
+function placeholder(label){
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ADD0FF'/><stop offset='1' stop-color='#003E8F'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><path d='M0 480 L220 260 L360 400 L470 300 L800 520 L800 600 L0 600Z' fill='#003E8F' opacity='.55'/><text x='400' y='120' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='#14243A'>${label||'Brisas del Norte'}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName === 'IMG' && !img.dataset.failed){ img.dataset.failed = '1'; img.src = placeholder(img.alt); }
+}, true);
+
+/* =========================================================
+   ENRUTADOR SPA (hash routing)
+   ========================================================= */
+const ROUTES = ['home','quienes-somos','paquetes','galeria','contacto','politicas','privacidad'];
+const TITLES = { home:'Inicio', 'quienes-somos':'Quiénes somos', paquetes:'Paquetes', galeria:'Galería', contacto:'Contacto', politicas:'Políticas de Reserva y Uso', privacidad:'Política de Privacidad' };
+
+function parseHash(){
+  const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
+  return { route: ROUTES.includes(path) ? path : 'home', params: new URLSearchParams(query || '') };
+}
+function router(){
+  const { route, params } = parseHash();
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === route));
+  document.querySelectorAll('.main-nav a').forEach(a => {
+    const on = a.dataset.route === route;
+    a.classList.toggle('active', on);
+    on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
+  });
+  document.title = `${TITLES[route]} · Salón Brisas del Norte`;
+  FX.replay(document.querySelector(`.view[data-view="${route}"]`));
+  MG.replay(document.querySelector(`.view[data-view="${route}"]`));
+  PK.replay(route);
+  closeMenu();
+  if (route === 'contacto') applyContactParams(params);
+  const target = params.get('s');
+  if (target && document.querySelector(target)) {
+    setTimeout(() => document.querySelector(target).scrollIntoView({behavior:'smooth'}), 50);
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', router);
+
+/* Enlaces internos que hacen scroll a una sección dentro de Home */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-scroll]');
+  if (a){ e.preventDefault(); const el = document.querySelector(a.dataset.scroll); el && el.scrollIntoView({behavior:'smooth'}); }
+});
+
+/* Menú hamburguesa */
+const nav = document.getElementById('mainNav'), burger = document.getElementById('hamburger');
+function closeMenu(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú'); }
+burger.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* Navegar a Contacto con paquete preseleccionado */
+function goContact(pkgId, extra = {}){
+  const q = new URLSearchParams({ paquete: pkgId, ...extra });
+  location.hash = '#/contacto?' + q.toString();
+}
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function renderHeroGrid(){
+  const grid = document.getElementById('heroGrid');
+  const main = PHOTOS[0], over = PHOTOS[3], top = PHOTOS[1];
+  grid.innerHTML = `
+    <button type="button" class="hero-main fx-img" data-photo="0" aria-label="Ver foto: ${main.title}">
+      <img src="${main.src}" alt="${main.title}"></button>
+    <span class="hero-caption">Chalatenango · desde 2019</span>
+    <a class="show-all" href="#/galeria"><svg width="16" height="16"><use href="#i-grid"/></svg>Ver galería</a>
+    <button type="button" class="hero-over framed fx-img" style="--d:450ms" data-parallax="0.12" data-photo="3" aria-label="Ver foto: ${over.title}">
+      <img src="${over.src}" alt="${over.title}" loading="lazy"></button>
+    <button type="button" class="hero-top framed fx-img" style="--d:650ms" data-parallax="0.06" data-photo="1" aria-label="Ver foto: ${top.title}">
+      <img src="${top.src}" alt="${top.title}" loading="lazy"></button>`;
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-photo]');
+    if (b) openLightbox(PHOTOS.map((_, i) => i), +b.dataset.photo);
+  });
+}
+
+const MOMENTS = [13, 6, 17, 16, 22, 4];   /* índices de PHOTOS */
+function renderMoments(){
+  const m = document.getElementById('moments');
+  m.innerHTML = MOMENTS.map((i, n) => `
+    <button type="button" class="mo-item mo-${n + 1} fx-img" style="--d:${n * 90}ms" data-idx="${i}" aria-label="Ampliar foto: ${PHOTOS[i].title}">
+      <img src="${PHOTOS[i].src}" alt="${PHOTOS[i].title}" loading="lazy">
+      <span class="mo-cap">${PHOTOS[i].title}</span>
+    </button>`).join('');
+  m.onclick = e => {
+    const b = e.target.closest('[data-idx]');
+    if (b) openLightbox(MOMENTS, +b.dataset.idx);
+  };
+}
+
+function renderMiniPkgs(){
+  document.getElementById('miniPkgs').innerHTML = PACKAGES.map(p => `
+    <article class="mini-pkg ${p.popular ? 'pop' : ''}">
+      <span class="mp-tag">${p.popular ? '★ Más popular' : p.tag}</span>
+      <h3>${p.name}</h3>
+      <div class="price">${money(p.price)}</div>
+      <p class="muted">USD · hasta ${p.guests} invitados · ${p.hours} horas</p>
+      <button class="btn ${p.popular ? 'btn-primary' : 'btn-secondary'} btn-block" data-quote="${p.id}">Cotizar este paquete</button>
+    </article>`).join('');
+}
+
+/* Tarjeta de cotización rápida */
+function initQuickQuote(){
+  const sel = document.getElementById('qqPkg'), guests = document.getElementById('qqGuests'),
+        date = document.getElementById('qqDate'), lines = document.getElementById('qqLines'),
+        warn = document.getElementById('qqWarn'), from = document.getElementById('qqFrom');
+  sel.innerHTML = PACKAGES.map(p => `<option value="${p.id}">${p.name} · ${money(p.price)}</option>`).join('');
+  sel.value = 'celebracion';
+  date.min = tomorrowISO();
+
+  /* Sugiere automáticamente el paquete adecuado según invitados */
+  guests.addEventListener('input', () => {
+    const g = +guests.value;
+    const fit = PACKAGES.find(p => g <= p.guests);
+    if (fit && pkgById(sel.value).guests < g) sel.value = fit.id;
+    update();
+  });
+  sel.addEventListener('change', update);
+
+  function update(){
+    const p = pkgById(sel.value), g = +guests.value || 0;
+    from.textContent = money(p.price);
+    const deposit = Math.round(p.price * 0.3);
+    lines.innerHTML = `
+      <div><span>${p.name}</span><span>${money(p.price)}</span></div>
+      <div><span>${p.hours} horas · hasta ${p.guests} invitados</span><span></span></div>
+      <div><span>Anticipo para apartar (30 %)</span><span>${money(deposit)}</span></div>
+      <div class="total"><span>Total referencial</span><span>${money(p.price)} USD</span></div>`;
+    if (g > 200){ warn.style.display = 'block'; warn.textContent = 'La capacidad máxima del salón es de 200 invitados.'; }
+    else if (g > p.guests){ warn.style.display = 'block'; warn.textContent = `Este paquete admite hasta ${p.guests} invitados. Te sugerimos uno de mayor capacidad.`; }
+    else warn.style.display = 'none';
+  }
+  update();
+
+  document.getElementById('quickQuote').addEventListener('submit', e => {
+    e.preventDefault();
+    const g = +guests.value;
+    if (!g || g < 1 || g > 200){ toast('Indica entre 1 y 200 invitados.'); guests.focus(); return; }
+    const extra = { invitados: g, evento: document.getElementById('qqType').value };
+    if (date.value) extra.fecha = date.value;
+    goContact(sel.value, extra);
+  });
+}
+
+/* Botones "Cotizar este paquete" (delegación global) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-quote]');
+  if (b) goContact(b.dataset.quote);
+});
+
+/* =========================================================
+   PAQUETES
+   ========================================================= */
+function renderPackages(){
+  const ico = id => `<svg><use href="#${id}"/></svg>`;
+  document.getElementById('pkgGrid').innerHTML = PACKAGES.map((p, i) => `
+    <article class="pkg ${p.tier}" aria-label="${p.name}">
+      <span class="pkg-glare" aria-hidden="true"></span>
+      ${p.popular ? '<span class="badge">★ El más popular</span>' : ''}
+      <span class="tag">${p.tag}</span>
+      <h3>${p.name}</h3>
+      <p class="muted" style="margin:0">${p.desc}</p>
+      <div class="price t-bold"><span class="pkg-amount" data-value="${p.price}">${money(p.price)}</span> <small>USD</small></div>
+      <div class="specs">
+        <span class="spec">${ico('i-users')}Hasta ${p.guests} invitados</span>
+        <span class="spec">${ico('i-clock')}${p.hours} horas</span>
+      </div>
+      <ul>${p.items.map(it => `<li>${ico('i-check')}<span>${it}</span></li>`).join('')}</ul>
+      <button class="btn btn-primary btn-block" data-quote="${p.id}">Cotizar este paquete</button>
+    </article>`).join('');
+}
+
+/* =========================================================
+   GALERÍA + LIGHTBOX
+   ========================================================= */
+let currentCat = 'all', lbList = [], lbIndex = 0, lastFocus = null;
+
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  wrap.innerHTML = CATS.map(c => {
+    const n = c.id === 'all' ? PHOTOS.length : PHOTOS.filter(p => p.cat === c.id).length;
+    return `<button class="filter" data-cat="${c.id}" aria-pressed="${c.id === currentCat}">${c.label}<span class="count">(${n})</span></button>`;
+  }).join('');
+  wrap.onclick = e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    currentCat = b.dataset.cat;
+    wrap.querySelectorAll('.filter').forEach(f => f.setAttribute('aria-pressed', f.dataset.cat === currentCat));
+    renderGallery();
+  };
+}
+function visibleIdx(){ return PHOTOS.map((p, i) => i).filter(i => currentCat === 'all' || PHOTOS[i].cat === currentCat); }
+function renderGallery(){
+  const g = document.getElementById('gallery');
+  g.innerHTML = visibleIdx().map((i, n) => `
+    <button class="g-item fx-img" style="--d:${(n % 6) * 80}ms" data-idx="${i}" aria-label="Ampliar foto: ${PHOTOS[i].title}">
+      <img src="${PHOTOS[i].src}" alt="${PHOTOS[i].title}" loading="lazy">
+      <span class="g-tag">${catLabel(PHOTOS[i].cat)}</span>
+      <span class="g-cap">${PHOTOS[i].title}</span>
+    </button>`).join('');
+  g.onclick = e => {
+    const b = e.target.closest('[data-idx]');
+    if (b) openLightbox(visibleIdx(), +b.dataset.idx);
+  };
+  FX.watch([...g.children]);
+}
+
+const lb = document.getElementById('lightbox');
+function openLightbox(list, photoIdx){
+  lbList = list; lbIndex = Math.max(0, list.indexOf(photoIdx));
+  lastFocus = document.activeElement;
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  showLb(); document.getElementById('lbClose').focus();
+}
+function closeLightbox(){
+  lb.classList.remove('open'); document.body.style.overflow = '';
+  lastFocus && lastFocus.focus();
+}
+function showLb(){
+  const p = PHOTOS[lbList[lbIndex]], img = document.getElementById('lbImg');
+  delete img.dataset.failed;
+  img.src = p.src; img.alt = p.title;
+  document.getElementById('lbTitle').textContent = p.title;
+  document.getElementById('lbDesc').textContent = `${catLabel(p.cat)} · ${p.desc}`;
+  document.getElementById('lbCount').textContent = `${lbIndex + 1} / ${lbList.length}`;
+}
+function stepLb(d){ lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLb(); }
+document.getElementById('lbClose').onclick = closeLightbox;
+document.getElementById('lbPrev').onclick = () => stepLb(-1);
+document.getElementById('lbNext').onclick = () => stepLb(1);
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') stepLb(-1);
+  if (e.key === 'ArrowRight') stepLb(1);
+  if (e.key === 'Tab'){ /* Mantiene el foco dentro del visor */
+    const f = [...lb.querySelectorAll('button')], first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+/* Gesto swipe en móvil */
+let touchX = null;
+lb.addEventListener('touchstart', e => touchX = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+  touchX = null;
+});
+
+/* =========================================================
+   CONTACTO: formulario con validación
+   ========================================================= */
+const form = document.getElementById('contactForm');
+const F = id => document.getElementById(id);
+
+function tomorrowISO(){ const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0,10); }
+
+function initContact(){
+  const sel = F('fPkg');
+  sel.innerHTML = '<option value="">Selecciona un paquete…</option>' +
+    PACKAGES.map(p => `<option value="${p.id}">${p.name} — ${money(p.price)} USD (hasta ${p.guests} invitados, ${p.hours} h)</option>`).join('');
+  /* Selector visual sincronizado con el <select> */
+  F('pkgPicker').innerHTML = PACKAGES.map(p => `
+    <label class="pkg-option"><input type="radio" name="pkgVisual" value="${p.id}" tabindex="-1">
+      <span><b>${p.name.replace('Paquete ','')}</b><small>${money(p.price)} · ${p.guests} inv. · ${p.hours} h</small></span></label>`).join('');
+  F('pkgPicker').addEventListener('change', e => { sel.value = e.target.value; syncPkg(); validateField('fPkg'); });
+  sel.addEventListener('change', syncPkg);
+  F('fDate').min = tomorrowISO();
+  F('fMsg').addEventListener('input', () => F('msgCount').textContent = F('fMsg').value.length);
+  F('fGuests').addEventListener('input', syncPkg);
+
+  /* Validación en vivo al salir de cada campo */
+  ['fName','fEmail','fPhone','fDate','fGuests','fPkg','fMsg'].forEach(id => {
+    F(id).addEventListener('blur', () => validateField(id));
+    F(id).addEventListener('input', () => { if (F(id).closest('.field').classList.contains('invalid')) validateField(id); });
+  });
+  F('fTerms').addEventListener('change', () => validateField('fTerms'));
+
+  form.addEventListener('submit', onSubmit);
+  F('newRequest').addEventListener('click', () => {
+    form.reset(); syncPkg(); F('msgCount').textContent = '0';
+    F('success').classList.remove('show'); form.style.display = '';
+    location.hash = '#/contacto';
+  });
+}
+function syncPkg(){
+  const v = F('fPkg').value;
+  document.querySelectorAll('input[name="pkgVisual"]').forEach(r => r.checked = r.value === v);
+  const p = pkgById(v), g = +F('fGuests').value;
+  F('guestHint').textContent = p ? `Capacidad del ${p.name}: hasta ${p.guests} invitados.` : '';
+  if (F('fGuests').closest('.field').classList.contains('invalid') || (p && g > p.guests)) validateField('fGuests');
+}
+function applyContactParams(params){
+  if (F('success').classList.contains('show')) return;
+  const p = params.get('paquete');
+  if (p && pkgById(p)) { F('fPkg').value = p; }
+  if (params.get('invitados')) F('fGuests').value = params.get('invitados');
+  if (params.get('fecha')) F('fDate').value = params.get('fecha');
+  if (params.get('evento')) F('fType').value = params.get('evento');
+  syncPkg();
+  if (p && pkgById(p)) toast(`${pkgById(p).name} preseleccionado ✓`);
+}
+
+const RULES = {
+  fName:  v => v.trim().split(/\s+/).filter(w => w.length > 1).length >= 2,
+  fEmail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  fPhone: v => v.replace(/\D/g,'').length >= 8 && /^[+\d\s()-]+$/.test(v.trim()),
+  fDate:  v => !!v && v >= tomorrowISO(),
+  fGuests:v => { const n = +v; return Number.isInteger(n) && n >= 1 && n <= 200; },
+  fPkg:   v => !!pkgById(v),
+  fMsg:   v => v.trim().length >= 10,
+  fTerms: () => F('fTerms').checked
+};
+function validateField(id){
+  const el = F(id), field = el.closest('.field'), v = el.value;
+  let ok = RULES[id](v);
+  /* Regla cruzada: invitados no puede superar la capacidad del paquete */
+  if (id === 'fGuests'){
+    const p = pkgById(F('fPkg').value);
+    F('eGuests').textContent = 'Indica entre 1 y 200 invitados.';
+    if (ok && p && +v > p.guests){ ok = false; F('eGuests').textContent = `El ${p.name} admite hasta ${p.guests} invitados. Elige un paquete mayor.`; }
+  }
+  field.classList.toggle('invalid', !ok);
+  el.setAttribute('aria-invalid', String(!ok));
+  return ok;
+}
+function onSubmit(e){
+  e.preventDefault();
+  const ids = Object.keys(RULES);
+  const results = ids.map(validateField);
+  const firstBad = ids[results.indexOf(false)];
+  if (firstBad){ F(firstBad).focus(); toast('Revisa los campos marcados.'); return; }
+
+  const p = pkgById(F('fPkg').value);
+  const fecha = new Date(F('fDate').value + 'T12:00:00').toLocaleDateString('es-SV', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const folio = 'BN-' + Date.now().toString().slice(-6);
+  const data = [
+    ['Nombre', F('fName').value.trim()], ['Correo', F('fEmail').value.trim()], ['Teléfono', F('fPhone').value.trim()],
+    ['Fecha', fecha], ['Evento', F('fType').value], ['Paquete', `${p.name} (${money(p.price)} USD)`],
+    ['Invitados', F('fGuests').value], ['Mensaje', F('fMsg').value.trim()]
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  F('summaryList').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  F('folio').textContent = folio;
+  const waText = `Hola, soy ${data[0][1]}. Envié la solicitud ${folio}: ${p.name}, ${F('fGuests').value} invitados, fecha ${fecha}.`;
+  F('waConfirm').href = 'https://wa.me/50378459210?text=' + encodeURIComponent(waText);
+
+  form.style.display = 'none';
+  F('success').classList.add('show');
+  F('success').focus();
+  F('success').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* Indicador "Abierto ahora" según horario L–S 8:00–18:00 (hora de El Salvador, UTC-6) */
+function openStatus(){
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() - 360) * 60000);
+  const d = now.getDay(), h = now.getHours();
+  F('openBadge').textContent = (d >= 1 && d <= 6 && h >= 8 && h < 18) ? 'Abierto ahora' : 'Cerrado ahora';
+}
+
+/* Toast */
+let toastT;
+function toast(msg){ const t = F('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* =========================================================
+   EFECTOS GRÁFICOS (títulos en cascada, revelado de imágenes, parallax)
+   ========================================================= */
+const FX = (() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('fx');
+
+  /* Envuelve cada palabra de un título en <span class="w"><span class="wi">, conservando <em>/<span> */
+  function splitTitle(el){
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const wi = document.createElement('span'); wi.className = 'wi';
+          wi.style.setProperty('--i', i++); wi.textContent = part;
+          w.appendChild(wi); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+    el.classList.add('fx-title');
+  }
+
+  const io = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+  }, { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
+
+  function reveal(el){
+    el.classList.add('in');
+    if (el.classList.contains('fx-img')) {
+      const done = ev => { if (ev.propertyName === 'transform' && ev.target === el) { el.classList.add('done'); el.removeEventListener('transitionend', done); } };
+      el.addEventListener('transitionend', done);
+    }
+  }
+  function watch(els){ els.forEach(el => io ? io.observe(el) : el.classList.add('in', 'done')); }
+  /* Al cambiar de vista, reinicia las animaciones para que se repitan */
+  function replay(view){
+    if (!view) return;
+    const els = [...view.querySelectorAll('.fx-title, .fx-img')];
+    if (io) els.forEach(el => { io.unobserve(el); el.classList.remove('in', 'done'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => watch(els)));
+  }
+
+  /* Parallax: desplaza suavemente las fotos con data-parallax según el scroll */
+  let ticking = false;
+  function parallax(){
+    const vh = innerHeight;
+    document.querySelectorAll('.view.active [data-parallax]').forEach(el => {
+      const r = el.getBoundingClientRect();
+      const off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.dataset.parallax);
+      el.style.setProperty('--py', Math.max(-60, Math.min(60, off)).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+
+  function init(){
+    document.querySelectorAll('h1.t-serif, h2.t-serif, h1.t-bold, h2.t-bold').forEach(splitTitle);
+    if (!reduce) parallax();
+  }
+  return { init, watch, replay };
+})();
+
+/* =========================================================
+   MOTION GRAPHICS CON ANIME.JS
+   - Intro de portada (una vez por sesión): logo que se dibuja, crestas de
+     montaña trazadas en línea, nombre letra por letra y salida hacia arriba.
+   - Franjas de cordillera SVG: capas que suben escalonadas, cresta que se
+     dibuja al entrar en pantalla y parallax por capa al hacer scroll.
+   ========================================================= */
+const MG = (() => {
+  const html = document.documentElement;
+  const hasAnime = typeof anime === 'function';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const on = hasAnime && !reduce;
+  if (on) html.classList.add('mg');
+
+  /* Crestas en un lienzo de 1440×160; las capas bajan hasta y=260 para que el parallax no deje huecos */
+  const RIDGES = {
+    l1: 'M0 95 L120 60 L230 88 L340 40 L470 82 L600 30 L720 76 L860 22 L990 70 L1110 38 L1240 80 L1350 50 L1440 72',
+    l2: 'M0 115 L150 80 L280 108 L420 66 L560 104 L700 72 L840 110 L980 62 L1120 100 L1260 74 L1440 104',
+    l3: 'M0 135 L180 108 L330 130 L500 100 L660 128 L820 104 L1000 132 L1170 106 L1320 126 L1440 112'
+  };
+  const fill = d => d + ' L1440 260 L0 260 Z';
+
+  function buildRidge(el){
+    el.innerHTML = `<svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice">
+      <g data-depth="0.03"><path class="r-layer l1" d="${fill(RIDGES.l1)}"/><path class="r-line" d="${RIDGES.l1}"/></g>
+      <g data-depth="0.07"><path class="r-layer l2" d="${fill(RIDGES.l2)}"/></g>
+      <g data-depth="0.12"><path class="r-layer l3" d="${fill(RIDGES.l3)}"/></g></svg>`;
+    resetRidge(el);
+  }
+  function resetRidge(el){
+    el.classList.remove('drawn');
+    if (!on) return;
+    const line = el.querySelector('.r-line');
+    anime.remove([line, ...el.querySelectorAll('.r-layer')]);
+    const len = line.getTotalLength();
+    line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
+  }
+  function drawRidge(el){
+    el.classList.add('drawn');
+    anime({ targets: el.querySelectorAll('.r-layer'), translateY: [60, 0], opacity: [0, 1],
+            duration: 1400, delay: anime.stagger(160), easing: 'easeOutQuart' });
+    anime({ targets: el.querySelector('.r-line'), strokeDashoffset: [anime.setDashoffset, 0],
+            duration: 1800, delay: 200, easing: 'easeInOutSine' });
+  }
+  const io = on ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { drawRidge(e.target); io.unobserve(e.target); }
+  }), { threshold: .3 }) : null;
+
+  function replay(view){
+    if (!view || !io) return;
+    view.querySelectorAll('.ridge').forEach(r => { io.unobserve(r); resetRidge(r); io.observe(r); });
+  }
+
+  /* Parallax por capa */
+  let ticking = false;
+  function parallax(){
+    const vh = innerHeight;
+    document.querySelectorAll('.view.active .ridge').forEach(r => {
+      const off = r.getBoundingClientRect().top + r.offsetHeight / 2 - vh / 2;
+      r.querySelectorAll('[data-depth]').forEach(g => {
+        const y = Math.max(-34, Math.min(34, off * -parseFloat(g.dataset.depth)));
+        g.style.transform = `translateY(${y.toFixed(1)}px)`;
+      });
+    });
+    ticking = false;
+  }
+
+  /* ---------- Intro de portada ---------- */
+  let tl = null;
+  function introMarkup(){
+    return `<div id="intro" class="intro" role="dialog" aria-label="Presentación de Salón Brisas del Norte">
+      <div class="intro-inner">
+        <img class="intro-img" src="assets/logo-intro.webp" alt="Salón Brisas del Norte" width="560" height="480">
+        <div class="intro-kicker">Salón de eventos · Chalatenango, El Salvador</div>
+      </div>
+      <svg class="intro-ridges" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="pre" d="${RIDGES.l1}"/><path class="pre" d="${RIDGES.l2}"/><path class="pre" d="${RIDGES.l3}"/></svg>
+      <button type="button" class="intro-skip" id="introSkip">Saltar intro</button>
+    </div>`;
+  }
+  function finishIntro(){
+    const el = document.getElementById('intro');
+    if (el) el.remove();
+    html.classList.remove('intro-on', 'intro-lock');
+    try { sessionStorage.setItem('introVista', '1'); } catch (e) {}
+    document.removeEventListener('keydown', escSkip);
+    tl = null;
+    /* Re-lanza las animaciones de la vista ahora que se ve */
+    const v = document.querySelector('.view.active');
+    FX.replay(v); replay(v);
+  }
+  function skip(){
+    if (!tl) return;
+    tl.pause();
+    html.classList.remove('intro-on');
+    anime({ targets: '#intro', translateY: '-100%', duration: 450, easing: 'easeInQuart', complete: finishIntro });
+  }
+  const escSkip = e => { if (e.key === 'Escape') skip(); };
+
+  function playIntro(){
+    if (!on) { html.classList.remove('intro-on', 'intro-lock'); return; }
+    if (!document.getElementById('intro')) document.body.insertAdjacentHTML('afterbegin', introMarkup());
+    html.classList.add('intro-lock');
+    document.getElementById('introSkip').addEventListener('click', skip);
+    document.addEventListener('keydown', escSkip);
+    tl = anime.timeline({ easing: 'easeOutExpo' })
+      .add({ targets: '#intro .intro-img', opacity: [0, 1], scale: [.8, 1], translateY: [30, 0],
+             filter: ['blur(12px)', 'blur(0px)'], duration: 1300 })
+      .add({ targets: '#intro .intro-ridges path', strokeDashoffset: [anime.setDashoffset, 0],
+             duration: 1300, delay: anime.stagger(140), easing: 'easeInOutQuad' }, 200)
+      .add({ targets: '#intro .intro-kicker', translateY: [10, 0], opacity: [0, 1], duration: 600 }, 1000)
+      .add({ targets: '#intro', translateY: ['0%', '-100%'], duration: 900, easing: 'easeInOutQuart',
+             begin: () => html.classList.remove('intro-on'), complete: finishIntro }, 2500);
+  }
+
+  function init(){
+    document.querySelectorAll('.ridge').forEach(buildRidge);
+    if (on) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true }); parallax(); }
+    if (html.classList.contains('intro-on')) playIntro();
+  }
+  return { init, replay, playIntro };
+})();
+
+/* =========================================================
+   TARJETAS DE PAQUETES (Anime.js)
+   - Entrada: las tarjetas giran y suben en cascada, los precios cuentan
+     desde $0, las etiquetas y la lista de servicios aparecen escalonadas.
+   - Inclinación 3D con brillo que sigue al cursor (solo con mouse).
+   ========================================================= */
+const PK = (() => {
+  const grid = document.getElementById('pkgGrid');
+  const on = typeof anime === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = () => matchMedia('(min-width: 1025px)').matches;   // el popular se agranda solo en escritorio
+  let animating = false;
+  if (on) grid.classList.add('pk-anim');
+
+  function play(){
+    const cards = [...grid.querySelectorAll('.pkg')];
+    const items = grid.querySelectorAll('.pkg li'), specs = grid.querySelectorAll('.pkg .spec');
+    anime.remove([...cards, ...items, ...specs]);
+    anime.set([...cards, ...items, ...specs], { opacity: 0 });
+    grid.classList.add('pk-in');
+    animating = true;
+    anime({ targets: cards, translateY: [90, 0], rotateX: [22, 0], opacity: [0, 1],
+            scale: el => [.88, el.classList.contains('tier-2') && wide() ? 1.03 : 1],
+            duration: 1300, delay: anime.stagger(170), easing: 'easeOutExpo',
+            complete: () => { cards.forEach(c => { c.style.transform = ''; }); animating = false; } });
+    anime({ targets: specs, scale: [.6, 1], opacity: [0, 1], duration: 650,
+            delay: anime.stagger(80, { start: 450 }), easing: 'easeOutBack' });
+    anime({ targets: items, translateX: [-16, 0], opacity: [0, 1], duration: 600,
+            delay: anime.stagger(45, { start: 550 }), easing: 'easeOutQuad' });
+    anime({ targets: grid.querySelectorAll('.pkg li svg'), scale: [0, 1], duration: 700,
+            delay: anime.stagger(45, { start: 650 }), easing: 'easeOutBack' });
+    grid.querySelectorAll('.pkg-amount').forEach((el, i) => {
+      const o = { v: 0 };
+      anime({ targets: o, v: +el.dataset.value, round: 1, duration: 1700, delay: 300 + i * 170,
+              easing: 'easeOutExpo', update: () => { el.textContent = money(o.v); } });
+    });
+  }
+
+  const io = on ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(grid); play(); }
+  }), { threshold: .15 }) : null;
+
+  /* Cada visita a Nuestros Paquetes repite la entrada */
+  function replay(route){
+    if (!on || route !== 'paquetes') return;
+    io.unobserve(grid);
+    grid.classList.remove('pk-in');
+    grid.querySelectorAll('.pkg-amount').forEach(el => { el.textContent = '$0'; });
+    io.observe(grid);
+  }
+
+  /* Inclinación 3D + brillo */
+  function tilt(e){
+    if (e.pointerType !== 'mouse' || animating) return;
+    const card = e.currentTarget, r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+    const s = card.classList.contains('tier-2') && wide() ? 1.03 : 1;
+    card.style.transition = 'transform .08s linear';
+    card.style.transform = `perspective(1000px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg) translateY(-8px) scale(${s})`;
+    card.style.setProperty('--mx', ((nx + .5) * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', ((ny + .5) * 100).toFixed(1) + '%');
+    card.style.setProperty('--tx', (-nx * 18).toFixed(1));
+    card.style.setProperty('--ty', (-ny * 18).toFixed(1));
+  }
+  function untilt(e){
+    const card = e.currentTarget;
+    card.style.transition = '';
+    card.style.transform = '';
+    card.style.setProperty('--tx', 0); card.style.setProperty('--ty', 0);
+  }
+  function init(){
+    if (!on) return;
+    grid.querySelectorAll('.pkg').forEach(card => {
+      card.addEventListener('pointermove', tilt);
+      card.addEventListener('pointerleave', untilt);
+    });
+  }
+  return { init, replay };
+})();
+
+/* =========================================================
+   INICIALIZACIÓN
+   ========================================================= */
+document.querySelectorAll('img[data-src]').forEach(img => img.src = NAMED[img.dataset.src]);
+renderHeroGrid(); renderMoments(); renderMiniPkgs(); initQuickQuote(); renderPackages();
+renderFilters(); renderGallery(); initContact(); openStatus();
+FX.init(); MG.init(); PK.init();
+if (!location.hash) history.replaceState(null, '', '#/home');
+router();
+</script>
+</body>
+</html>
