@@ -29,7 +29,6 @@ js/                   Lógica. Scripts clásicos que comparten el ámbito global
 assets/               Logo, favicon e imagen de la intro
   video/                Videos de Inicio y Quiénes somos (MP4 sin audio + portada .webp)
 tests/                Pruebas que se corren en la consola del navegador con el sitio abierto
-docs/                 Diseño y planes de trabajo
 ```
 
 ## Pruebas
