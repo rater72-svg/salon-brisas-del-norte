@@ -1,4 +1,4 @@
-// Galería · "Experiencias vividas": historias de clientes con video, collage y visor tipo historias. Devuelve {ok, fallos}.
+// Historias de clientes
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
@@ -34,7 +34,7 @@
      new Set(stories.map(s => getComputedStyle(s).flexDirection + getComputedStyle(s).gridTemplateAreas)).size >= 2,
      'las historias deben alternar su disposición');
 
-  // Vista previa: el video corre al pasar el cursor
+  // Vista previa
   const s0 = stories[0], v0 = $('video', s0);
   s0.scrollIntoView({ block: 'center', behavior: 'instant' }); await w(400);
   $('.st-phone', s0).dispatchEvent(new MouseEvent('mouseenter'));
@@ -46,7 +46,7 @@
   await w(300);
   ck(v0.paused, 'la vista previa debe pausarse al salir el cursor');
 
-  // Visor: abrir desde el aro de la 2.ª historia
+  // Visor
   const ring = $$('.st-ring', sec)[1]; ring.focus(); ring.click(); await w(700);
   const sv = $('.story-viewer');
   ck(sv && sv.classList.contains('open') && sv.getAttribute('aria-modal') === 'true', 'el visor no se abre como diálogo');
@@ -70,7 +70,6 @@
     key('ArrowRight'); await w(500);
     ck($('.sv-slide.on img', sv), 'flecha derecha debe pasar a una foto');
     ck(segs[0].classList.contains('done'), 'el segmento anterior debe quedar completo');
-    // Avanzar hasta el final pasa a la siguiente historia
     for (let i = 0; i < nFotos; i++) { key('ArrowRight'); await w(300); }
     await w(300);
     ck($('.sv-name', sv).textContent.trim() === $('.st-name', stories[2]).textContent.trim(), 'al terminar debe pasar a la siguiente historia');
@@ -82,7 +81,7 @@
     ck(document.activeElement === ring, 'el foco debe volver al aro');
   }
 
-  // Abrir desde una polaroid empieza en esa foto
+  // Polaroid
   const pol = $$('.polaroid', stories[0])[1]; pol.click(); await w(500);
   ck($('.story-viewer.open .sv-slide.on img'), 'una polaroid debe abrir el visor en su foto');
   ck($$('.story-viewer .sv-seg')[2]?.classList.contains('on'), 'la 2.ª polaroid debe abrir en el segmento 2 (el 0 es el video)');

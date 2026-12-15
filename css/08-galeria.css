@@ -1,5 +1,5 @@
 /* =========================================================
-   8. GALERÍA + LIGHTBOX
+   8. GALERÍA Y LIGHTBOX
    ========================================================= */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:var(--header-h);background:var(--white);padding:12px 0;z-index:5}
 .filter{border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;transition:.2s}

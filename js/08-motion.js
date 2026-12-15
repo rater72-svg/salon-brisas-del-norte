@@ -1,9 +1,5 @@
 /* =========================================================
-   MOTION GRAPHICS CON ANIME.JS
-   - Intro de portada (una vez por sesión): logo que se dibuja, crestas de
-     montaña trazadas en línea, nombre letra por letra y salida hacia arriba.
-   - Franjas de cordillera SVG: capas que suben escalonadas, cresta que se
-     dibuja al entrar en pantalla y parallax por capa al hacer scroll.
+   MOTION GRAPHICS
    ========================================================= */
 const MG = (() => {
   const html = document.documentElement;
@@ -12,7 +8,6 @@ const MG = (() => {
   const on = hasAnime && !reduce;
   if (on) html.classList.add('mg');
 
-  /* Crestas en un lienzo de 1440×160; las capas bajan hasta y=260 para que el parallax no deje huecos */
   const RIDGES = {
     l1: 'M0 95 L120 60 L230 88 L340 40 L470 82 L600 30 L720 76 L860 22 L990 70 L1110 38 L1240 80 L1350 50 L1440 72',
     l2: 'M0 115 L150 80 L280 108 L420 66 L560 104 L700 72 L840 110 L980 62 L1120 100 L1260 74 L1440 104',
@@ -51,7 +46,7 @@ const MG = (() => {
     view.querySelectorAll('.ridge').forEach(r => { io.unobserve(r); resetRidge(r); io.observe(r); });
   }
 
-  /* Parallax por capa */
+  /* Parallax */
   let ticking = false;
   function parallax(){
     const vh = innerHeight;
@@ -65,7 +60,7 @@ const MG = (() => {
     ticking = false;
   }
 
-  /* ---------- Intro de portada ---------- */
+  /* Intro de portada */
   let tl = null;
   function introMarkup(){
     return `<div id="intro" class="intro" role="dialog" aria-label="Presentación de Salón Brisas del Norte">
@@ -85,7 +80,6 @@ const MG = (() => {
     try { sessionStorage.setItem('introVista', '1'); } catch (e) {}
     document.removeEventListener('keydown', escSkip);
     tl = null;
-    /* Re-lanza las animaciones de la vista ahora que se ve */
     const v = document.querySelector('.view.active');
     FX.replay(v); replay(v);
   }

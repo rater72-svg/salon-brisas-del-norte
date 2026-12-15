@@ -1,4 +1,4 @@
-// Paleta 2: #003E8F #4F3B15 #8F5E01 #14243A #FFD482 #ADD0FF (+ blanco). Devuelve {ok, fallos}.
+// Paleta
 (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const get = async f => (await fetch('/' + f + '?' + Date.now())).text();

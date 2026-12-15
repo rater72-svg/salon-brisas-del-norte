@@ -1,4 +1,4 @@
-// Videos de Inicio y Quiénes somos: archivos, reproducción al verse, pausa, botón y efecto de scroll. Devuelve {ok, fallos}.
+// Videos
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const ir = y => window.scrollTo({ top: y, behavior: 'instant' });
@@ -24,11 +24,11 @@
     ck(v.getAttribute('aria-label'), `${ruta}: el video necesita aria-label`);
     ck(btn, `${ruta}: falta el botón de pausa`);
 
-    // Fuera de pantalla: pausado
+    // Fuera de pantalla
     ir(0); await w(700);
     if (ruta === 'home') ck(v.paused, 'home: el video debe estar pausado fuera de pantalla');
 
-    // En pantalla: se reproduce
+    // En pantalla
     await centrar(box);
     ck(!v.paused && await avanza(v), `${ruta}: el video no se reproduce al verse`);
     ck(box.classList.contains('in'), `${ruta}: el bloque no recibió la animación de entrada`);
@@ -38,7 +38,7 @@
       btn.click(); await w(250);
       ck(v.paused, `${ruta}: el botón no pausa`);
       ck(btn.getAttribute('aria-pressed') === 'true' && /reproducir/i.test(btn.getAttribute('aria-label')), `${ruta}: el botón no actualiza su estado accesible`);
-      // Pausa manual se respeta al volver a verse
+      // Pausa manual
       ir(0); await w(500); await centrar(box);
       ck(v.paused, `${ruta}: una pausa manual no debe anularse al hacer scroll`);
       btn.click(); await w(400);
@@ -46,7 +46,7 @@
     }
   }
 
-  // Efecto de Inicio: la ventana se expande con el scroll
+  // Efecto de Inicio
   await go('#/home');
   const reel = document.querySelector('.reel');
   if (reel) {

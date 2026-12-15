@@ -1,7 +1,7 @@
 /* =========================================================
-   17. VIDEOS (Inicio: ventana que se expande · Quiénes somos: arco que se revela)
+   17. VIDEOS
    ========================================================= */
-/* --- Controles compartidos --- */
+/* Controles */
 .vid-toggle{position:absolute;right:20px;bottom:22px;z-index:3;width:48px;height:48px;border-radius:50%;
   border:1.5px solid rgba(255,255,255,.7);background:rgba(20,36,58,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   display:grid;place-items:center;cursor:pointer;transition:transform .25s var(--ease),background .25s}
@@ -16,7 +16,7 @@
 .btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 22px rgba(143,94,1,.35)}
 .btn-gold:hover{background:var(--white);color:var(--ink)}
 
-/* --- Inicio: la tarjeta de video crece hasta ocupar todo el ancho (--p: 0 → 1 con el scroll) --- */
+/* Inicio */
 .reel-sec{background:linear-gradient(var(--slate) 0 22%, var(--white) 22%);padding-bottom:clamp(40px,6vw,80px)}
 .reel{--p:0;position:relative;height:min(86vh,760px)}
 .reel-frame{position:relative;height:100%;overflow:hidden;background:var(--ink);
@@ -27,19 +27,18 @@
 .reel-shade{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(20,36,58,.85) 0%,rgba(20,36,58,.45) 45%,rgba(20,36,58,0) 75%),
   linear-gradient(0deg,rgba(20,36,58,.55) 0%,rgba(20,36,58,0) 40%)}
-/* Destello dorado que cruza la imagen una vez al aparecer */
 .reel-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(105deg,transparent 35%,rgba(255,212,130,.28) 50%,transparent 65%);transform:translateX(-110%)}
 .reel.in .reel-frame::after{transform:translateX(110%);transition:transform 1.8s var(--ease) .3s}
 .reel-copy{position:absolute;z-index:2;left:clamp(24px,8vw,120px);bottom:clamp(48px,10vh,110px);max-width:520px;color:var(--white);
   opacity:clamp(0, calc((var(--p) - .35) * 2.6), 1);transform:translateY(calc((1 - var(--p)) * 40px))}
-.reel .vid-toggle{right:clamp(20px,7vw,110px)}   /* lejos del botón flotante de WhatsApp */
+.reel .vid-toggle{right:clamp(20px,7vw,110px)}
 .reel-copy .kicker{color:var(--gold)!important}
 .reel-title{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin-bottom:14px;color:var(--white)}
 .reel-title em{color:var(--gold)}
 .reel-copy p{color:rgba(255,255,255,.88);font-size:1.08rem;margin-bottom:22px}
 
-/* --- Quiénes somos: video dentro de un arco, con marco dorado y cordillera que se dibuja --- */
+/* Quiénes somos */
 .film-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
 .about-film{position:relative;isolation:isolate;max-width:480px;justify-self:center;width:100%}
 .about-film::before{content:"";position:absolute;inset:22px -22px -22px 22px;z-index:-1;border:2px solid var(--gold);

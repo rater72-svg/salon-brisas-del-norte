@@ -10,7 +10,6 @@
 .site-footer a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
 .site-footer .logo{color:var(--white);margin-bottom:16px}
 .site-footer .logo{--logo-main:var(--white);--logo-sub:var(--ice)}
-/* Sobre el azul pizarra la montaña pierde contraste: va sobre un recuadro blanco */
 .site-footer .logo-img{height:46px;padding:6px 8px;background:var(--white);border-radius:12px;box-sizing:content-box}
 .site-footer .logo:hover{text-decoration:none;color:var(--white)}
 .socials{display:flex;gap:10px;margin-top:16px}
@@ -22,7 +21,7 @@
 .footer-bottom{border-top:1px solid rgba(173,208,255,.35);padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.95rem;font-weight:500}
 .footer-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
 
-/* Botón flotante WhatsApp */
+/* Botón de WhatsApp */
 .fab-wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--slate);color:var(--white);
   display:grid;place-items:center;box-shadow:var(--shadow-lg);transition:transform .2s}
 .fab-wa:hover{transform:scale(1.08)}

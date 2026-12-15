@@ -1,13 +1,12 @@
 /* =========================================================
-   VIDEOS: se reproducen solo cuando se ven, con botón de pausa,
-   barra de progreso y la ventana de Inicio que crece con el scroll
+   VIDEOS
    ========================================================= */
 const VID = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [...document.querySelectorAll('[data-vid]')].map(box => ({
     box, v: box.querySelector('video'), btn: box.querySelector('.vid-toggle'),
     bar: box.querySelector('.vid-progress'), visible: false,
-    user: reduce            /* con movimiento reducido no se reproduce solo: espera al botón */
+    user: reduce
   }));
 
   function setBtn(s){
@@ -30,7 +29,6 @@ const VID = (() => {
     });
   }, { threshold: [0, .3, .6] }) : null;
 
-  /* Inicio: --p va de 0 (tarjeta) a 1 (pantalla completa) mientras la ventana sube hasta el centro */
   const reel = document.querySelector('.reel');
   let ticking = false;
   function progress(){
@@ -39,7 +37,7 @@ const VID = (() => {
     const r = reel.getBoundingClientRect(), vh = innerHeight;
     let p = (vh - r.top) / (vh / 2 + r.height / 2);
     p = Math.max(0, Math.min(1, p));
-    p = p * p * (3 - 2 * p);                       /* suavizado */
+    p = p * p * (3 - 2 * p);
     reel.style.setProperty('--p', p.toFixed(3));
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(progress); } };
@@ -62,7 +60,6 @@ const VID = (() => {
     if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); progress(); }
   }
 
-  /* Al cambiar de página: pausa los videos ocultos y repite la animación de entrada */
   function replay(view){
     items.forEach(s => {
       if (view && view.contains(s.box)) { s.box.classList.remove('in'); if (io) { io.unobserve(s.box); requestAnimationFrame(() => io.observe(s.box)); } }

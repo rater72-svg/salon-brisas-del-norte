@@ -1,4 +1,4 @@
-// Comprueba que index.html no tenga CSS ni JS en línea y que todo archivo enlazado exista. Devuelve {ok, fallos}.
+// Estructura de archivos
 (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const html = await (await fetch('/index.html?' + Date.now())).text();
@@ -15,7 +15,6 @@
     ck(r.ok, 'no existe ' + f);
     if (r.ok) ck((await r.text()).trim().length > 0, 'vacío ' + f);
   }
-  // Las hojas cargadas en la página deben ser todas las enlazadas, sin errores
   const cargadas = [...document.styleSheets].map(s => s.href || '').filter(h => h.startsWith(location.origin));
   for (const f of css) ck(cargadas.some(h => h.includes(f)), 'la página no cargó ' + f);
   ck(typeof PHOTOS !== 'undefined' && PHOTOS.length >= 24, 'datos PHOTOS no disponibles');

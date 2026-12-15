@@ -1,12 +1,5 @@
 /* =========================================================
-   HISTORIAS DE CLIENTES (Galería · "Experiencias vividas")
-   Cada historia: video vertical con vista previa al pasar el cursor,
-   collage de fotos tipo polaroid y la reseña. Los círculos de arriba,
-   el video, las fotos y el botón abren un visor tipo "historias".
-
-   IMPORTANTE: estas historias son ILUSTRATIVAS. Cámbialas aquí por
-   reseñas reales (con permiso del cliente) antes de publicar.
-   `fotos` son posiciones en PHOTOS (js/01-datos.js); usa 3 por historia.
+   HISTORIAS DE CLIENTES
    ========================================================= */
 const STORIES = [
   { evento:'Boda', icon:'i-heart', nombre:'Karla y José', fecha:'Febrero 2026',
@@ -30,7 +23,7 @@ const STORIES = [
 const HIS = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover)').matches;
-  const PHOTO_MS = 5000, VIDEO_MAX = 12;           /* segundos máximos de video por historia */
+  const PHOTO_MS = 5000, VIDEO_MAX = 12;
   const wrap = document.getElementById('stories'), ringsEl = document.getElementById('storyRings');
   const sv = document.getElementById('storyViewer');
   const $ = s => sv.querySelector(s);
@@ -41,7 +34,7 @@ const HIS = (() => {
   const small = src => src.replace('w=1400', 'w=640');
   const slidesOf = s => 1 + s.fotos.length;
 
-  /* ---------- Render ---------- */
+  /* Render */
   function storyHTML(s, i){
     const fotos = s.fotos.map((p, n) => `
       <button class="polaroid" data-open="${i}" data-slide="${n + 1}" aria-label="Ver foto: ${PHOTOS[p].title}">
@@ -81,7 +74,7 @@ const HIS = (() => {
     wrap.querySelectorAll('video').forEach(v => { v.muted = true; });
   }
 
-  /* ---------- Vista previa en las tarjetas ---------- */
+  /* Vista previa */
   const phones = () => [...wrap.querySelectorAll('.st-phone')];
   function preview(ph, on){
     const v = ph.querySelector('video');
@@ -101,7 +94,6 @@ const HIS = (() => {
         ph.addEventListener('blur', () => preview(ph, false));
       }
     });
-    /* En pantallas táctiles (sin cursor) la vista previa corre sola mientras la tarjeta se ve */
     const touchIO = !canHover && !reduce && 'IntersectionObserver' in window &&
       new IntersectionObserver(es => es.forEach(e => preview(e.target, e.isIntersecting && e.intersectionRatio >= .6)), { threshold: [0, .6] });
     const revealIO = 'IntersectionObserver' in window && !reduce &&
@@ -110,7 +102,7 @@ const HIS = (() => {
     if (touchIO) phones().forEach(ph => touchIO.observe(ph));
   }
 
-  /* ---------- Visor tipo historias ---------- */
+  /* Visor */
   let cur = -1, slide = 0, elapsed = 0, last = 0, paused = false, held = false, raf = 0, opener = null;
   const video = () => stage.querySelector('.sv-slide video');
   const segs = () => [...segsEl.children];
@@ -212,7 +204,6 @@ const HIS = (() => {
     $('.sv-prev-story').onclick = () => cur > 0 ? show(cur - 1, 0, 'prev') : show(0, 0);
     $('.sv-next-story').onclick = () => cur < STORIES.length - 1 ? show(cur + 1, 0, 'next') : close();
     sv.addEventListener('click', e => { if (e.target === sv) close(); });
-    /* Toques: izquierda = anterior, derecha = siguiente; mantener presionado = pausa */
     let holdT = 0, wasHeld = false;
     sv.querySelectorAll('.sv-tap').forEach(z => {
       z.addEventListener('pointerdown', () => { wasHeld = false; holdT = setTimeout(() => { held = wasHeld = true; setPaused(paused); }, 220); });
@@ -226,7 +217,7 @@ const HIS = (() => {
       else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
       else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setPaused(!paused); }
-      else if (e.key === 'Tab') {                       /* el foco no sale del visor */
+      else if (e.key === 'Tab') {
         const f = [...sv.querySelectorAll('button')].filter(b => b.offsetParent);
         const k = f.indexOf(document.activeElement);
         if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -243,7 +234,6 @@ const HIS = (() => {
     if (!wrap || !sv) return;
     render(); bindPreviews(); bindViewer();
   }
-  /* Al salir de la Galería se cierra el visor y se detienen las vistas previas */
   function replay(view){
     if (!wrap || (view && view.dataset.view === 'galeria')) return;
     close(); phones().forEach(ph => preview(ph, false));

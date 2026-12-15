@@ -1,13 +1,10 @@
 /* =========================================================
-   TARJETAS DE PAQUETES (Anime.js)
-   - Entrada: las tarjetas giran y suben en cascada, los precios cuentan
-     desde $0, las etiquetas y la lista de servicios aparecen escalonadas.
-   - Inclinación 3D con brillo que sigue al cursor (solo con mouse).
+   TARJETAS DE PAQUETES
    ========================================================= */
 const PK = (() => {
   const grid = document.getElementById('pkgGrid');
   const on = typeof anime === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wide = () => matchMedia('(min-width: 1025px)').matches;   // el popular se agranda solo en escritorio
+  const wide = () => matchMedia('(min-width: 1025px)').matches;
   let animating = false;
   if (on) grid.classList.add('pk-anim');
 
@@ -39,7 +36,7 @@ const PK = (() => {
     if (e.isIntersecting) { io.unobserve(grid); play(); }
   }), { threshold: .15 }) : null;
 
-  /* Cada visita a Nuestros Paquetes repite la entrada */
+  /* Entrada */
   function replay(route){
     if (!on || route !== 'paquetes') return;
     io.unobserve(grid);
@@ -48,7 +45,7 @@ const PK = (() => {
     io.observe(grid);
   }
 
-  /* Inclinación 3D + brillo */
+  /* Inclinación y brillo */
   function tilt(e){
     if (e.pointerType !== 'mouse' || animating) return;
     const card = e.currentTarget, r = card.getBoundingClientRect();

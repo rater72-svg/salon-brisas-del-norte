@@ -1,4 +1,4 @@
-// Prueba del logo oficial (imagen del cliente). Devuelve {ok, fallos}.
+// Logo
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
@@ -21,7 +21,6 @@
   const hdrImg = $('.site-header .logo-img');
   ck(hdrImg && hdrImg.getBoundingClientRect().height >= 34, 'montaña del encabezado de buen tamaño');
 
-  // Se lee index.html (no la página en vivo: algunas extensiones reemplazan el ícono de la pestaña)
   const src = new DOMParser().parseFromString(await (await fetch('/index.html?' + Date.now())).text(), 'text/html');
   const iconos = [...src.querySelectorAll('link[rel="icon"]')].map(l => l.getAttribute('href'));
   ck(iconos.some(h => /favicon\.png/.test(h)), 'ícono de pestaña con la montaña');
@@ -30,7 +29,6 @@
   for (const f of ['logo.png', 'favicon.png', 'favicon-32.png', 'apple-touch-icon.png', 'logo-marca.webp', 'logo-intro.webp']) {
     const r = await fetch('/assets/' + f); ck(r.ok, 'archivo assets/' + f);
   }
-  // El ícono debe tener fondo azul de marca sólido para verse en pestañas claras y oscuras
   for (const f of ['favicon.png', 'favicon-32.png', 'apple-touch-icon.png']) {
     const img = new Image(); img.src = '/assets/' + f + '?' + Date.now();
     if (!await img.decode().then(() => true, () => false)) continue;
@@ -40,7 +38,7 @@
     ck(a === 255 && r < 20 && Math.abs(g - 62) < 20 && Math.abs(b - 143) < 20, `${f}: fondo azul #003E8F sólido (es ${r},${g},${b},${a})`);
   }
 
-  // Intro: logo completo
+  // Intro
   MG.playIntro(); await w(200);
   const ii = $('#intro img.intro-img');
   ck(ii && /logo-intro\.webp/.test(ii.src), 'intro muestra el logo completo');

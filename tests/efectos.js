@@ -1,5 +1,4 @@
-// Pruebas de los efectos gráficos (títulos e imágenes).
-// Pegar en la consola con index.html abierto. Devuelve {ok, fallos}.
+// Efectos gráficos
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
@@ -9,13 +8,13 @@
 
   ck(document.documentElement.classList.contains('fx'), 'clase fx en <html>');
 
-  // Títulos divididos en palabras sin cambiar el texto
+  // Títulos
   location.hash = '#/home'; await w(200);
   const h1 = $('[data-view=home] h1');
   ck(h1.querySelectorAll('.w').length >= 6, 'h1 de Home dividido en palabras');
   ck(norm(h1.textContent) === 'Celebra con la brisa de las montañas', 'texto del h1 intacto: ' + norm(h1.textContent));
 
-  // Colores: palabra resaltada azul, palabras normales oscuras
+  // Colores
   const pk = [...document.querySelectorAll('.band-ice h2.t-bold')][0];
   const hl = pk.querySelector(':scope > span:not(.w)');
   const plain = pk.querySelector(':scope > .w');
@@ -24,7 +23,7 @@
   const dark = $('.band-dark h2.t-bold > span:not(.w)');
   ck(dark && getComputedStyle(dark).color === 'rgb(255, 212, 130)', 'resaltado en banda oscura #FFD482');
 
-  // Animación al entrar en pantalla (y al cambiar de vista)
+  // Animación
   await w(1400);
   ck(h1.classList.contains('in'), 'h1 de Home animado (.in)');
   location.hash = '#/paquetes'; await w(1400);
@@ -33,7 +32,6 @@
   // Imágenes
   location.hash = '#/home'; await w(300);
   ck(getComputedStyle($('#heroGrid .hero-main img')).animationName === 'kenburns', 'zoom lento en la foto del hero');
-  // La foto con marco (carga diferida) debe cargarse pese al efecto de revelado
   await w(1500);
   const ov = $('#heroGrid .hero-over img');
   ck(ov.complete && (ov.naturalWidth > 0 || ov.dataset.failed), 'foto con marco cargada (carga diferida)');
@@ -46,7 +44,7 @@
   items[items.length - 1].scrollIntoView(); await w(1600);
   ck(items[items.length - 1].classList.contains('in'), 'la última foto se revela al hacer scroll');
 
-  // Movimiento reducido respetado
+  // Movimiento reducido
   const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
     .filter(r => r.media && r.media.mediaText.includes('prefers-reduced-motion')).map(r => r.cssText).join(' ');
   ck(css.includes('.fx'), 'regla de movimiento reducido para los efectos');

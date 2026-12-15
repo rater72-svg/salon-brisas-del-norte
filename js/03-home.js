@@ -1,5 +1,5 @@
 /* =========================================================
-   HOME
+   INICIO
    ========================================================= */
 function renderHeroGrid(){
   const grid = document.getElementById('heroGrid');
@@ -19,7 +19,7 @@ function renderHeroGrid(){
   });
 }
 
-const MOMENTS = [13, 6, 17, 16, 22, 4];   /* índices de PHOTOS */
+const MOMENTS = [13, 6, 17, 16, 22, 4];
 function renderMoments(){
   const m = document.getElementById('moments');
   m.innerHTML = MOMENTS.map((i, n) => `
@@ -44,7 +44,7 @@ function renderMiniPkgs(){
     </article>`).join('');
 }
 
-/* Tarjeta de cotización rápida */
+/* Cotización rápida */
 function initQuickQuote(){
   const sel = document.getElementById('qqPkg'), guests = document.getElementById('qqGuests'),
         date = document.getElementById('qqDate'), lines = document.getElementById('qqLines'),
@@ -53,7 +53,6 @@ function initQuickQuote(){
   sel.value = 'celebracion';
   date.min = tomorrowISO();
 
-  /* Sugiere automáticamente el paquete adecuado según invitados */
   guests.addEventListener('input', () => {
     const g = +guests.value;
     const fit = PACKAGES.find(p => g <= p.guests);
@@ -87,7 +86,7 @@ function initQuickQuote(){
   });
 }
 
-/* Botones "Cotizar este paquete" (delegación global) */
+/* Botones Cotizar */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-quote]');
   if (b) goContact(b.dataset.quote);

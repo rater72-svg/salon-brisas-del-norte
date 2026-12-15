@@ -1,5 +1,5 @@
 /* =========================================================
-   4. VISTAS SPA
+   4. VISTAS
    ========================================================= */
 .view{display:none;animation:fadeIn .45s var(--ease)}
 .view.active{display:block}

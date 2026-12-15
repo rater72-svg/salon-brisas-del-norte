@@ -1,6 +1,4 @@
-// Prueba de regresión de Salón Brisas del Norte.
-// Pegar en la consola del navegador (o javascript_tool) con index.html abierto.
-// Devuelve {ok, fallos}. Al terminar recarga la página para dejarla limpia.
+// Regresión
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (cond, msg) => { if (!cond) fallos.push(msg); };
@@ -13,7 +11,7 @@
     ck($('.view.active')?.dataset.view === r, 'ruta ' + r);
   }
 
-  // 2. Cotizar este paquete → Contacto con preselección
+  // 2. Cotizar paquete
   await go('#/paquetes');
   $('#pkgGrid [data-quote="todo"]').click(); await w(200);
   ck(location.hash === '#/contacto?paquete=todo', 'hash preselección: ' + location.hash);
@@ -32,7 +30,7 @@
   set('fPkg', 'celebracion'); f.requestSubmit(); await w(100);
   ck($('#success').classList.contains('show'), 'confirmación visible');
 
-  // 4. Galería + lightbox
+  // 4. Galería
   await go('#/galeria');
   $('[data-cat="noche"]').click(); await w(50);
   ck($$('.g-item').length === 6, 'filtro noche = 6');
@@ -43,16 +41,16 @@
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   ck(!$('#lightbox').classList.contains('open'), 'lightbox cierra con Esc');
 
-  // 5. Cotizador rápido
+  // 5. Cotizador
   await go('#/home');
   set('qqGuests', '150'); $('#qqGuests').dispatchEvent(new Event('input'));
   ck($('#qqPkg').value === 'todo', 'cotizador sugiere todo');
 
-  // 6. Sin enlaces muertos
+  // 6. Enlaces
   const dead = $$('a').filter(a => !a.getAttribute('href') || a.getAttribute('href') === '#');
   ck(dead.length === 0, 'enlaces muertos: ' + dead.length);
 
-  // 7. Placeholders visibles
+  // 7. Placeholders
   const broken = $$('img[data-failed]').filter(i => i.complete && i.naturalWidth === 0);
   ck(broken.length === 0, 'placeholders rotos: ' + broken.length);
 

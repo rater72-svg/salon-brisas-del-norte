@@ -1,11 +1,11 @@
 /* =========================================================
-   18. HISTORIAS DE CLIENTES (Galería · "Experiencias vividas")
+   18. HISTORIAS DE CLIENTES
    ========================================================= */
 .stories-sec{background:linear-gradient(180deg,var(--white) 0,var(--ice) 40%,var(--white) 100%);position:relative;overflow:hidden}
 .st-head{text-align:center;max-width:720px;margin:0 auto 28px}
 .st-head .muted{margin:0 auto}
 
-/* ---------- Círculos tipo historias ---------- */
+/* Círculos */
 @property --st-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 .st-rings{display:flex;gap:clamp(14px,3vw,30px);justify-content:center;flex-wrap:wrap;margin:0 0 64px}
 .st-ring{background:none;border:0;padding:4px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:.86rem;border-radius:18px}
@@ -19,14 +19,14 @@
 .st-ring:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
 @keyframes stSpin{to{--st-a:360deg}}
 
-/* ---------- Cada historia ---------- */
+/* Historias */
 .stories{display:flex;flex-direction:column;gap:clamp(64px,9vw,120px)}
 .story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .st-media{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
 .story:nth-child(even) .st-media{order:2}
 .story:nth-child(even) .st-phone{order:2}
 
-/* Video vertical tipo "historia" */
+/* Video vertical */
 .st-phone{position:relative;border:0;padding:0;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:var(--ink);
   box-shadow:0 0 0 6px var(--white),0 0 0 7px var(--line),var(--shadow-lg);transition:transform .45s var(--ease),box-shadow .45s;isolation:isolate}
 .st-phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
@@ -47,7 +47,7 @@
 .st-play svg{width:16px;height:16px}
 .st-phone.playing .st-play{opacity:0;transform:translate(-50%,-30%)}
 
-/* Collage tipo polaroid */
+/* Collage polaroid */
 .st-collage{position:relative;aspect-ratio:1/1.05;min-height:280px}
 .polaroid{--r:0deg;--x:0;--y:0;position:absolute;width:58%;border:0;padding:8px 8px 34px;background:var(--white);border-radius:4px;
   box-shadow:0 10px 28px rgba(20,36,58,.18);transform:translate(var(--x),var(--y)) rotate(var(--r));
@@ -67,7 +67,7 @@
 .st-collage .polaroid:hover,.st-collage .polaroid:focus-visible{--r:0deg;--y:-6px;z-index:5;box-shadow:0 20px 44px rgba(20,36,58,.28)}
 .polaroid:focus-visible{outline:2px solid var(--slate);outline-offset:3px}
 
-/* Texto de la reseña */
+/* Reseña */
 .st-chip{display:inline-flex;align-items:center;gap:8px;background:var(--ice);color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.8rem}
 .st-chip svg{width:16px;height:16px;color:var(--slate)}
 .st-stars{display:flex;gap:3px;margin:18px 0 10px;color:var(--amber)}
@@ -78,7 +78,7 @@
 .st-open svg{width:16px;height:16px}
 .st-note{margin:clamp(56px,7vw,88px) auto 0;max-width:640px;text-align:center;font-size:.82rem;color:var(--earth)}
 
-/* Entrada al hacer scroll */
+/* Entrada con scroll */
 .story .st-phone,.story .st-text{opacity:0;translate:0 36px;transition-property:transform,box-shadow,opacity,translate;transition-duration:.45s,.45s,.8s,.8s;transition-timing-function:var(--ease)}
 .story .polaroid{opacity:0;transform:translate(var(--x),calc(var(--y) - 70px)) rotate(calc(var(--r) * 2.6))}
 .story.in .st-phone,.story.in .st-text,.story.in .polaroid{opacity:1;translate:0 0}
@@ -90,7 +90,7 @@
 .story.in .polaroid:hover{transition-delay:0s}
 .story.in:hover .polaroid{transition-delay:0s}
 
-/* ---------- Visor a pantalla completa ---------- */
+/* Visor */
 .story-viewer{position:fixed;inset:0;z-index:110;background:rgba(20,36,58,.95);display:none;align-items:center;justify-content:center;gap:24px;padding:20px}
 .story-viewer.open{display:flex;animation:fadeIn .3s}
 .sv-card{position:relative;height:min(88vh,800px);aspect-ratio:3/4;max-width:calc(100vw - 40px);border-radius:22px;overflow:hidden;background:var(--ink);

@@ -8,7 +8,7 @@
 .legal-meta{color:var(--ink-2);font-size:.92rem}
 .legal-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
 
-/* Ajustes de la Tarea 6: galería en mosaico, contacto, franja de cierre del footer */
+/* Galería, contacto y franja de cierre */
 .gallery{grid-auto-flow:dense}
 .contact-info{padding:24px;border-radius:24px}
 .contact-info .info-card{border:0}
@@ -19,18 +19,18 @@
 .btn-light:hover{background:var(--ice);color:var(--ink)!important;text-decoration:none!important}
 .view h1{scroll-margin-top:var(--header-h)}
 
-/* Correcciones de la revisión final */
+/* Correcciones */
 .events-row .event-type{border:0;border-radius:0;background:none;min-width:0}
 .events-row .event-type+.event-type{border-left:1px solid var(--pastel)}
 .events-row .event-type:hover{transform:none;background:var(--ice)}
 .events-row h3{overflow-wrap:anywhere;hyphens:auto}
 .field,.contact-grid > *,.form-grid > *{min-width:0}
 .field select{max-width:100%}
-/* Contraste AA del texto pequeño sobre bloques de color */
+/* Contraste */
 .band-ice .kicker,.band-ice .mp-tag,.kicker{color:var(--ink)}
 .band-dark .kicker,.site-footer .kicker,.page-hero .kicker{color:var(--white)!important}
 .band-dark .muted,.mini-pkg.pop .muted,.mini-pkg.pop .mp-tag{color:var(--white);opacity:1}
 .nums div{color:var(--white)}
-/* Anillo de foco visible sobre fondos azul pizarra */
+/* Foco */
 .site-footer :focus-visible,.band-dark :focus-visible,.mini-pkg.pop :focus-visible,.pkg.tier-2 :focus-visible{outline-color:var(--ice)}
 #reviews{scroll-margin-top:var(--header-h)}

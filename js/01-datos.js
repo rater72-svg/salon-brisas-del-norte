@@ -15,7 +15,7 @@ const PACKAGES = [
 const pkgById = id => PACKAGES.find(p => p.id === id);
 const money = n => '$' + n.toLocaleString('en-US');
 
-/* Fotografías (Unsplash). Si una imagen no carga, se reemplaza por un placeholder con la paleta. */
+/* Fotografías */
 const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=75`;
 const PHOTOS = [
   { src:U('photo-1519167758481-83f550bb49b3'), cat:'salon',  title:'Salón principal montado para gala', desc:'Mesas redondas con mantelería fina y capacidad para 200 invitados.' },
@@ -49,10 +49,9 @@ const CATS = [
   { id:'exterior', label:'Área Exterior' }, { id:'noche', label:'Eventos Nocturnos' }
 ];
 const catLabel = id => CATS.find(c => c.id === id).label;
-/* Imágenes para vistas con data-src */
 const NAMED = { 'about-hero':U('photo-1464822759023-fed622ff2c3b'), 'about-story':PHOTOS[0].src, 'about-team':PHOTOS[5].src, 'about-garden':PHOTOS[6].src };
 
-/* Placeholder SVG si una foto externa falla (respeta la paleta) */
+/* Placeholder */
 function placeholder(label){
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ADD0FF'/><stop offset='1' stop-color='#003E8F'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><path d='M0 480 L220 260 L360 400 L470 300 L800 520 L800 600 L0 600Z' fill='#003E8F' opacity='.55'/><text x='400' y='120' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='#14243A'>${label||'Brisas del Norte'}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);

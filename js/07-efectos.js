@@ -1,11 +1,10 @@
 /* =========================================================
-   EFECTOS GRÁFICOS (títulos en cascada, revelado de imágenes, parallax)
+   EFECTOS GRÁFICOS
    ========================================================= */
 const FX = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('fx');
 
-  /* Envuelve cada palabra de un título en <span class="w"><span class="wi">, conservando <em>/<span> */
   function splitTitle(el){
     let i = 0;
     const walk = node => [...node.childNodes].forEach(n => {
@@ -38,7 +37,6 @@ const FX = (() => {
     }
   }
   function watch(els){ els.forEach(el => io ? io.observe(el) : el.classList.add('in', 'done')); }
-  /* Al cambiar de vista, reinicia las animaciones para que se repitan */
   function replay(view){
     if (!view) return;
     const els = [...view.querySelectorAll('.fx-title, .fx-img')];
@@ -46,7 +44,7 @@ const FX = (() => {
     requestAnimationFrame(() => requestAnimationFrame(() => watch(els)));
   }
 
-  /* Parallax: desplaza suavemente las fotos con data-parallax según el scroll */
+  /* Parallax */
   let ticking = false;
   function parallax(){
     const vh = innerHeight;

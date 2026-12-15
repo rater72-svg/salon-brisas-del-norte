@@ -21,9 +21,7 @@ p{margin:0 0 1em}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   color:var(--ink);background:var(--ice);padding:6px 12px;border-radius:999px;margin-bottom:14px}
 :focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:6px}
-/* --- Sistema tipográfico editorial ---
-   .t-serif → secciones emotivas (portada, historia, galería, reseñas, legales)
-   .t-bold  → secciones de datos y acción (paquetes, cifras, contacto)   */
+/* Sistema tipográfico */
 .t-serif{font-family:"Fraunces",Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.06}
 .t-serif em{font-style:italic;color:var(--slate)}
 .t-bold{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}

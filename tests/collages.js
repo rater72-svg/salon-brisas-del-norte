@@ -1,4 +1,4 @@
-// Más imágenes y nuevos collages. Devuelve {ok, fallos}.
+// Collages
 (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
@@ -11,11 +11,11 @@
   for (const c of ['salon', 'deco', 'exterior', 'noche'])
     ck(PHOTOS.filter(p => p.cat === c).length >= 6, 'categoría ' + c + ' con 6+ fotos');
 
-  // Home: portada con 3 fotos superpuestas
+  // Portada
   location.hash = '#/home'; await w(300);
   ck($$('#heroGrid [data-photo] img').length === 3, 'portada con 3 fotos');
 
-  // Home: collage "Momentos" (bento de 6) que abre el lightbox
+  // Momentos
   const mom = $$('#moments .mo-item');
   ck(mom.length === 6, 'collage Momentos con 6 fotos: ' + mom.length);
   if (mom.length) {
@@ -26,11 +26,11 @@
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await w(150);
   }
 
-  // Quiénes Somos: collage de 3 fotos
+  // Quiénes somos
   location.hash = '#/quienes-somos'; await w(300);
   ck($$('.about-collage img').length === 3, 'Quiénes Somos con collage de 3 fotos');
 
-  // Galería: bento con tamaños variados y todas las fotos
+  // Galería
   location.hash = '#/galeria'; await w(400);
   const items = $$('#gallery .g-item, .gallery .g-item');
   ck(items.length === PHOTOS.length, 'galería muestra todas: ' + items.length);

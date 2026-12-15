@@ -29,7 +29,6 @@
 .number b{display:block;font-size:2rem;font-weight:800}
 .number span{font-weight:600}
 
-/* Quienes Somos: fotos apiladas, columnas editoriales, fila de eventos */
 .stack-photos{position:relative;padding:0 0 70px 0}
 .sp-main{border-radius:4px;overflow:hidden;background:var(--pastel);margin-right:70px}
 .sp-main img{width:100%;height:460px;object-fit:cover}

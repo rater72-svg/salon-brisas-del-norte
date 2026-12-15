@@ -1,5 +1,5 @@
 /* =========================================================
-   GALERÍA + LIGHTBOX
+   GALERÍA Y LIGHTBOX
    ========================================================= */
 let currentCat = 'all', lbList = [], lbIndex = 0, lastFocus = null;
 
@@ -61,13 +61,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowLeft') stepLb(-1);
   if (e.key === 'ArrowRight') stepLb(1);
-  if (e.key === 'Tab'){ /* Mantiene el foco dentro del visor */
+  if (e.key === 'Tab'){
     const f = [...lb.querySelectorAll('button')], first = f[0], last = f[f.length-1];
     if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   }
 });
-/* Gesto swipe en móvil */
+/* Swipe */
 let touchX = null;
 lb.addEventListener('touchstart', e => touchX = e.touches[0].clientX, {passive:true});
 lb.addEventListener('touchend', e => {

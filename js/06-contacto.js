@@ -1,5 +1,5 @@
 /* =========================================================
-   CONTACTO: formulario con validación
+   CONTACTO
    ========================================================= */
 const form = document.getElementById('contactForm');
 const F = id => document.getElementById(id);
@@ -10,7 +10,7 @@ function initContact(){
   const sel = F('fPkg');
   sel.innerHTML = '<option value="">Selecciona un paquete…</option>' +
     PACKAGES.map(p => `<option value="${p.id}">${p.name} — ${money(p.price)} USD (hasta ${p.guests} invitados, ${p.hours} h)</option>`).join('');
-  /* Selector visual sincronizado con el <select> */
+  /* Selector de paquete */
   F('pkgPicker').innerHTML = PACKAGES.map(p => `
     <label class="pkg-option"><input type="radio" name="pkgVisual" value="${p.id}" tabindex="-1">
       <span><b>${p.name.replace('Paquete ','')}</b><small>${money(p.price)} · ${p.guests} inv. · ${p.hours} h</small></span></label>`).join('');
@@ -20,7 +20,7 @@ function initContact(){
   F('fMsg').addEventListener('input', () => F('msgCount').textContent = F('fMsg').value.length);
   F('fGuests').addEventListener('input', syncPkg);
 
-  /* Validación en vivo al salir de cada campo */
+  /* Validación */
   ['fName','fEmail','fPhone','fDate','fGuests','fPkg','fMsg'].forEach(id => {
     F(id).addEventListener('blur', () => validateField(id));
     F(id).addEventListener('input', () => { if (F(id).closest('.field').classList.contains('invalid')) validateField(id); });
@@ -65,7 +65,6 @@ const RULES = {
 function validateField(id){
   const el = F(id), field = el.closest('.field'), v = el.value;
   let ok = RULES[id](v);
-  /* Regla cruzada: invitados no puede superar la capacidad del paquete */
   if (id === 'fGuests'){
     const p = pkgById(F('fPkg').value);
     F('eGuests').textContent = 'Indica entre 1 y 200 invitados.';
@@ -102,7 +101,7 @@ function onSubmit(e){
   F('success').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
-/* Indicador "Abierto ahora" según horario L–S 8:00–18:00 (hora de El Salvador, UTC-6) */
+/* Abierto ahora */
 function openStatus(){
   const now = new Date(Date.now() + (new Date().getTimezoneOffset() - 360) * 60000);
   const d = now.getDay(), h = now.getHours();
