@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/17-videos.css">
 <link rel="stylesheet" href="css/18-historias.css">
 <link rel="stylesheet" href="css/19-calendario.css">
+<link rel="stylesheet" href="css/20-idioma.css">
 </head>
 
 <body>
@@ -97,6 +98,7 @@
     </nav>
 
     <div class="header-cta">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es" class="on">ES</span><span data-l="en">EN</span></button>
       <a class="btn btn-primary" href="#/contacto"><svg><use href="#i-cal"/></svg><span class="btn-label">Reservar fecha</span></a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
@@ -164,8 +166,8 @@
           </div>
           <div class="qf"><label for="qqType">Tipo de evento</label>
             <select id="qqType">
-              <option>Boda</option><option>Quince años</option><option>Evento corporativo</option>
-              <option>Graduación</option><option>Reunión familiar</option><option>Otro</option>
+              <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
+              <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
             </select>
           </div>
           <div class="qf"><label for="qqPkg">Paquete</label>
@@ -551,8 +553,8 @@
               <div class="field full">
                 <label for="fType">Tipo de evento</label>
                 <select id="fType" name="evento">
-                  <option>Boda</option><option>Quince años</option><option>Evento corporativo</option>
-                  <option>Graduación</option><option>Reunión familiar</option><option>Otro</option>
+                  <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
+                  <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
                 </select>
               </div>
               <div class="field full">
@@ -854,6 +856,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="js/i18n-en.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/01-datos.js"></script>
 <script src="js/02-router.js"></script>
 <script src="js/03-home.js"></script>

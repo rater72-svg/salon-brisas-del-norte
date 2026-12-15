@@ -61,5 +61,5 @@ const FX = (() => {
     document.querySelectorAll('h1.t-serif, h2.t-serif, h1.t-bold, h2.t-bold').forEach(splitTitle);
     if (!reduce) parallax();
   }
-  return { init, watch, replay };
+  return { init, watch, replay, splitTitle };
 })();

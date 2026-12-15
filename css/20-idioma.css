@@ -1,0 +1,9 @@
+/* =========================================================
+   20. SELECTOR DE IDIOMA
+   ========================================================= */
+.lang-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--pastel);
+  background:var(--white);font:inherit;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:var(--ink);cursor:pointer;flex:none}
+.lang-toggle span{display:block;padding:7px 10px;border-radius:999px;line-height:1;transition:background .2s,color .2s}
+.lang-toggle span.on{background:var(--slate);color:var(--white)}
+.lang-toggle:hover span:not(.on){background:var(--ice)}
+.lang-toggle:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
