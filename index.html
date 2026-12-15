@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/16-collages.css">
 <link rel="stylesheet" href="css/17-videos.css">
 <link rel="stylesheet" href="css/18-historias.css">
+<link rel="stylesheet" href="css/19-calendario.css">
 </head>
 
 <body>
@@ -589,6 +590,27 @@
           </div>
         </div>
 
+        <!-- Disponibilidad -->
+        <div class="cal-card" id="calCard" aria-labelledby="calTitle">
+          <div class="cal-head">
+            <h2 id="calTitle">Disponibilidad</h2>
+            <div class="cal-nav">
+              <button type="button" id="calPrev" aria-label="Mes anterior">‹</button>
+              <span id="calMonth" aria-live="polite"></span>
+              <button type="button" id="calNext" aria-label="Mes siguiente">›</button>
+            </div>
+          </div>
+          <div class="cal-dow" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p class="cal-status" id="calStatus" role="status"></p>
+          <ul class="cal-legend">
+            <li><i></i>Disponible</li>
+            <li><i class="lg-booked"></i>Reservada</li>
+            <li><i class="lg-selected"></i>Tu fecha</li>
+          </ul>
+          <p class="cal-note">Disponibilidad actualizada por el salón; tu fecha se confirma al reservar.</p>
+        </div>
+
         <!-- Información directa -->
         <div class="contact-info band-ice">
           <div class="info-card">
@@ -843,6 +865,7 @@
 <script src="js/09-tarjetas-paquetes.js"></script>
 <script src="js/10-videos.js"></script>
 <script src="js/11-historias.js"></script>
+<script src="js/13-calendario.js"></script>
 <script src="js/12-main.js"></script>
 </body>
 </html>
