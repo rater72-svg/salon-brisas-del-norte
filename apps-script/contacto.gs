@@ -6,6 +6,8 @@ const REMITENTE = 'Sitio web · Salón Brisas del Norte';
 const MAX_POR_HORA = 5;
 const NOMBRE_HOJA = 'Solicitudes · Salón Brisas del Norte';
 const ESTADOS = ['Nueva', 'Contactado', 'Reservado', 'Descartado'];
+const PESTANA_FECHAS = 'Fechas reservadas';
+const ZONA = 'America/El_Salvador';
 
 const CAMPOS = [
   ['nombre', 'Nombre'], ['correo', 'Correo'], ['telefono', 'Teléfono'], ['fecha', 'Fecha del evento'],
@@ -107,8 +109,62 @@ function enviarCorreo(v, folio, hojaUrl) {
   });
 }
 
-function doGet() {
+function doGet(e) {
+  const accion = e && e.parameter && e.parameter.accion;
+  if (accion === 'fechas') {
+    try { return respuesta({ ok: true, fechas: leerFechas() }); }
+    catch (err) { console.error('Fechas: ' + err); return respuesta({ ok: false, error: 'No se pudieron leer las fechas' }); }
+  }
   return respuesta({ ok: true, servicio: 'formulario de contacto' });
+}
+
+/* Fechas reservadas */
+function prepararFechas() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('HOJA_ID')) crearHoja();
+  const libro = SpreadsheetApp.openById(props.getProperty('HOJA_ID'));
+  let hoja = libro.getSheetByName(PESTANA_FECHAS);
+  if (!hoja) {
+    hoja = libro.insertSheet(PESTANA_FECHAS);
+    hoja.getRange(1, 1, 1, 2).setValues([['Fecha', 'Nota interna (no se publica)']])
+      .setFontWeight('bold').setBackground('#003E8F').setFontColor('#FFFFFF');
+    hoja.setFrozenRows(1);
+    hoja.setColumnWidth(1, 140);
+    hoja.setColumnWidth(2, 360);
+    hoja.getRange('A2:A').setNumberFormat('dd/mm/yyyy')
+      .setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).build());
+  }
+  console.log('Pestaña de fechas lista: ' + libro.getUrl());
+  return libro.getUrl();
+}
+
+function leerFechas() {
+  const cache = CacheService.getScriptCache();
+  const guardadas = cache.get('fechas');
+  if (guardadas) return JSON.parse(guardadas);
+  const props = PropertiesService.getScriptProperties();
+  let libro = props.getProperty('HOJA_ID') && SpreadsheetApp.openById(props.getProperty('HOJA_ID'));
+  let hoja = libro && libro.getSheetByName(PESTANA_FECHAS);
+  if (!hoja) { prepararFechas(); libro = SpreadsheetApp.openById(props.getProperty('HOJA_ID')); hoja = libro.getSheetByName(PESTANA_FECHAS); }
+  const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, 1).getValues() : [];
+  const hoy = Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd');
+  const unicas = {};
+  filas.forEach(f => { const d = aISO(f[0]); if (d && d >= hoy) unicas[d] = true; });
+  const fechas = Object.keys(unicas).sort();
+  cache.put('fechas', JSON.stringify(fechas), 60);
+  return fechas;
+}
+
+function aISO(valor) {
+  if (valor instanceof Date && !isNaN(valor)) return Utilities.formatDate(valor, ZONA, 'yyyy-MM-dd');
+  const t = String(valor || '').trim();
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/), a, mes, d;
+  if (m) { a = +m[1]; mes = +m[2]; d = +m[3]; }
+  else if ((m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { d = +m[1]; mes = +m[2]; a = +m[3]; }
+  else return '';
+  const f = new Date(Date.UTC(a, mes - 1, d));
+  if (f.getUTCFullYear() !== a || f.getUTCMonth() !== mes - 1 || f.getUTCDate() !== d) return '';
+  return `${a}-${String(mes).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
 function respuesta(obj) {
