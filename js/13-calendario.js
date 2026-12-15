@@ -8,7 +8,7 @@ const CAL = (() => {
   const WA = 'https://wa.me/50378459210';
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
-  const today = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);
+  const today = todaySV;
   const partes = iso => iso.split('-').map(Number);
   const valida = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '');
 
@@ -81,6 +81,8 @@ const CAL = (() => {
       f.dispatchEvent(new Event('input', { bubbles: true }));
       f.dispatchEvent(new Event('change', { bubbles: true }));
       render();
+      const nuevo = $('calGrid').querySelector(`[data-date="${f.value}"]`);
+      if (nuevo) nuevo.focus();
     });
     $('contactForm').addEventListener('reset', () => setTimeout(() => show(today())));
     ['input', 'change'].forEach(t => $('fDate').addEventListener(t, () => valida($('fDate').value) ? show($('fDate').value) : render()));

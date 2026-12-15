@@ -4,7 +4,7 @@
 const form = document.getElementById('contactForm');
 const F = id => document.getElementById(id);
 
-function tomorrowISO(){ const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0,10); }
+function tomorrowISO(){ const [a, m, d] = todaySV().split('-').map(Number); return new Date(Date.UTC(a, m - 1, d + 1)).toISOString().slice(0,10); }
 
 function initContact(){
   const sel = F('fPkg');

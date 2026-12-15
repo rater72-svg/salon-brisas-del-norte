@@ -22,7 +22,7 @@
 .cal-day:hover:not(:disabled){border-color:var(--slate);background:var(--ice)}
 .cal-day:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
 .cal-day.is-past{border-color:transparent;background:transparent;color:var(--ink-2);opacity:.45;cursor:default}
-.cal-day.is-booked{background:var(--line);border-color:var(--line);color:var(--ink-2);text-decoration:line-through;cursor:not-allowed}
+.cal-day.is-booked{background:#DCE3EE;border-color:#7D8CA3;color:var(--ink-2);text-decoration:line-through;cursor:not-allowed}
 .cal-day.is-today{box-shadow:inset 0 -3px 0 var(--gold)}
 .cal-day.is-selected{background:var(--slate);border-color:var(--slate);color:var(--white)}
 
@@ -33,7 +33,7 @@
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:14px 0 0;font-size:.8rem;color:var(--ink-2)}
 .cal-legend li{display:flex;align-items:center;gap:6px}
 .cal-legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--pastel);background:var(--white)}
-.cal-legend .lg-booked{background:var(--line);border-color:var(--line)}
+.cal-legend .lg-booked{background:#DCE3EE;border-color:#7D8CA3}
 .cal-legend .lg-selected{background:var(--slate);border-color:var(--slate)}
 .cal-note{margin:10px 0 0;font-size:.78rem;color:var(--ink-2)}
 

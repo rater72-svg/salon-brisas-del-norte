@@ -1,6 +1,7 @@
 /* =========================================================
    DATOS DEL NEGOCIO
    ========================================================= */
+const todaySV = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);
 const CONTACT = { endpoint: 'https://script.google.com/macros/s/AKfycbyOpLHx1N70scqZv0pH99kOeEP14GiRDNUUyEkbcLM9KmjC8pu-GgknO6p0dGlYXtyjHg/exec' };
 
 const PACKAGES = [

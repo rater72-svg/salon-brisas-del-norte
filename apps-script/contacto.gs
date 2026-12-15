@@ -149,14 +149,15 @@ function leerFechas() {
   const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, 1).getValues() : [];
   const hoy = Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd');
   const unicas = {};
-  filas.forEach(f => { const d = aISO(f[0]); if (d && d >= hoy) unicas[d] = true; });
+  const zonaHoja = libro.getSpreadsheetTimeZone() || ZONA;
+  filas.forEach(f => { const d = aISO(f[0], zonaHoja); if (d && d >= hoy) unicas[d] = true; });
   const fechas = Object.keys(unicas).sort();
   cache.put('fechas', JSON.stringify(fechas), 60);
   return fechas;
 }
 
-function aISO(valor) {
-  if (valor instanceof Date && !isNaN(valor)) return Utilities.formatDate(valor, ZONA, 'yyyy-MM-dd');
+function aISO(valor, zona) {
+  if (valor instanceof Date && !isNaN(valor)) return Utilities.formatDate(valor, zona || ZONA, 'yyyy-MM-dd');
   const t = String(valor || '').trim();
   let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/), a, mes, d;
   if (m) { a = +m[1]; mes = +m[2]; d = +m[3]; }

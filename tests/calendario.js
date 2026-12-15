@@ -34,11 +34,22 @@
     if (ayer.slice(0, 7) === hoy.slice(0, 7)) { await irA(hoy); ck(dia(ayer) && dia(ayer).disabled && dia(ayer).classList.contains('is-past'), 'los días pasados están apagados'); }
     await irA(libre);
     ck(dia(libre) && !dia(libre).disabled, 'el día libre se puede elegir');
-    dia(libre).click(); await w(30);
+    dia(libre).focus(); dia(libre).click(); await w(30);
+    ck(document.activeElement && document.activeElement.dataset.date === libre, 'tras elegir un día el foco sigue en ese día');
     ck($('#fDate').value === libre, 'elegir un día llena la fecha del formulario');
     ck(dia(libre) && dia(libre).classList.contains('is-selected'), 'el día elegido queda resaltado');
     await irA(lejana);
     ck(dia(lejana) && dia(lejana).classList.contains('is-booked'), 'muestra reservas de meses siguientes');
+    const lum = c => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(n => { n = n / 255; return n <= .03928 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const borde = getComputedStyle(dia(lejana)).borderTopColor;
+    ck(1.05 / (lum(borde) + .05) >= 3, 'el borde del día reservado contrasta al menos 3:1 con el fondo blanco (' + borde + ')');
+
+    // Zona horaria: a las 19:00 del 9 de marzo en El Salvador, "mañana" es el 10
+    const realNow = Date.now;
+    Date.now = () => Date.parse('2027-03-10T01:00:00Z');
+    const t1 = CAL.today(), t2 = tomorrowISO();
+    Date.now = realNow;
+    ck(t1 === '2027-03-09' && t2 === '2027-03-10', `hoy y mañana usan la hora de El Salvador (hoy ${t1}, mañana ${t2})`);
 
     // Límites de meses
     await irA(hoy);
