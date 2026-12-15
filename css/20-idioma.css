@@ -7,3 +7,6 @@
 .lang-toggle span.on{background:var(--slate);color:var(--white)}
 .lang-toggle:hover span:not(.on){background:var(--ice)}
 .lang-toggle:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+html:not([lang="en"]) [data-solo-en]{display:none}
+.tz{color:var(--earth);font-size:.82em;white-space:nowrap}
+html.i18n-pendiente body{visibility:hidden}

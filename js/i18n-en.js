@@ -21,6 +21,8 @@ const I18N_EN = (() => {
   const text = {
     'Salón Brisas del Norte · Salón de eventos en Chalatenango, El Salvador': 'Salón Brisas del Norte · Event venue in Chalatenango, El Salvador',
     'Saltar al contenido': 'Skip to content',
+    'Saltar intro': 'Skip intro',
+    'Presentación de Salón Brisas del Norte': 'Salón Brisas del Norte intro',
     'Salón Brisas del Norte, ir al inicio': 'Salón Brisas del Norte, go to home page',
     'Navegación principal': 'Main navigation',
     'Inicio': 'Home',
@@ -54,7 +56,7 @@ const I18N_EN = (() => {
     'Seguridad y planta eléctrica de respaldo': 'Security and backup generator',
     'Ideal para': 'Perfect for',
     'Bodas': 'Weddings',
-    'Quince años': 'Quinceañeras',
+    'Quince años': 'Quinceañera',
     'Eventos corporativos': 'Corporate events',
     'Graduaciones': 'Graduations',
     'Reuniones familiares': 'Family gatherings',
@@ -175,8 +177,8 @@ const I18N_EN = (() => {
     '¿Hay horas adicionales?': 'Can I add extra hours?',
     'Sí, cada hora adicional tiene un costo referencial de $60 USD, sujeto a disponibilidad.': 'Yes, each extra hour has a reference cost of $60 USD, subject to availability.',
     '¿Puedo visitar el salón antes de reservar?': 'Can I visit the venue before booking?',
-    'Claro. Agenda tu visita de lunes a sábado de 8:00 a.m. a 6:00 p.m. por WhatsApp al +503 7845-9210.':
-      'Of course. Schedule your visit Monday through Saturday, 8:00 a.m. to 6:00 p.m., on WhatsApp at +503 7845-9210.',
+    'Claro. Agenda tu visita de lunes a sábado de 8:00 a.m. a 6:00 p.m. (hora de El Salvador) por WhatsApp al +503 7845-9210.':
+      'Of course. Schedule your visit Monday through Saturday, 8:00 a.m. to 6:00 p.m. (El Salvador time), on WhatsApp at +503 7845-9210.',
     'Leer las políticas de reserva': 'Read the booking policies',
     'Filtra por categoría y haz clic en cualquier foto para verla en pantalla completa.': 'Filter by category and click any photo to see it full screen.',
     'Filtrar fotos por categoría': 'Filter photos by category',
@@ -297,6 +299,7 @@ const I18N_EN = (() => {
     'o visítanos en Barrio El Centro, 3ª Avenida Sur #14, Chalatenango.': 'or visit us at Barrio El Centro, 3ª Avenida Sur #14, Chalatenango.',
     'Ver Política de Privacidad': 'See Privacy Policy',
     'La versión en español de estas políticas es la que rige.': 'The Spanish version of these policies is the governing version.',
+    'La versión en español de esta política es la que rige.': 'The Spanish version of this policy is the governing version.',
     '1. Responsable de los datos': '1. Data controller',
     'Salón Brisas del Norte, con domicilio en Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, El Salvador, es responsable del tratamiento de los datos personales que nos proporcionas.':
       'Salón Brisas del Norte, located at Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, El Salvador, is responsible for processing the personal data you provide to us.',
@@ -511,6 +514,6 @@ const I18N_EN = (() => {
 
   return {
     meta: 'Salón Brisas del Norte: event venue with mountain views in Chalatenango, El Salvador. Weddings, quinceañeras, graduations and corporate events for up to 200 guests.',
-    text, titles, html: {}, patterns, keep
+    text, titles, html: { quinces: 'Quinceañeras' }, patterns, keep
   };
 })();

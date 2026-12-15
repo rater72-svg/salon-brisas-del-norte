@@ -135,6 +135,7 @@ const I18N = (() => {
     try { guardado = localStorage.getItem('idioma'); } catch (e) {}
     set(initialLang(guardado, navigator.language), false);
     marcarBoton();
+    document.documentElement.classList.remove('i18n-pendiente');
   }
 
   return { init, set, tx, initialLang, lang: () => actual };

@@ -128,7 +128,8 @@ function setSending(on){
 }
 function showSuccess(data, folio, p, fecha){
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  F('summaryList').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const propio = ['Nombre', 'Correo', 'Teléfono', 'Mensaje'];
+  F('summaryList').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd${propio.includes(k) ? ' data-i18n-skip' : ''}>${esc(v)}</dd>`).join('');
   F('folio').textContent = folio;
   const waText = `Hola, soy ${data[0][1]}. Envié la solicitud ${folio}: ${p.name}, ${F('fGuests').value} invitados, fecha ${fecha}.`;
   F('waConfirm').href = 'https://wa.me/50378459210?text=' + encodeURIComponent(waText);

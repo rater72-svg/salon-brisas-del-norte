@@ -16,6 +16,17 @@
     ck(I18N.initialLang(null, 'es-SV') === 'es', 'navegador en español → es');
     ck(I18N.initialLang('es', 'en-US') === 'es', 'la elección guardada manda');
 
+    // Sin destello de español al abrir en inglés
+    const guardia = await (await fetch('/js/intro-guard.js?' + Date.now())).text();
+    ck(/i18n-pendiente/.test(guardia) && /localStorage\.getItem\('idioma'\)/.test(guardia), 'el arranque oculta la página mientras se traduce');
+    ck(!document.documentElement.classList.contains('i18n-pendiente'), 'al terminar de cargar la página ya se muestra');
+    const reglas = [...document.styleSheets].flatMap(h => { try { return [...h.cssRules]; } catch (e) { return []; } });
+    ck(reglas.some(r => /i18n-pendiente/.test(r.selectorText || '') && /hidden/.test(r.cssText)), 'hay una regla que oculta la página mientras se traduce');
+
+    // Presentación de entrada (solo aparece una vez por sesión)
+    ck(I18N.tx('Saltar intro') === 'Skip intro', 'el botón de la presentación se traduce');
+    ck(I18N.tx('Presentación de Salón Brisas del Norte') === 'Salón Brisas del Norte intro', 'la etiqueta de la presentación se traduce');
+
     // Botón
     const btn = $('#langToggle');
     ck(btn && btn.closest('.header-cta'), 'falta el botón ES | EN en el encabezado');
@@ -42,6 +53,25 @@
     location.hash = '#/home'; await w(200);
     I18N.set('es');
     ck(document.title === tituloES, 'al volver a ES tras navegar, el título es el original');
+
+    // Títulos animados
+    I18N.set('en');
+    const h1 = $('[data-view="home"] h1.fx-title');
+    const wi = [...h1.querySelectorAll('.wi')];
+    ck(h1.textContent.replace(/\s+/g, ' ').trim() === 'Celebrate with the breeze of the mountains', 'el título principal se traduce: ' + h1.textContent.trim());
+    ck(wi.length === 7 && wi.every((x, i) => x.style.getPropertyValue('--i') == i), 'el título en inglés conserva la animación palabra por palabra');
+    ck(h1.querySelector('em .wi') && h1.querySelector('em').textContent.trim() === 'breeze', 'el resaltado del título se conserva en inglés');
+    ck(h1.classList.contains('fx-title'), 'el título conserva su clase de animación');
+
+    // Horario
+    ck(/\(El Salvador time\)/.test($('[data-view="contacto"]').textContent), 'el horario dice (El Salvador time)');
+    ck(/8:00 a\.m\. to 6:00 p\.m\. \(El Salvador time\)/.test($('[data-view="paquetes"]').textContent), 'la pregunta de visitas dice (El Salvador time)');
+    ck(/The Spanish version of these policies is the governing version\./.test($('[data-view="politicas"]').textContent), 'las políticas avisan que rige la versión en español');
+    I18N.set('es');
+    ck(/\(hora de El Salvador\)/.test($('[data-view="contacto"]').textContent), 'en español el horario dice (hora de El Salvador)');
+    ck(/8:00 a\.m\. a 6:00 p\.m\. \(hora de El Salvador\)/.test($('[data-view="paquetes"]').textContent), 'en español la pregunta de visitas dice (hora de El Salvador)');
+    const nota = [...document.querySelectorAll('[data-view="politicas"] *')].find(e => /versión en español/.test(e.textContent) && !e.children.length);
+    ck(!nota || nota.offsetParent === null, 'en español no se muestra la nota de la versión que rige');
 
     // Texto que el código cambia con EN activo
     I18N.set('en');
@@ -74,7 +104,7 @@
       const f = new Date(); f.setDate(f.getDate() + 40);
       set('fName', 'María Hernández'); set('fEmail', 'maria@ejemplo.com'); set('fPhone', '+503 7000-1234');
       set('fDate', f.toISOString().slice(0, 10)); set('fPkg', 'celebracion'); set('fGuests', '100');
-      set('fType', 'Quince años'); set('fMsg', 'Queremos una fiesta en el jardín.'); $('#fTerms').checked = true;
+      set('fType', 'Quince años'); set('fMsg', 'Reunión familiar'); $('#fTerms').checked = true;
       let cuerpo = null;
       window.fetch = (url, opt) => { if (opt && opt.method === 'POST') { cuerpo = new URLSearchParams(opt.body); return Promise.resolve(new Response('{"ok":true}')); } return original(url, opt); };
       $('#contactForm').requestSubmit(); await w(150);
@@ -84,6 +114,12 @@
       return { datos, wa: sinFolio(decodeURIComponent($('#waConfirm').href)) };
     };
     const es = await enviar('es'), en = await enviar('en');
+    const dd = k => { const dt = [...document.querySelectorAll('#summaryList dt')].find(x => x.textContent === k); return dt && dt.nextElementSibling; };
+    ck(dd('Event') && dd('Event').textContent === 'Quinceañera', 'el resumen en inglés muestra el tipo de evento traducido');
+    ck(dd('Package') && dd('Package').textContent === 'Celebration Package ($650 USD)', 'el resumen en inglés muestra el paquete traducido');
+    ck(dd('Date') && /^[A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dd('Date').textContent), 'el resumen en inglés muestra la fecha en inglés: ' + (dd('Date') && dd('Date').textContent));
+    ck(dd('Message') && dd('Message').textContent === 'Reunión familiar', 'un mensaje igual a una frase del diccionario no se traduce');
+    ck(['Name', 'Email', 'Phone', 'Message'].every(k => dd(k) && dd(k).hasAttribute('data-i18n-skip')), 'nombre, correo, teléfono y mensaje no se traducen');
     ck(es.datos && es.datos === en.datos, 'lo enviado es idéntico en ES y EN');
     ck(en.datos && /evento=Quince años/.test(en.datos) && /paquete=Paquete Celebración/.test(en.datos), 'tipo de evento y paquete se envían en español');
     ck(es.wa === en.wa, 'el WhatsApp de confirmación es idéntico en ES y EN');
