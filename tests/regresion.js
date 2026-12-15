@@ -23,14 +23,15 @@
   ck($$('.field.invalid').length >= 8, 'campos inválidos vacíos: ' + $$('.field.invalid').length);
   set('fName', 'María Hernández'); set('fEmail', 'maria@ejemplo.com'); set('fPhone', '+503 7000-1234');
   const d = new Date(); d.setDate(d.getDate() + 1); set('fDate', d.toISOString().slice(0, 10));
-  set('fPkg', 'esencial'); set('fGuests', '100'); set('fMsg', 'Quiero celebrar una boda pequeña.');
+  set('fPkg', 'esencial'); set('fGuests', '250'); set('fMsg', 'Quiero celebrar una boda pequeña.');
   $('#fTerms').checked = true;
   f.requestSubmit(); await w(50);
-  ck($('#eGuests').textContent === 'El Paquete Esencial admite hasta 60 invitados. Elige un paquete mayor.', 'error de capacidad');
+  ck($('#eGuests').textContent === 'Indica entre 1 y 200 invitados.' && $('#fGuests').closest('.field').classList.contains('invalid'), 'error de capacidad máxima');
   const ep = CONTACT.endpoint, ft = window.fetch;
   CONTACT.endpoint = 'https://script.google.com/macros/s/PRUEBA/exec';
   window.fetch = () => Promise.resolve(new Response('{"ok":true}'));
-  set('fPkg', 'celebracion'); f.requestSubmit(); await w(150);
+  set('fGuests', '100'); f.requestSubmit(); await w(150);
+  ck($('#fPkg').value === 'celebracion', 'al enviar se aplica la regla del paquete (100 en Esencial → Celebración)');
   CONTACT.endpoint = ep; window.fetch = ft;
   ck($('#success').classList.contains('show'), 'confirmación visible');
 
@@ -48,7 +49,9 @@
   // 5. Cotizador
   await go('#/home');
   set('qqGuests', '150'); $('#qqGuests').dispatchEvent(new Event('input'));
-  ck($('#qqPkg').value === 'todo', 'cotizador sugiere todo');
+  ck($('#qqPkg').value === 'celebracion' && /Pendiente de cotización/.test($('#qqLines').textContent), 'cotizador: 150 en Celebración queda pendiente');
+  set('qqGuests', '170'); $('#qqGuests').dispatchEvent(new Event('input'));
+  ck($('#qqPkg').value === 'todo', 'cotizador: 170 pasa a Todo Incluido');
 
   // 6. Enlaces
   const dead = $$('a').filter(a => !a.getAttribute('href') || a.getAttribute('href') === '#');

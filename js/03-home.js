@@ -53,29 +53,36 @@ function initQuickQuote(){
   sel.value = 'celebracion';
   date.min = tomorrowISO();
 
-  guests.addEventListener('input', () => {
-    const g = +guests.value;
-    const fit = PACKAGES.find(p => g <= p.guests);
-    if (fit && pkgById(sel.value).guests < g) sel.value = fit.id;
-    update();
-  });
-  sel.addEventListener('change', update);
+  let subio = false;
+  guests.addEventListener('input', update);
+  sel.addEventListener('change', () => { subio = false; update(); });
   ['input', 'change'].forEach(t => date.addEventListener(t, update));
   CAL.onChange(update);
 
   function update(){
-    const p = pkgById(sel.value), g = +guests.value || 0;
-    from.textContent = money(p.price);
+    const g = +guests.value || 0, t = tarifa(sel.value, g);
+    if (t.cambio){ sel.value = t.p.id; subio = true; }
+    const p = pkgById(sel.value), menor = PACKAGES[PACKAGES.indexOf(p) - 1];
+    if (!menor || g <= menor.cotizarHasta) subio = false;
+    const pendiente = !t.excede && g > p.guests;
+    const pend = t => `<span class="qq-pend">${t}</span>`;
+    from.textContent = pendiente ? 'Por cotizar' : money(p.price);
+    from.nextElementSibling.hidden = pendiente;
     const deposit = Math.round(p.price * 0.3);
     lines.innerHTML = `
-      <div><span>${p.name}</span><span>${money(p.price)}</span></div>
+      <div><span>${p.name}</span><span>${pendiente ? pend('Por cotizar') : money(p.price)}</span></div>
       <div><span>${p.hours} horas · hasta ${p.guests} invitados</span><span></span></div>
-      <div><span>Anticipo para apartar (30 %)</span><span>${money(deposit)}</span></div>
-      <div class="total"><span>Total referencial</span><span>${money(p.price)} USD</span></div>`;
-    if (date.value && CAL.isBooked(date.value)){ warn.style.display = 'block'; warn.textContent = 'Esa fecha ya está reservada. Elige otra o revisa el calendario en Contacto.'; }
-    else if (g > 200){ warn.style.display = 'block'; warn.textContent = 'La capacidad máxima del salón es de 200 invitados.'; }
-    else if (g > p.guests){ warn.style.display = 'block'; warn.textContent = `Este paquete admite hasta ${p.guests} invitados. Te sugerimos uno de mayor capacidad.`; }
-    else warn.style.display = 'none';
+      <div><span>Anticipo para apartar (30 %)</span><span>${pendiente ? pend('—') : money(deposit)}</span></div>
+      <div class="total"><span>Total referencial</span><span>${pendiente ? pend('Pendiente de cotización') : money(p.price) + ' USD'}</span></div>`;
+    const avisos = [];
+    if (date.value && CAL.isBooked(date.value)) avisos.push('Esa fecha ya está reservada. Elige otra o revisa el calendario en Contacto.');
+    else if (g > MAX_INVITADOS) avisos.push('La capacidad máxima del salón es de 200 invitados.');
+    else {
+      if (subio) avisos.push(`Con ${g} invitados te corresponde el ${p.name}.`);
+      if (pendiente) avisos.push(`Con ${g} invitados te enviaremos una cotización a la medida.`);
+    }
+    warn.style.display = avisos.length ? 'block' : 'none';
+    warn.innerHTML = avisos.map(a => `<span>${a}</span>`).join(' ');
   }
   update();
 

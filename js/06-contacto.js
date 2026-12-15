@@ -14,11 +14,11 @@ function initContact(){
   F('pkgPicker').innerHTML = PACKAGES.map(p => `
     <label class="pkg-option"><input type="radio" name="pkgVisual" value="${p.id}" tabindex="-1">
       <span><b>${p.name.replace('Paquete ','')}</b><small>${money(p.price)} · ${p.guests} inv. · ${p.hours} h</small></span></label>`).join('');
-  F('pkgPicker').addEventListener('change', e => { sel.value = e.target.value; syncPkg(); validateField('fPkg'); });
-  sel.addEventListener('change', syncPkg);
+  F('pkgPicker').addEventListener('change', e => { sel.value = e.target.value; syncPkg(true); validateField('fPkg'); });
+  sel.addEventListener('change', () => syncPkg(true));
   F('fDate').min = tomorrowISO();
   F('fMsg').addEventListener('input', () => F('msgCount').textContent = F('fMsg').value.length);
-  F('fGuests').addEventListener('input', syncPkg);
+  F('fGuests').addEventListener('input', () => syncPkg());
 
   /* Validación */
   ['fName','fEmail','fPhone','fDate','fGuests','fPkg','fMsg'].forEach(id => {
@@ -35,12 +35,22 @@ function initContact(){
     location.hash = '#/contacto';
   });
 }
-function syncPkg(){
-  const v = F('fPkg').value;
+let subioForm = false;
+function syncPkg(manual){
+  const sel = F('fPkg'), g = +F('fGuests').value, t = tarifa(sel.value, g);
+  if (manual === true) subioForm = false;
+  if (t.cambio){ sel.value = t.p.id; subioForm = true; }
+  const v = sel.value, p = pkgById(v), menor = p && PACKAGES[PACKAGES.indexOf(p) - 1];
+  if (!menor || g <= menor.cotizarHasta) subioForm = false;
   document.querySelectorAll('input[name="pkgVisual"]').forEach(r => r.checked = r.value === v);
-  const p = pkgById(v), g = +F('fGuests').value;
-  F('guestHint').textContent = p ? `Capacidad del ${p.name}: hasta ${p.guests} invitados.` : '';
-  if (F('fGuests').closest('.field').classList.contains('invalid') || (p && g > p.guests)) validateField('fGuests');
+  const notas = [];
+  if (p && !t.excede){
+    if (subioForm) notas.push(`Con ${g} invitados te corresponde el ${p.name}.`);
+    if (g > p.guests) notas.push(`Pendiente de cotización: el ${p.name} es para hasta ${p.guests} invitados; te enviaremos un precio a la medida para ${g}.`);
+    if (!notas.length) notas.push(`Capacidad del ${p.name}: hasta ${p.guests} invitados.`);
+  }
+  F('guestHint').innerHTML = notas.map(n => `<span>${n}</span>`).join(' ');
+  if (F('fGuests').closest('.field').classList.contains('invalid')) validateField('fGuests');
 }
 function applyContactParams(params){
   if (F('success').classList.contains('show')) return;
@@ -70,11 +80,6 @@ function validateField(id){
     F('eDate').textContent = 'Elige una fecha a partir de mañana.';
     if (ok && CAL.isBooked(v)){ ok = false; F('eDate').textContent = 'Esa fecha ya está reservada. Elige otra en el calendario.'; }
   }
-  if (id === 'fGuests'){
-    const p = pkgById(F('fPkg').value);
-    F('eGuests').textContent = 'Indica entre 1 y 200 invitados.';
-    if (ok && p && +v > p.guests){ ok = false; F('eGuests').textContent = `El ${p.name} admite hasta ${p.guests} invitados. Elige un paquete mayor.`; }
-  }
   field.classList.toggle('invalid', !ok);
   el.setAttribute('aria-invalid', String(!ok));
   return ok;
@@ -82,6 +87,7 @@ function validateField(id){
 async function onSubmit(e){
   e.preventDefault();
   if (form.dataset.sending) return;
+  syncPkg();
   const ids = Object.keys(RULES);
   const results = ids.map(validateField);
   const firstBad = ids[results.indexOf(false)];
@@ -90,12 +96,13 @@ async function onSubmit(e){
   const p = pkgById(F('fPkg').value);
   const fecha = new Date(F('fDate').value + 'T12:00:00').toLocaleDateString('es-SV', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   const folio = 'BN-' + Date.now().toString().slice(-6);
+  const pendiente = +F('fGuests').value > p.guests;
   const data = [
     ['Nombre', F('fName').value.trim()], ['Correo', F('fEmail').value.trim()], ['Teléfono', F('fPhone').value.trim()],
-    ['Fecha', fecha], ['Evento', F('fType').value], ['Paquete', `${p.name} (${money(p.price)} USD)`],
+    ['Fecha', fecha], ['Evento', F('fType').value], ['Paquete', pendiente ? `${p.name} — Pendiente de cotización (${F('fGuests').value} invitados; precio base ${money(p.price)} USD)` : `${p.name} (${money(p.price)} USD)`],
     ['Invitados', F('fGuests').value], ['Mensaje', F('fMsg').value.trim()]
   ];
-  const waText = `Hola, soy ${data[0][1]}. Quiero cotizar: ${p.name}, ${F('fGuests').value} invitados, ${data[4][1]}, fecha ${fecha}. ${data[7][1]}`;
+  const waText = `Hola, soy ${data[0][1]}. Quiero cotizar: ${p.name}${pendiente ? ' (pendiente de cotización)' : ''}, ${F('fGuests').value} invitados, ${data[4][1]}, fecha ${fecha}. ${data[7][1]}`;
   F('waFallback').href = 'https://wa.me/50378459210?text=' + encodeURIComponent(waText);
   F('sendError').hidden = true;
 
@@ -128,10 +135,11 @@ function setSending(on){
 }
 function showSuccess(data, folio, p, fecha){
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const propio = ['Nombre', 'Correo', 'Teléfono', 'Mensaje'];
-  F('summaryList').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd${propio.includes(k) ? ' data-i18n-skip' : ''}>${esc(v)}</dd>`).join('');
+  const propio = ['Nombre', 'Correo', 'Teléfono', 'Mensaje'], pendiente = +F('fGuests').value > p.guests;
+  const vista = ([k, v]) => k === 'Paquete' && pendiente ? [k, `${p.name} · Pendiente de cotización`] : [k, v];
+  F('summaryList').innerHTML = data.map(vista).map(([k, v]) => `<dt>${k}</dt><dd${propio.includes(k) ? ' data-i18n-skip' : ''}>${esc(v)}</dd>`).join('');
   F('folio').textContent = folio;
-  const waText = `Hola, soy ${data[0][1]}. Envié la solicitud ${folio}: ${p.name}, ${F('fGuests').value} invitados, fecha ${fecha}.`;
+  const waText = `Hola, soy ${data[0][1]}. Envié la solicitud ${folio}: ${p.name}${pendiente ? ' (pendiente de cotización)' : ''}, ${F('fGuests').value} invitados, fecha ${fecha}.`;
   F('waConfirm').href = 'https://wa.me/50378459210?text=' + encodeURIComponent(waText);
 
   form.style.display = 'none';

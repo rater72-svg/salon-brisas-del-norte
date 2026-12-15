@@ -5,17 +5,25 @@ const todaySV = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 1
 const CONTACT = { endpoint: 'https://script.google.com/macros/s/AKfycbyOpLHx1N70scqZv0pH99kOeEP14GiRDNUUyEkbcLM9KmjC8pu-GgknO6p0dGlYXtyjHg/exec' };
 
 const PACKAGES = [
-  { id:'esencial', name:'Paquete Esencial', price:350, guests:60, hours:4, tier:'tier-1', tag:'Íntimo',
+  { id:'esencial', name:'Paquete Esencial', price:350, guests:60, cotizarHasta:99, hours:4, tier:'tier-1', tag:'Íntimo',
     desc:'Para reuniones familiares, cumpleaños y celebraciones pequeñas.',
     items:['Salón climatizado por 4 horas','Mesas y sillas tipo Tiffany (básico)','Mantelería blanca','Estacionamiento privado','Limpieza antes y después del evento'] },
-  { id:'celebracion', name:'Paquete Celebración', price:650, guests:120, hours:6, tier:'tier-2', tag:'Mediano', popular:true,
+  { id:'celebracion', name:'Paquete Celebración', price:650, guests:120, cotizarHasta:160, hours:6, tier:'tier-2', tag:'Mediano', popular:true,
     desc:'El equilibrio perfecto para quince años, graduaciones y bodas medianas.',
     items:['Todo lo del Paquete Esencial','Salón + jardín panorámico por 6 horas','Mobiliario Tiffany completo y mantelería de color','Sistema de audio profesional','Centros de mesa decorativos','Bocadillos para todos los invitados','Coordinador de evento'] },
-  { id:'todo', name:'Paquete Todo Incluido', price:1150, guests:200, hours:8, tier:'tier-3', tag:'Premium',
+  { id:'todo', name:'Paquete Todo Incluido', price:1150, guests:200, cotizarHasta:200, hours:8, tier:'tier-3', tag:'Premium',
     desc:'Sin preocupaciones: menú, decoración y entretenimiento incluidos.',
     items:['Todo lo del Paquete Celebración','Uso exclusivo de instalaciones por 8 horas','Menú de 3 tiempos y bebidas','Decoración temática integral y lounge','DJ con iluminación escénica','Pastel decorativo o mesa de postres','Equipo de meseros y coordinador dedicado'] }
 ];
 const pkgById = id => PACKAGES.find(p => p.id === id);
+const MAX_INVITADOS = 200;
+function tarifa(id, invitados){
+  const pedido = pkgById(id), g = Number(invitados);
+  if (!pedido || !Number.isInteger(g) || g < 1 || g > MAX_INVITADOS) return { excede: g > MAX_INVITADOS, p: pedido, pendiente: false, cambio: false };
+  let p = pedido;
+  while (g > p.cotizarHasta && PACKAGES.indexOf(p) < PACKAGES.length - 1) p = PACKAGES[PACKAGES.indexOf(p) + 1];
+  return { excede: false, p, pendiente: g > p.guests, cambio: p !== pedido };
+}
 const money = n => '$' + n.toLocaleString('en-US');
 
 /* Fotografías */
