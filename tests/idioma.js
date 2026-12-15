@@ -114,7 +114,6 @@
     const op = [...$('#fType').options];
     ck(op.map(o => o.value).join('|') === 'Boda|Quince años|Evento corporativo|Graduación|Reunión familiar|Otro', 'los valores de Tipo de evento siguen en español');
     ck(op[0].textContent === 'Wedding', 'el texto visible de la opción está en inglés');
-    ck([...$('#qqType').options].every(o => o.value && o.value === o.value.normalize()) && $('#qqType').options[0].value === 'Boda', 'la cotización rápida también tiene valores en español');
     ck($('#fName').value === 'Boda', 'lo escrito en los campos no cambia');
     I18N.set('es');
 

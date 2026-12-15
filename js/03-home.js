@@ -44,58 +44,7 @@ function renderMiniPkgs(){
     </article>`).join('');
 }
 
-/* Cotización rápida */
-function initQuickQuote(){
-  const sel = document.getElementById('qqPkg'), guests = document.getElementById('qqGuests'),
-        date = document.getElementById('qqDate'), lines = document.getElementById('qqLines'),
-        warn = document.getElementById('qqWarn'), from = document.getElementById('qqFrom');
-  sel.innerHTML = PACKAGES.map(p => `<option value="${p.id}">${p.name} · ${money(p.price)}</option>`).join('');
-  sel.value = 'celebracion';
-  date.min = tomorrowISO();
-
-  let subio = false;
-  guests.addEventListener('input', update);
-  sel.addEventListener('change', () => { subio = false; update(); });
-  ['input', 'change'].forEach(t => date.addEventListener(t, update));
-  CAL.onChange(update);
-
-  function update(){
-    const g = +guests.value || 0, t = tarifa(sel.value, g);
-    if (t.cambio){ sel.value = t.p.id; subio = true; }
-    const p = pkgById(sel.value), menor = PACKAGES[PACKAGES.indexOf(p) - 1];
-    if (!menor || g <= menor.cotizarHasta) subio = false;
-    const pendiente = tarifa(p.id, g).pendiente, sinPrecio = pendiente || t.excede;
-    const pend = t => `<span class="qq-pend">${t}</span>`;
-    from.textContent = t.excede ? '—' : pendiente ? 'Por cotizar' : money(p.price);
-    from.nextElementSibling.hidden = sinPrecio;
-    const deposit = Math.round(p.price * 0.3);
-    lines.innerHTML = `
-      <div><span>${p.name}</span><span>${t.excede ? pend('—') : pendiente ? pend('Por cotizar') : money(p.price)}</span></div>
-      <div><span>${p.hours} horas · hasta ${p.guests} invitados</span><span></span></div>
-      <div><span>Anticipo para apartar (30 %)</span><span>${sinPrecio ? pend('—') : money(deposit)}</span></div>
-      <div class="total"><span>Total referencial</span><span>${t.excede ? pend('—') : pendiente ? pend('Pendiente de cotización') : money(p.price) + ' USD'}</span></div>`;
-    const avisos = [];
-    if (date.value && CAL.isBooked(date.value)) avisos.push('Esa fecha ya está reservada. Elige otra o revisa el calendario en Contacto.');
-    else if (g > MAX_INVITADOS) avisos.push('La capacidad máxima del salón es de 200 invitados.');
-    else {
-      if (subio) avisos.push(`Con ${g} invitados te corresponde el ${p.name}.`);
-      if (pendiente) avisos.push(`Con ${g} invitados te enviaremos una cotización a la medida.`);
-    }
-    warn.style.display = avisos.length ? 'block' : 'none';
-    warn.innerHTML = avisos.map(a => `<span>${a}</span>`).join(' ');
-  }
-  update();
-
-  document.getElementById('quickQuote').addEventListener('submit', e => {
-    e.preventDefault();
-    const g = +guests.value;
-    if (!Number.isInteger(g) || g < 1 || g > 200){ toast('Indica entre 1 y 200 invitados.'); guests.focus(); return; }
-    if (date.value && CAL.isBooked(date.value)){ toast('Esa fecha ya está reservada.'); date.focus(); return; }
-    const extra = { invitados: g, evento: document.getElementById('qqType').value };
-    if (date.value) extra.fecha = date.value;
-    goContact(sel.value, extra);
-  });
-}
+function initQuickQuote(){}
 
 /* Botones Cotizar */
 document.addEventListener('click', e => {

@@ -13,27 +13,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script src="js/intro-guard.js"></script>
-<link rel="stylesheet" href="css/01-tokens.css">
-<link rel="stylesheet" href="css/02-base.css">
-<link rel="stylesheet" href="css/03-header.css">
-<link rel="stylesheet" href="css/04-vistas.css">
-<link rel="stylesheet" href="css/05-home.css">
-<link rel="stylesheet" href="css/06-nosotros.css">
-<link rel="stylesheet" href="css/07-paquetes.css">
-<link rel="stylesheet" href="css/08-galeria.css">
-<link rel="stylesheet" href="css/09-contacto.css">
-<link rel="stylesheet" href="css/10-legales.css">
-<link rel="stylesheet" href="css/11-footer.css">
-<link rel="stylesheet" href="css/12-responsive.css">
-<link rel="stylesheet" href="css/13-efectos.css">
-<link rel="stylesheet" href="css/14-motion.css">
-<link rel="stylesheet" href="css/15-tarjetas-paquetes.css">
-<link rel="stylesheet" href="css/16-collages.css">
-<link rel="stylesheet" href="css/17-videos.css">
-<link rel="stylesheet" href="css/18-historias.css">
-<link rel="stylesheet" href="css/19-calendario.css">
-<link rel="stylesheet" href="css/20-idioma.css">
+<script src="js/intro-guard.js?v=20261215"></script>
+<link rel="stylesheet" href="css/01-tokens.css?v=20261215">
+<link rel="stylesheet" href="css/02-base.css?v=20261215">
+<link rel="stylesheet" href="css/03-header.css?v=20261215">
+<link rel="stylesheet" href="css/04-vistas.css?v=20261215">
+<link rel="stylesheet" href="css/05-home.css?v=20261215">
+<link rel="stylesheet" href="css/06-nosotros.css?v=20261215">
+<link rel="stylesheet" href="css/07-paquetes.css?v=20261215">
+<link rel="stylesheet" href="css/08-galeria.css?v=20261215">
+<link rel="stylesheet" href="css/09-contacto.css?v=20261215">
+<link rel="stylesheet" href="css/10-legales.css?v=20261215">
+<link rel="stylesheet" href="css/11-footer.css?v=20261215">
+<link rel="stylesheet" href="css/12-responsive.css?v=20261215">
+<link rel="stylesheet" href="css/13-efectos.css?v=20261215">
+<link rel="stylesheet" href="css/14-motion.css?v=20261215">
+<link rel="stylesheet" href="css/15-tarjetas-paquetes.css?v=20261215">
+<link rel="stylesheet" href="css/16-collages.css?v=20261215">
+<link rel="stylesheet" href="css/17-videos.css?v=20261215">
+<link rel="stylesheet" href="css/18-historias.css?v=20261215">
+<link rel="stylesheet" href="css/19-calendario.css?v=20261215">
+<link rel="stylesheet" href="css/20-idioma.css?v=20261215">
 </head>
 
 <body>
@@ -156,29 +156,19 @@
       </div>
     </div>
 
-    <aside aria-label="Cotización rápida">
-      <form class="quote-card" id="quickQuote" novalidate>
-        <div class="quote-price"><b id="qqFrom">$650</b><span class="muted">USD · por evento</span></div>
-        <div class="quote-fields">
-          <div class="qf-row">
-            <div class="qf"><label for="qqDate">Fecha</label><input type="date" id="qqDate" required></div>
-            <div class="qf"><label for="qqGuests">Invitados</label><input type="number" id="qqGuests" min="1" max="200" value="100" required></div>
-          </div>
-          <div class="qf"><label for="qqType">Tipo de evento</label>
-            <select id="qqType">
-              <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
-              <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
-            </select>
-          </div>
-          <div class="qf"><label for="qqPkg">Paquete</label>
-            <select id="qqPkg"></select>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Solicitar cotización</button>
+    <aside aria-label="Cómo reservar">
+      <div class="quote-card book-card" id="comoReservar">
+        <span class="kicker">Cómo reservar</span>
+        <h2 class="book-title">Tu fecha, en tres pasos</h2>
+        <ol class="book-steps">
+          <li><b>Cuéntanos tu evento</b><span>Fecha, tipo de evento e invitados.</span></li>
+          <li><b>Te respondemos</b><span>Disponibilidad y cotización en menos de 24 horas hábiles.</span></li>
+          <li><b>Aparta tu fecha</b><span>Con un anticipo del 30 %.</span></li>
+        </ol>
+        <a class="btn btn-primary btn-block" href="#/contacto">Solicitar cotización</a>
         <p class="quote-note">Cotizar no tiene costo ni compromiso.</p>
-        <div class="quote-warn" id="qqWarn" role="status"></div>
-        <div class="quote-lines" id="qqLines"></div>
-      </form>
+        <p class="book-visit">¿Quieres conocerlo antes? <a href="https://wa.me/50378459210" target="_blank" rel="noopener">Agenda tu visita por WhatsApp</a>.</p>
+      </div>
     </aside>
   </div>
 
@@ -858,20 +848,20 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-<script src="js/i18n-en.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/01-datos.js"></script>
-<script src="js/02-router.js"></script>
-<script src="js/03-home.js"></script>
-<script src="js/04-paquetes.js"></script>
-<script src="js/05-galeria.js"></script>
-<script src="js/06-contacto.js"></script>
-<script src="js/07-efectos.js"></script>
-<script src="js/08-motion.js"></script>
-<script src="js/09-tarjetas-paquetes.js"></script>
-<script src="js/10-videos.js"></script>
-<script src="js/11-historias.js"></script>
-<script src="js/13-calendario.js"></script>
-<script src="js/12-main.js"></script>
+<script src="js/i18n-en.js?v=20261215"></script>
+<script src="js/i18n.js?v=20261215"></script>
+<script src="js/01-datos.js?v=20261215"></script>
+<script src="js/02-router.js?v=20261215"></script>
+<script src="js/03-home.js?v=20261215"></script>
+<script src="js/04-paquetes.js?v=20261215"></script>
+<script src="js/05-galeria.js?v=20261215"></script>
+<script src="js/06-contacto.js?v=20261215"></script>
+<script src="js/07-efectos.js?v=20261215"></script>
+<script src="js/08-motion.js?v=20261215"></script>
+<script src="js/09-tarjetas-paquetes.js?v=20261215"></script>
+<script src="js/10-videos.js?v=20261215"></script>
+<script src="js/11-historias.js?v=20261215"></script>
+<script src="js/13-calendario.js?v=20261215"></script>
+<script src="js/12-main.js?v=20261215"></script>
 </body>
 </html>

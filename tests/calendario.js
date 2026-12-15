@@ -76,16 +76,6 @@
     ck($('#fDate').closest('.field').classList.contains('invalid'), 'una fecha reservada que llega por la URL queda marcada');
     $('#newRequest').click(); await w(50);
 
-    // Aviso en la cotización rápida
-    location.hash = '#/home'; await w(200);
-    $('#qqDate').value = ocupada; $('#qqDate').dispatchEvent(new Event('change')); await w(30);
-    ck(getComputedStyle($('#qqWarn')).display !== 'none' && /ya está reservada/.test($('#qqWarn').textContent), 'la cotización rápida avisa que la fecha está reservada');
-    $('#quickQuote').requestSubmit(); await w(100);
-    ck(location.hash === '#/home', 'con fecha reservada la cotización rápida no avanza');
-    $('#qqDate').value = libre; $('#qqDate').dispatchEvent(new Event('change')); await w(30);
-    ck(!/reservada/.test($('#qqWarn').textContent) || getComputedStyle($('#qqWarn')).display === 'none', 'con fecha libre desaparece el aviso');
-    $('#qqDate').value = '';
-
     // Lista que llega tarde
     location.hash = '#/contacto'; await w(150);
     const tarde = mas(hoy, 9);

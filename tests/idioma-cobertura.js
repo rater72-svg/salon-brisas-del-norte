@@ -70,17 +70,6 @@
       Date.now = nowReal;
     });
 
-    await estado('cotización rápida', async () => {
-      location.hash = '#/home'; await w(100);
-      const g = $('#qqGuests'), d = $('#qqDate'), s = $('#qqPkg');
-      s.value = 'esencial'; s.dispatchEvent(new Event('change'));
-      g.value = '100'; s.value = 'esencial'; s.dispatchEvent(new Event('change')); await w(10);
-      g.value = '300'; g.dispatchEvent(new Event('input')); await w(10);
-      d.value = reservada; d.dispatchEvent(new Event('input')); await w(10);
-      $('#quickQuote').requestSubmit(); await w(10);
-      d.value = ''; g.value = '100'; g.dispatchEvent(new Event('input'));
-    });
-
     await estado('calendario', async foto => {
       window.fetch = fetchFechas([reservada]); location.hash = '#/contacto'; await w(80);
       const cargando = CAL.load(); await w(0); foto(); await cargando; CAL.show(reservada); await w(20);

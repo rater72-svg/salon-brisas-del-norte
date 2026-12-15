@@ -50,21 +50,15 @@
 /* Tarjeta de cotización */
 .quote-card{border-top:4px solid var(--slate)!important;position:sticky;top:calc(var(--header-h) + 24px);background:var(--white);border:1px solid var(--line);
   border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:24px}
-.quote-price{display:flex;align-items:baseline;gap:6px;margin-bottom:16px}
-.quote-price b{font-size:1.6rem;font-weight:800}
-.quote-fields{border:1.5px solid var(--sky);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.qf{padding:10px 14px;display:block}
-.qf + .qf{border-top:1.5px solid var(--sky)}
-.qf-row{display:grid;grid-template-columns:1fr 1fr}
-.qf-row .qf + .qf{border-top:0;border-left:1.5px solid var(--sky)}
-.qf label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.qf input,.qf select{width:100%;border:0;padding:2px 0 0;font:inherit;font-size:.95rem;color:var(--ink);background:transparent;outline:none}
-.quote-lines{margin-top:16px;font-size:.95rem}
-.quote-lines div{display:flex;justify-content:space-between;padding:4px 0;color:var(--ink-2)}
-.quote-lines .total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--ink);font-weight:800}
-.quote-lines .qq-pend{color:var(--amber);font-weight:700;text-align:right;white-space:nowrap}
 .quote-note{font-size:.82rem;color:var(--ink-2);text-align:center;margin:10px 0 0}
-.quote-warn{font-size:.85rem;color:var(--ink);background:var(--ice);border-left:3px solid var(--slate);padding:8px 10px;border-radius:6px;margin-top:10px;display:none}
+.book-title{font-size:1.35rem;font-weight:800;margin:6px 0 16px}
+.book-steps{list-style:none;counter-reset:paso;margin:0 0 20px;padding:0;display:grid;gap:14px}
+.book-steps li{counter-increment:paso;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
+.book-steps li::before{content:counter(paso);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--ice);color:var(--slate);font-weight:800;display:grid;place-items:center}
+.book-steps b{color:var(--ink)}
+.book-steps span{font-size:.9rem;color:var(--ink-2)}
+.book-visit{font-size:.85rem;color:var(--ink-2);text-align:center;margin:12px 0 0}
+.book-visit a{color:var(--slate);font-weight:700;text-decoration:underline}
 
 /* Títulos de sección */
 .sec-title{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:16px}

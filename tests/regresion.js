@@ -46,12 +46,9 @@
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   ck(!$('#lightbox').classList.contains('open'), 'lightbox cierra con Esc');
 
-  // 5. Cotizador
+  // 5. Inicio: cómo reservar
   await go('#/home');
-  set('qqGuests', '150'); $('#qqGuests').dispatchEvent(new Event('input'));
-  ck($('#qqPkg').value === 'celebracion' && /Pendiente de cotización/.test($('#qqLines').textContent), 'cotizador: 150 en Celebración queda pendiente');
-  set('qqGuests', '170'); $('#qqGuests').dispatchEvent(new Event('input'));
-  ck($('#qqPkg').value === 'todo', 'cotizador: 170 pasa a Todo Incluido');
+  ck($('#comoReservar a.btn').getAttribute('href') === '#/contacto' && !$('#quickQuote'), 'Inicio lleva a Contacto sin cotizador');
 
   // 6. Enlaces
   const dead = $$('a').filter(a => !a.getAttribute('href') || a.getAttribute('href') === '#');
