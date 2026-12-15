@@ -106,10 +106,10 @@ async function onSubmit(e){
     paquete: data[5][1], invitados: data[6][1], mensaje: data[7][1], folio, website: ''
   });
   setSending(true);
-  const ok = await sendRequest(body);
+  const res = await sendRequest(body);
   setSending(false);
-  if (!ok){ F('sendError').hidden = false; F('sendError').scrollIntoView({ behavior:'smooth', block:'nearest' }); return; }
-  showSuccess(data, folio, p, fecha);
+  if (!res){ F('sendError').hidden = false; F('sendError').scrollIntoView({ behavior:'smooth', block:'nearest' }); return; }
+  showSuccess(data, res.folio || folio, p, fecha);
 }
 async function sendRequest(body){
   if (!CONTACT.endpoint) return false;
@@ -117,7 +117,7 @@ async function sendRequest(body){
   try {
     const r = await fetch(CONTACT.endpoint, { method:'POST', body, signal: ctrl.signal });
     const res = await r.json();
-    return !!(res && res.ok);
+    return res && res.ok ? res : false;
   } catch (err) { return false; }
   finally { clearTimeout(t); }
 }

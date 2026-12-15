@@ -64,6 +64,12 @@
     f.requestSubmit(); await w(120);
     ck(err.hidden && $('#success').classList.contains('show'), 'al reenviar con éxito se oculta el aviso');
 
+    // Folio ajustado por el script
+    mock(() => Promise.resolve(new Response('{"ok":true,"folio":"BN-999999-2"}')));
+    llenar(); f.requestSubmit(); await w(120);
+    ck($('#folio').textContent === 'BN-999999-2', 'se muestra el folio que devuelve el script');
+    ck(/BN-999999-2/.test(decodeURIComponent($('#waConfirm').href)), 'el WhatsApp de confirmación usa ese folio');
+
     // Robot: campo trampa lleno, no se envía nada
     mock(() => Promise.resolve(new Response('{"ok":true}')));
     llenar(); if (hp) hp.value = 'spam.com'; f.requestSubmit(); await w(120);

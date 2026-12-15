@@ -28,10 +28,10 @@ function doPost(e) {
   const envios = Number(cache.get(clave) || 0);
   if (envios >= MAX_POR_HORA) return respuesta({ ok: false, error: 'Demasiados envíos, intenta más tarde' });
 
-  const folio = v('folio') || 'BN-' + String(Date.now()).slice(-6);
+  let folio = v('folio') || 'BN-' + String(Date.now()).slice(-6);
 
   let guardada = false, hojaUrl = '';
-  try { hojaUrl = guardarFila(v, folio); guardada = true; } catch (err) { console.error('Hoja: ' + err); }
+  try { const r = guardarFila(v, folio); hojaUrl = r.url; folio = r.folio; guardada = true; } catch (err) { console.error('Hoja: ' + err); }
 
   let enviado = false;
   try { enviarCorreo(v, folio, hojaUrl); enviado = true; } catch (err) { console.error('Correo: ' + err); }
@@ -74,12 +74,17 @@ function guardarFila(v, folio) {
   const hoja = libro.getSheetByName('Solicitudes') || libro.getSheets()[0];
   const texto = s => /^[=+\-@]/.test(s) ? "'" + s : s;
   const invitados = Number(v('invitados'));
-  const fila = [new Date(), folio].concat(
-    CAMPOS.map(([k]) => k === 'invitados' && invitados ? invitados : texto(v(k))), ['Nueva']);
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try { hoja.appendRow(fila); } finally { lock.releaseLock(); }
-  return libro.getUrl();
+  lock.waitLock(20000);
+  try {
+    const usados = new Set(hoja.getLastRow() > 1 ? hoja.getRange(2, 2, hoja.getLastRow() - 1, 1).getValues().map(r => String(r[0])) : []);
+    let unico = folio, n = 2;
+    while (usados.has(unico)) unico = folio + '-' + n++;
+    const fila = [new Date(), unico].concat(
+      CAMPOS.map(([k]) => k === 'invitados' && invitados ? invitados : texto(v(k))), ['Nueva']);
+    hoja.appendRow(fila);
+    return { url: libro.getUrl(), folio: unico };
+  } finally { lock.releaseLock(); }
 }
 
 /* Correo */
@@ -119,64 +124,91 @@ function instalarAutomatizacion() {
   ScriptApp.getProjectTriggers()
     .filter(t => t.getHandlerFunction() === 'alEditar')
     .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'alCambiar')
+    .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('alEditar').forSpreadsheet(props.getProperty('HOJA_ID')).onEdit().create();
+  ScriptApp.newTrigger('alCambiar').forSpreadsheet(props.getProperty('HOJA_ID')).onChange().create();
+  sincronizarReservas(SpreadsheetApp.openById(props.getProperty('HOJA_ID')));
   console.log('Automatización instalada: al marcar una solicitud como Reservado, su fecha pasa a "' + PESTANA_FECHAS + '".');
 }
 
 function alEditar(e) {
   const rango = e && e.range;
-  if (!rango) return;
-  const hoja = rango.getSheet();
-  const colEstado = ENCABEZADOS.length;
-  if (hoja.getName() !== 'Solicitudes') return;
-  if (rango.getColumn() > colEstado || rango.getLastColumn() < colEstado) return;
-  const desde = Math.max(rango.getRow(), 2), hasta = rango.getLastRow();
-  if (hasta < desde) return;
-  const libro = hoja.getParent();
+  if (!rango || rango.getSheet().getName() !== 'Solicitudes') return;
+  conciliar(rango.getSheet().getParent());
+}
+
+function alCambiar(e) {
+  conciliar((e && e.source) || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('HOJA_ID')));
+}
+
+function conciliar(libro) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  if (!lock.tryLock(5000)) {
+    libro.toast('El calendario se está actualizando. Intenta de nuevo el cambio en unos segundos.', 'Calendario', 10);
+    return;
+  }
   try {
-    const filas = hoja.getRange(desde, 1, hasta - desde + 1, colEstado).getValues();
-    filas.forEach(f => sincronizarFila(libro, f));
+    sincronizarReservas(libro);
     CacheService.getScriptCache().remove('fechas');
   } finally {
     lock.releaseLock();
   }
 }
 
-function sincronizarFila(libro, f) {
-  const folio = String(f[1] || '').trim(), nombre = String(f[2] || '').trim();
-  const estado = String(f[ENCABEZADOS.length - 1] || '').trim();
-  if (!folio) return;
+function sincronizarReservas(libro) {
+  const sol = libro.getSheetByName('Solicitudes');
+  if (!sol) return;
   let fechas = libro.getSheetByName(PESTANA_FECHAS);
   if (!fechas) { prepararFechas(); fechas = libro.getSheetByName(PESTANA_FECHAS); }
   const zona = libro.getSpreadsheetTimeZone() || ZONA;
-  const marca = 'Folio ' + folio + ' ·';
-  const filas = fechas.getLastRow() > 1 ? fechas.getRange(2, 1, fechas.getLastRow() - 1, 2).getValues() : [];
-  const propias = [];
-  filas.forEach((r, i) => { if (String(r[1]).indexOf(marca) === 0) propias.push(i + 2); });
+  const n = ENCABEZADOS.length;
+  const enCelda = iso => Utilities.parseDate(iso, zona, 'yyyy-MM-dd');
+  const avisos = [], ilegibles = [];
 
-  if (estado !== 'Reservado') {
-    propias.reverse().forEach(n => fechas.deleteRow(n));
-    return;
-  }
-  const iso = fechaDeTexto(f[5], zona);
-  if (!iso) {
-    libro.toast('No pude leer la fecha de la solicitud ' + folio + '. Anótala a mano en "' + PESTANA_FECHAS + '".', 'Calendario', 10);
-    return;
-  }
-  const valor = Utilities.parseDate(iso, zona, 'yyyy-MM-dd');
-  if (propias.length) {
-    propias.slice(1).reverse().forEach(n => fechas.deleteRow(n));
-    if (aISO(filas[propias[0] - 2][0], zona) !== iso) fechas.getRange(propias[0], 1).setValue(valor);
-    return;
-  }
-  const choque = filas.find(r => aISO(r[0], zona) === iso);
-  if (choque) {
+  const deseadas = {};
+  const solicitudes = sol.getLastRow() > 1 ? sol.getRange(2, 1, sol.getLastRow() - 1, n).getValues() : [];
+  solicitudes.forEach(f => {
+    const folio = String(f[1] || '').trim();
+    if (!folio || String(f[n - 1] || '').trim() !== 'Reservado') return;
+    const iso = fechaDeTexto(f[5], zona);
+    if (!iso) { ilegibles.push(folio); return; }
+    deseadas[folio] = { iso: iso, nombre: String(f[2] || '').trim() };
+  });
+
+  const filas = fechas.getLastRow() > 1 ? fechas.getRange(2, 1, fechas.getLastRow() - 1, 2).getValues() : [];
+  const borrar = new Set(), vistos = {};
+  const choque = (iso, folio, excepto) => {
+    const c = filas.find((r, i) => i !== excepto && !borrar.has(i) && aISO(r[0], zona) === iso);
+    if (!c) return;
     const [a, m, d] = iso.split('-');
-    libro.toast('Ojo: el ' + d + '/' + m + '/' + a + ' ya estaba reservado (' + (String(choque[1]).trim() || 'sin nota') + '). Se marcó igual ' + folio + '.', 'Calendario', 15);
-  }
-  fechas.appendRow([valor, marca + ' ' + nombre]);
+    avisos.push('Ojo: el ' + d + '/' + m + '/' + a + ' ya estaba reservado (' + (String(c[1]).trim() || 'sin nota') + '). Se marcó igual ' + folio + '.');
+  };
+  filas.forEach((r, i) => {
+    const m = String(r[1]).match(/^Folio (\S+) ·/);
+    if (!m) return;
+    const d = deseadas[m[1]];
+    if (!d || vistos[m[1]]) { borrar.add(i); return; }
+    vistos[m[1]] = true;
+    if (aISO(r[0], zona) !== d.iso) {
+      choque(d.iso, m[1], i);
+      r[0] = enCelda(d.iso);
+      fechas.getRange(i + 2, 1).setValue(r[0]);
+    }
+  });
+  Array.from(borrar).sort((a, b) => b - a).forEach(i => fechas.deleteRow(i + 2));
+  Object.keys(deseadas).forEach(folio => {
+    if (vistos[folio]) return;
+    const d = deseadas[folio];
+    choque(d.iso, folio, -1);
+    const fila = [enCelda(d.iso), 'Folio ' + folio + ' · ' + d.nombre];
+    fechas.appendRow(fila);
+    filas.push(fila);
+  });
+
+  if (ilegibles.length) avisos.push('No pude leer la fecha de ' + ilegibles.join(', ') + '. Anótala a mano en "' + PESTANA_FECHAS + '".');
+  if (avisos.length) libro.toast(avisos.join(' '), 'Calendario', 15);
 }
 
 function fechaDeTexto(valor, zona) {
