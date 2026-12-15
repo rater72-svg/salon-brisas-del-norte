@@ -21,7 +21,7 @@
     ck(wa && wa.target === '_blank' && /noopener/.test(wa.rel), 'enlace a WhatsApp para agendar visita');
     ck(typeof initQuickQuote === 'function' && initQuickQuote.toString().replace(/\s/g, '') === 'functioninitQuickQuote(){}', 'queda solo un initQuickQuote vacío por si el navegador tiene el 12-main.js viejo en caché');
     const locales = [...document.querySelectorAll('script[src^="js/"], link[rel="stylesheet"][href^="css/"]')];
-    ck(locales.length > 30 && locales.every(e => /\?v=\d{8}$/.test(e.getAttribute('src') || e.getAttribute('href'))), 'todos los archivos propios llevan versión para evitar mezclas en caché');
+    ck(locales.length > 30 && locales.every(e => /\?v=\d{8,}$/.test(e.getAttribute('src') || e.getAttribute('href'))), 'todos los archivos propios llevan versión para evitar mezclas en caché');
     I18N.set('en'); await w(30);
     ck(/How to book/i.test(card.textContent) && /Request a quote/.test(btn.textContent) && !/Cuéntanos|Aparta/.test(card.textContent), 'la tarjeta se traduce: ' + card.textContent.replace(/\s+/g, ' ').trim());
   } finally {

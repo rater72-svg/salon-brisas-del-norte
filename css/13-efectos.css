@@ -26,7 +26,12 @@
 .g-item .g-tag,.g-item .g-cap{z-index:2}
 .g-item .g-cap{transition:transform .45s var(--ease);transform:translateY(4px)}
 .g-item:hover .g-cap{transform:none}
+/* Aparición al hacer scroll */
+.fx .fx-wait{opacity:0;transform:translateY(18px)}
+.nums b[data-count]{font-variant-numeric:tabular-nums}
+.fx .fx-go{transition:opacity .7s ease var(--fxd,0ms),transform .8s var(--ease) var(--fxd,0ms)!important}
 @media (prefers-reduced-motion:reduce){
+  .fx .fx-wait{opacity:1!important;transform:none!important}
   .fx .fx-title .wi,.fx .fx-img img{transform:none!important;opacity:1!important;transition:none!important}
   .fx .fx-img::before{display:none}
   .hero-photos .hero-main img,.page-hero > img{animation:none!important}

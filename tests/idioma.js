@@ -4,7 +4,8 @@
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const $ = s => document.querySelector(s);
   const html = s => $(s).innerHTML.replace(/ style="[^"]*"| stroke-dash\w+="[^"]*"/g, '')
-    .replace(/ class="([^"]*)"/g, (m, c) => ' class="' + c.split(' ').filter(x => x !== 'in' && x !== 'done').join(' ') + '"');
+    .replace(/(<b[^>]*data-count="([^"]*)"[^>]*>)[^<]*/g, '$1$2')
+    .replace(/ class="([^"]*)"/g, (m, c) => ' class="' + c.split(' ').filter(x => !['in', 'done', 'drawn', 'fx-wait', 'fx-go'].includes(x)).join(' ') + '"').replace(/ class=""/g, '');
   ck(typeof I18N === 'object' && typeof I18N.set === 'function', 'falta el módulo I18N');
   if (fallos.length) return { ok: false, fallos };
   const guardado = localStorage.getItem('idioma'), original = window.fetch, ep = CONTACT.endpoint;
@@ -104,7 +105,9 @@
     ck(!lanzo, 'una falla al traducir no rompe el sitio');
     ck(I18N.lang() === 'es' && document.documentElement.lang === 'es', 'tras una falla el sitio queda en español');
     ck(!document.documentElement.classList.contains('i18n-pendiente'), 'tras una falla la página se muestra');
-    ck(html('main') === mainES, 'tras una falla el contenido queda en español intacto');
+    const dif = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(Math.max(0, i - 80), i + 60) + ' ≠ ' + b.slice(Math.max(0, i - 80), i + 60); };
+    const mainFalla = html('main');
+    ck(mainFalla === mainES, 'tras una falla el contenido queda en español intacto: ' + dif(mainES, mainFalla));
 
     // Opciones y campos
     location.hash = '#/contacto'; await w(200);

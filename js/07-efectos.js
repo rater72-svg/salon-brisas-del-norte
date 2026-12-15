@@ -41,7 +41,53 @@ const FX = (() => {
     if (!view) return;
     const els = [...view.querySelectorAll('.fx-title, .fx-img')];
     if (io) els.forEach(el => { io.unobserve(el); el.classList.remove('in', 'done'); });
+    const subir = [...view.querySelectorAll('[data-fx], [data-fx-group]')];
+    if (ioSubir) subir.forEach(el => { ioSubir.unobserve(el); esperar(el); ioSubir.observe(el); });
     requestAnimationFrame(() => requestAnimationFrame(() => watch(els)));
+  }
+
+  /* Aparición al hacer scroll */
+  const GRUPOS = '.listing-body .ed-rows, .amenities, .listing-body .chips, .book-steps, #miniPkgs, #reviews .cards-3, .nums, .ed-cols, .events-row, .standards .ed-rows, .faq, .contact-info';
+  const SUELTOS = '.split-head p.muted, .listing-body .lead';
+  const ioSubir = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { ioSubir.unobserve(e.target); mostrar(e.target); } });
+  }, { threshold: .08, rootMargin: '0px 0px -6% 0px' }) : null;
+  const piezas = el => el.hasAttribute('data-fx-group') ? [...el.children] : [el];
+
+  function esperar(el){
+    piezas(el).forEach(p => { p.fxTurno = (p.fxTurno || 0) + 1; p.classList.remove('fx-go'); p.classList.add('fx-wait'); p.style.removeProperty('--fxd'); });
+    el.querySelectorAll('[data-count]').forEach(b => { b.fxTurno = (b.fxTurno || 0) + 1; b.textContent = b.dataset.count; });
+  }
+  function mostrar(el){
+    piezas(el).forEach((p, i) => {
+      const turno = p.fxTurno, retraso = Math.min(i, 6) * 90;
+      p.style.setProperty('--fxd', retraso + 'ms');
+      p.classList.add('fx-go');
+      void p.offsetWidth;
+      p.classList.remove('fx-wait');
+      setTimeout(() => { if (p.fxTurno === turno) { p.classList.remove('fx-go'); p.style.removeProperty('--fxd'); if (!p.className) p.removeAttribute('class'); if (!p.getAttribute('style')) p.removeAttribute('style'); } }, retraso + 1000);
+    });
+    el.querySelectorAll('[data-count]').forEach(contar);
+  }
+  function contar(b){
+    const final = b.dataset.count, m = /^(\d+(?:\.(\d+))?)(.*)$/.exec(final);
+    if (!m) return;
+    const meta = parseFloat(m[1]), dec = m[2] ? m[2].length : 0, turno = b.fxTurno, inicio = performance.now();
+    const paso = ahora => {
+      if (b.fxTurno !== turno) return;
+      const t = Math.min(1, (ahora - inicio) / 1200), e = 1 - Math.pow(1 - t, 3);
+      b.textContent = t < 1 ? (meta * e).toFixed(dec) + m[3] : final;
+      if (t < 1) requestAnimationFrame(paso);
+    };
+    b.textContent = (0).toFixed(dec) + m[3];
+    requestAnimationFrame(paso);
+    setTimeout(() => { if (b.fxTurno === turno) b.textContent = final; }, 1400);
+  }
+  function prepararSubir(){
+    document.querySelectorAll(GRUPOS).forEach(el => el.setAttribute('data-fx-group', ''));
+    document.querySelectorAll(SUELTOS).forEach(el => { if (!el.closest('form')) el.setAttribute('data-fx', ''); });
+    document.querySelectorAll('.nums b').forEach(b => { b.dataset.count = b.textContent.trim(); b.setAttribute('data-i18n-skip', ''); });
+    if (ioSubir) document.querySelectorAll('[data-fx], [data-fx-group]').forEach(el => { esperar(el); ioSubir.observe(el); });
   }
 
   /* Parallax */
@@ -59,6 +105,7 @@ const FX = (() => {
 
   function init(){
     document.querySelectorAll('h1.t-serif, h2.t-serif, h1.t-bold, h2.t-bold').forEach(splitTitle);
+    prepararSubir();
     if (!reduce) parallax();
   }
   return { init, watch, replay, splitTitle };
