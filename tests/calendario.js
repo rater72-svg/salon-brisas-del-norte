@@ -54,6 +54,39 @@
     ck(dia(mas(hoy, 1)) || dia(hoy), 'al limpiar el formulario el calendario vuelve al mes actual');
     ck(!$('#calGrid .is-selected'), 'al limpiar el formulario no queda día resaltado');
 
+    // Avisos en Contacto
+    $('#fDate').value = ocupada;
+    ck(validateField('fDate') === false, 'una fecha reservada no pasa la validación');
+    ck(/ya está reservada/.test($('#eDate') ? $('#eDate').textContent : ''), 'el error dice que la fecha ya está reservada');
+    $('#fDate').value = libre;
+    ck(validateField('fDate') === true && !/reservada/.test($('#eDate') ? $('#eDate').textContent : 'reservada'), 'una fecha libre pasa y el mensaje vuelve al normal');
+    $('#newRequest').click();
+    location.hash = '#/contacto?fecha=' + ocupada; await w(150);
+    ck($('#fDate').closest('.field').classList.contains('invalid'), 'una fecha reservada que llega por la URL queda marcada');
+    $('#newRequest').click(); await w(50);
+
+    // Aviso en la cotización rápida
+    location.hash = '#/home'; await w(200);
+    $('#qqDate').value = ocupada; $('#qqDate').dispatchEvent(new Event('change')); await w(30);
+    ck(getComputedStyle($('#qqWarn')).display !== 'none' && /ya está reservada/.test($('#qqWarn').textContent), 'la cotización rápida avisa que la fecha está reservada');
+    $('#quickQuote').requestSubmit(); await w(100);
+    ck(location.hash === '#/home', 'con fecha reservada la cotización rápida no avanza');
+    $('#qqDate').value = libre; $('#qqDate').dispatchEvent(new Event('change')); await w(30);
+    ck(!/reservada/.test($('#qqWarn').textContent) || getComputedStyle($('#qqWarn')).display === 'none', 'con fecha libre desaparece el aviso');
+    $('#qqDate').value = '';
+
+    // Lista que llega tarde
+    location.hash = '#/contacto'; await w(150);
+    const tarde = mas(hoy, 9);
+    soltar = responder({ ok: true, fechas: [tarde] });
+    const c1 = CAL.load();
+    $('#fDate').value = tarde; $('#fDate').dispatchEvent(new Event('input')); await w(20);
+    ck(!$('#fDate').closest('.field').classList.contains('invalid'), 'antes de cargar no se marca nada');
+    soltar(); await c1; await w(50);
+    ck($('#fDate').closest('.field').classList.contains('invalid'), 'cuando llega la lista se revalida la fecha escrita');
+    $('#newRequest').click(); await w(50);
+    soltar = responder({ ok: true, fechas: [ocupada, lejana] }); const c0 = CAL.load(); soltar(); await c0;
+
     // Error
     soltar = responder(null, true);
     const c2 = CAL.load(); soltar(); await c2; await w(30);

@@ -60,6 +60,8 @@ function initQuickQuote(){
     update();
   });
   sel.addEventListener('change', update);
+  ['input', 'change'].forEach(t => date.addEventListener(t, update));
+  CAL.onChange(update);
 
   function update(){
     const p = pkgById(sel.value), g = +guests.value || 0;
@@ -70,7 +72,8 @@ function initQuickQuote(){
       <div><span>${p.hours} horas · hasta ${p.guests} invitados</span><span></span></div>
       <div><span>Anticipo para apartar (30 %)</span><span>${money(deposit)}</span></div>
       <div class="total"><span>Total referencial</span><span>${money(p.price)} USD</span></div>`;
-    if (g > 200){ warn.style.display = 'block'; warn.textContent = 'La capacidad máxima del salón es de 200 invitados.'; }
+    if (date.value && CAL.isBooked(date.value)){ warn.style.display = 'block'; warn.textContent = 'Esa fecha ya está reservada. Elige otra o revisa el calendario en Contacto.'; }
+    else if (g > 200){ warn.style.display = 'block'; warn.textContent = 'La capacidad máxima del salón es de 200 invitados.'; }
     else if (g > p.guests){ warn.style.display = 'block'; warn.textContent = `Este paquete admite hasta ${p.guests} invitados. Te sugerimos uno de mayor capacidad.`; }
     else warn.style.display = 'none';
   }
@@ -80,6 +83,7 @@ function initQuickQuote(){
     e.preventDefault();
     const g = +guests.value;
     if (!g || g < 1 || g > 200){ toast('Indica entre 1 y 200 invitados.'); guests.focus(); return; }
+    if (date.value && CAL.isBooked(date.value)){ toast('Esa fecha ya está reservada.'); date.focus(); return; }
     const extra = { invitados: g, evento: document.getElementById('qqType').value };
     if (date.value) extra.fecha = date.value;
     goContact(sel.value, extra);

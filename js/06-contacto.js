@@ -27,6 +27,7 @@ function initContact(){
   });
   F('fTerms').addEventListener('change', () => validateField('fTerms'));
 
+  CAL.onChange(() => { if (F('fDate').value && CAL.isBooked(F('fDate').value)) validateField('fDate'); });
   form.addEventListener('submit', onSubmit);
   F('newRequest').addEventListener('click', () => {
     form.reset(); syncPkg(); F('msgCount').textContent = '0';
@@ -46,7 +47,7 @@ function applyContactParams(params){
   const p = params.get('paquete');
   if (p && pkgById(p)) { F('fPkg').value = p; }
   if (params.get('invitados')) F('fGuests').value = params.get('invitados');
-  if (params.get('fecha')) F('fDate').value = params.get('fecha');
+  if (params.get('fecha')){ F('fDate').value = params.get('fecha'); if (CAL.isBooked(F('fDate').value)) validateField('fDate'); }
   if (params.get('evento')) F('fType').value = params.get('evento');
   syncPkg();
   if (p && pkgById(p)) toast(`${pkgById(p).name} preseleccionado ✓`);
@@ -65,6 +66,10 @@ const RULES = {
 function validateField(id){
   const el = F(id), field = el.closest('.field'), v = el.value;
   let ok = RULES[id](v);
+  if (id === 'fDate'){
+    F('eDate').textContent = 'Elige una fecha a partir de mañana.';
+    if (ok && CAL.isBooked(v)){ ok = false; F('eDate').textContent = 'Esa fecha ya está reservada. Elige otra en el calendario.'; }
+  }
   if (id === 'fGuests'){
     const p = pkgById(F('fPkg').value);
     F('eGuests').textContent = 'Indica entre 1 y 200 invitados.';
