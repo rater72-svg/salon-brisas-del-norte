@@ -3,7 +3,8 @@
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const $ = s => document.querySelector(s);
-  const html = s => $(s).innerHTML.replace(/ style="[^"]*"| stroke-dash\w+="[^"]*"/g, '');
+  const html = s => $(s).innerHTML.replace(/ style="[^"]*"| stroke-dash\w+="[^"]*"/g, '')
+    .replace(/ class="([^"]*)"/g, (m, c) => ' class="' + c.split(' ').filter(x => x !== 'in' && x !== 'done').join(' ') + '"');
   ck(typeof I18N === 'object' && typeof I18N.set === 'function', 'falta el módulo I18N');
   if (fallos.length) return { ok: false, fallos };
   const guardado = localStorage.getItem('idioma'), original = window.fetch, ep = CONTACT.endpoint;
@@ -22,6 +23,7 @@
     ck(btn && /Cambiar idioma \/ Change language/.test(btn.getAttribute('aria-label') || ''), 'etiqueta accesible bilingüe fija');
 
     // Ida y vuelta
+    await CAL.ready; await w(50);
     const mainES = html('main'), pieES = html('.site-footer'), tituloES = document.title;
     btn.click(); await w(100);
     ck(I18N.lang() === 'en' && document.documentElement.lang === 'en', 'el botón cambia a inglés y <html lang="en">');
