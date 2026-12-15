@@ -29,7 +29,8 @@
 /* Aparición al hacer scroll */
 .fx .fx-wait{opacity:0;transform:translateY(18px)}
 .nums b[data-count]{font-variant-numeric:tabular-nums}
-.fx .fx-go{transition:opacity .7s ease var(--fxd,0ms),transform .8s var(--ease) var(--fxd,0ms)!important}
+.fx .fx-go{transition:opacity .7s ease var(--fxd,0ms),transform .8s var(--ease) var(--fxd,0ms),box-shadow .25s!important}
+@media print{.fx .fx-wait{opacity:1!important;transform:none!important}}
 @media (prefers-reduced-motion:reduce){
   .fx .fx-wait{opacity:1!important;transform:none!important}
   .fx .fx-title .wi,.fx .fx-img img{transform:none!important;opacity:1!important;transition:none!important}

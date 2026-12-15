@@ -50,6 +50,7 @@ const FX = (() => {
   const GRUPOS = '.listing-body .ed-rows, .amenities, .listing-body .chips, .book-steps, #miniPkgs, #reviews .cards-3, .nums, .ed-cols, .events-row, .standards .ed-rows, .faq, .contact-info';
   const SUELTOS = '.split-head p.muted, .listing-body .lead';
   const ioSubir = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    if (document.documentElement.classList.contains('intro-on')) return;
     entries.forEach(e => { if (e.isIntersecting) { ioSubir.unobserve(e.target); mostrar(e.target); } });
   }, { threshold: .08, rootMargin: '0px 0px -6% 0px' }) : null;
   const piezas = el => el.hasAttribute('data-fx-group') ? [...el.children] : [el];

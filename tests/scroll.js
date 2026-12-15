@@ -70,6 +70,18 @@
     ck(await hasta(() => $$('[data-view=home] .nums b').map(b => b.textContent).join('|') === '200|40|4.97'), 'en inglés las cifras terminan igual');
     I18N.set('es');
 
+    // Durante la intro no se gasta el efecto
+    html.classList.add('intro-on');
+    location.hash = '#/galeria'; await w(100); location.hash = '#/home'; await w(200);
+    const rv = $('#reviews .cards-3'); await ver(rv); await w(600);
+    ck(rv.children[0].classList.contains('fx-wait'), 'con la intro encima las reseñas siguen esperando');
+    html.classList.remove('intro-on'); FX.replay($('[data-view=home]'));
+    ck(await hasta(() => !rv.children[0].classList.contains('fx-wait')), 'al terminar la intro las reseñas aparecen');
+
+    // Impresión
+    const reglas = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } });
+    ck(reglas.some(r => r.media && r.media.mediaText.includes('print') && /fx-wait/.test(r.cssText)), 'al imprimir no queda nada oculto');
+
     // Movimiento reducido
     const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
       .filter(r => r.media && r.media.mediaText.includes('prefers-reduced-motion')).map(r => r.cssText).join(' ');
