@@ -110,7 +110,7 @@ async function sendRequest(body){
   if (!CONTACT.endpoint) return false;
   const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
   try {
-    const r = await fetch(CONTACT.endpoint, { method:'POST', body: body.toString(), signal: ctrl.signal });
+    const r = await fetch(CONTACT.endpoint, { method:'POST', body, signal: ctrl.signal });
     const res = await r.json();
     return !!(res && res.ok);
   } catch (err) { return false; }

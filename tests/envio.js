@@ -34,6 +34,7 @@
     const c = llamadas[0] || { opt: {} }, body = new URLSearchParams(c.opt.body || '');
     ck(c.url === CONTACT.endpoint && c.opt.method === 'POST', 'debe enviar por POST al script');
     ck(!c.opt.headers, 'sin cabeceras propias (evita el bloqueo CORS de Google)');
+    ck(c.opt.body instanceof URLSearchParams, 'el cuerpo debe ir como formulario (URLSearchParams), o Apps Script no lee los campos');
     for (const [k, v] of [['nombre', 'María Hernández'], ['correo', 'maria@ejemplo.com'], ['telefono', '+503 7000-1234'], ['evento', 'Boda'], ['invitados', '100']])
       ck(body.get(k) === v, `campo ${k}: "${body.get(k)}"`);
     ck(/Celebración/.test(body.get('paquete') || ''), 'el paquete debe ir con su nombre');

@@ -1,7 +1,7 @@
 /* =========================================================
    DATOS DEL NEGOCIO
    ========================================================= */
-const CONTACT = { endpoint: '' };
+const CONTACT = { endpoint: 'https://script.google.com/macros/s/AKfycbyOpLHx1N70scqZv0pH99kOeEP14GiRDNUUyEkbcLM9KmjC8pu-GgknO6p0dGlYXtyjHg/exec' };
 
 const PACKAGES = [
   { id:'esencial', name:'Paquete Esencial', price:350, guests:60, hours:4, tier:'tier-1', tag:'Íntimo',
