@@ -109,6 +109,88 @@ function enviarCorreo(v, folio, hojaUrl) {
   });
 }
 
+/* Automatización de estados */
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function instalarAutomatizacion() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('HOJA_ID')) crearHoja();
+  prepararFechas();
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'alEditar')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('alEditar').forSpreadsheet(props.getProperty('HOJA_ID')).onEdit().create();
+  console.log('Automatización instalada: al marcar una solicitud como Reservado, su fecha pasa a "' + PESTANA_FECHAS + '".');
+}
+
+function alEditar(e) {
+  const rango = e && e.range;
+  if (!rango) return;
+  const hoja = rango.getSheet();
+  const colEstado = ENCABEZADOS.length;
+  if (hoja.getName() !== 'Solicitudes') return;
+  if (rango.getColumn() > colEstado || rango.getLastColumn() < colEstado) return;
+  const desde = Math.max(rango.getRow(), 2), hasta = rango.getLastRow();
+  if (hasta < desde) return;
+  const libro = hoja.getParent();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const filas = hoja.getRange(desde, 1, hasta - desde + 1, colEstado).getValues();
+    filas.forEach(f => sincronizarFila(libro, f));
+    CacheService.getScriptCache().remove('fechas');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function sincronizarFila(libro, f) {
+  const folio = String(f[1] || '').trim(), nombre = String(f[2] || '').trim();
+  const estado = String(f[ENCABEZADOS.length - 1] || '').trim();
+  if (!folio) return;
+  let fechas = libro.getSheetByName(PESTANA_FECHAS);
+  if (!fechas) { prepararFechas(); fechas = libro.getSheetByName(PESTANA_FECHAS); }
+  const zona = libro.getSpreadsheetTimeZone() || ZONA;
+  const marca = 'Folio ' + folio + ' ·';
+  const filas = fechas.getLastRow() > 1 ? fechas.getRange(2, 1, fechas.getLastRow() - 1, 2).getValues() : [];
+  const propias = [];
+  filas.forEach((r, i) => { if (String(r[1]).indexOf(marca) === 0) propias.push(i + 2); });
+
+  if (estado !== 'Reservado') {
+    propias.reverse().forEach(n => fechas.deleteRow(n));
+    return;
+  }
+  const iso = fechaDeTexto(f[5], zona);
+  if (!iso) {
+    libro.toast('No pude leer la fecha de la solicitud ' + folio + '. Anótala a mano en "' + PESTANA_FECHAS + '".', 'Calendario', 10);
+    return;
+  }
+  const valor = Utilities.parseDate(iso, zona, 'yyyy-MM-dd');
+  if (propias.length) {
+    propias.slice(1).reverse().forEach(n => fechas.deleteRow(n));
+    if (aISO(filas[propias[0] - 2][0], zona) !== iso) fechas.getRange(propias[0], 1).setValue(valor);
+    return;
+  }
+  const choque = filas.find(r => aISO(r[0], zona) === iso);
+  if (choque) {
+    const [a, m, d] = iso.split('-');
+    libro.toast('Ojo: el ' + d + '/' + m + '/' + a + ' ya estaba reservado (' + (String(choque[1]).trim() || 'sin nota') + '). Se marcó igual ' + folio + '.', 'Calendario', 15);
+  }
+  fechas.appendRow([valor, marca + ' ' + nombre]);
+}
+
+function fechaDeTexto(valor, zona) {
+  if (valor instanceof Date) return aISO(valor, zona);
+  const t = String(valor || '').toLowerCase().trim();
+  const m = t.match(/(\d{1,2})\s+de\s+([a-záéíóúñ]+)\s+de\s+(\d{4})/);
+  if (m) {
+    const mes = m[2] === 'setiembre' ? 9 : MESES_ES.indexOf(m[2]) + 1;
+    if (!mes) return '';
+    return aISO(m[3] + '-' + String(mes).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0'));
+  }
+  return aISO(t);
+}
+
 function doGet(e) {
   const accion = e && e.parameter && e.parameter.accion;
   if (accion === 'fechas') {
