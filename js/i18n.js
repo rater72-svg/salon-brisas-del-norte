@@ -26,17 +26,18 @@ const I18N = (() => {
     if (!m[2]) return;
     const en = tx(m[2]);
     if (en == null) return;
-    textos.set(n, v);
+    textos.set(n, { es: v, en: m[1] + en + m[3] });
     n.nodeValue = m[1] + en + m[3];
   }
   function traducirAtributos(el){
     if (el.closest('[data-i18n-skip], .lang-toggle')) return;
     ATTRS.forEach(a => {
       if (!el.hasAttribute(a)) return;
-      const en = tx(el.getAttribute(a));
+      const prev = atributos.get(el) || {}, actualV = el.getAttribute(a);
+      if (prev[a] && prev[a].en === actualV) return;
+      const en = tx(actualV);
       if (en == null) return;
-      const prev = atributos.get(el) || {};
-      if (!(a in prev)) prev[a] = el.getAttribute(a);
+      prev[a] = { es: actualV, en };
       atributos.set(el, prev);
       el.setAttribute(a, en);
     });
@@ -80,18 +81,19 @@ const I18N = (() => {
       if (ocupado || actual !== 'en') return;
       conCambios(() => lista.forEach(r => {
         if (r.type === 'childList') r.addedNodes.forEach(recorrer);
-        else if (r.type === 'characterData') { textos.delete(r.target); traducirTexto(r.target); }
-        else if (r.type === 'attributes') {
-          const prev = atributos.get(r.target);
-          if (prev) delete prev[r.attributeName];
-          traducirAtributos(r.target);
+        else if (r.type === 'characterData') {
+          const guardado = textos.get(r.target);
+          if (guardado && guardado.en === r.target.nodeValue) return;
+          textos.delete(r.target); traducirTexto(r.target);
         }
+        else if (r.type === 'attributes') traducirAtributos(r.target);
       }));
     });
     obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
   function aplicarEn(){
+    if (typeof I18N_EN === 'undefined') throw new Error('Falta el diccionario en inglés');
     conCambios(() => {
       recorrer(document.body);
       recorrer(document.querySelector('title'));
@@ -104,8 +106,8 @@ const I18N = (() => {
     if (obs){ obs.disconnect(); obs = null; }
     conCambios(() => {
       htmls.forEach((h, el) => { el.innerHTML = h; });
-      textos.forEach((v, n) => { n.nodeValue = v; });
-      atributos.forEach((prev, el) => Object.keys(prev).forEach(a => el.setAttribute(a, prev[a])));
+      textos.forEach((v, n) => { n.nodeValue = v.es; });
+      atributos.forEach((prev, el) => Object.keys(prev).forEach(a => el.setAttribute(a, prev[a].es)));
       const meta = document.querySelector('meta[name="description"]');
       if (meta && metaOriginal != null) meta.content = metaOriginal;
     });
@@ -121,7 +123,10 @@ const I18N = (() => {
     if (lang === actual) { marcarBoton(); return; }
     actual = lang;
     document.documentElement.lang = lang;
-    if (lang === 'en') aplicarEn(); else restaurar();
+    if (lang === 'en') {
+      try { aplicarEn(); }
+      catch (e) { console.error(e); restaurar(); actual = 'es'; document.documentElement.lang = 'es'; document.documentElement.classList.remove('i18n-pendiente'); }
+    } else restaurar();
     marcarBoton();
   }
   function initialLang(guardado, navLang){
@@ -133,9 +138,8 @@ const I18N = (() => {
     if (b) b.addEventListener('click', () => set(actual === 'en' ? 'es' : 'en'));
     let guardado = null;
     try { guardado = localStorage.getItem('idioma'); } catch (e) {}
-    set(initialLang(guardado, navigator.language), false);
-    marcarBoton();
-    document.documentElement.classList.remove('i18n-pendiente');
+    try { set(initialLang(guardado, navigator.language), false); }
+    finally { marcarBoton(); document.documentElement.classList.remove('i18n-pendiente'); }
   }
 
   return { init, set, tx, initialLang, lang: () => actual };

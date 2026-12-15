@@ -83,6 +83,29 @@
     ck(d.textContent === 'Contacto', 'al volver a ES queda el último texto en español');
     d.remove();
 
+    // Dos cambios seguidos a la misma etiqueta
+    I18N.set('en');
+    const bur = $('#hamburger');
+    bur.setAttribute('aria-label', 'Cerrar menú'); bur.setAttribute('aria-label', 'Abrir menú'); await w(30);
+    ck(bur.getAttribute('aria-label') === 'Open menu', 'dos cambios seguidos quedan en inglés: ' + bur.getAttribute('aria-label'));
+    I18N.set('es');
+    ck(bur.getAttribute('aria-label') === 'Abrir menú', 'tras dos cambios seguidos vuelve el último texto en español: ' + bur.getAttribute('aria-label'));
+
+    // Porcentajes
+    ck(I18N.tx('30 %') === '30%', 'los porcentajes se escriben al estilo inglés (30%)');
+
+    // Si la traducción falla, el sitio sigue en español y visible
+    const split = FX.splitTitle;
+    FX.splitTitle = () => { throw new Error('falla simulada'); };
+    document.documentElement.classList.add('i18n-pendiente');
+    let lanzo = false;
+    try { I18N.set('en'); } catch (e) { lanzo = true; }
+    FX.splitTitle = split;
+    ck(!lanzo, 'una falla al traducir no rompe el sitio');
+    ck(I18N.lang() === 'es' && document.documentElement.lang === 'es', 'tras una falla el sitio queda en español');
+    ck(!document.documentElement.classList.contains('i18n-pendiente'), 'tras una falla la página se muestra');
+    ck(html('main') === mainES, 'tras una falla el contenido queda en español intacto');
+
     // Opciones y campos
     location.hash = '#/contacto'; await w(200);
     $('#newRequest').click(); location.hash = '#/contacto'; await w(100);

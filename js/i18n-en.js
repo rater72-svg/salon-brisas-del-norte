@@ -484,6 +484,7 @@ const I18N_EN = (() => {
     [/^(\d+) invitados$/, m => m[1] + ' guests'],
     [/^(\d+) asistentes$/, m => m[1] + ' attendees'],
     [/^(\d+) horas$/, m => m[1] + ' hours'],
+    [/^(\d+) %$/, m => m[1] + '%'],
     [/^(\d+) inv\.$/, m => m[1] + ' guests'],
     [/^(\d+) reseñas$/, m => m[1] + ' reviews'],
     [/^([Dd])esde (\d{4})$/, m => (m[1] === 'D' ? 'Since ' : 'since ') + m[2]],
