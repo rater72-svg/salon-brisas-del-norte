@@ -10,6 +10,7 @@ function parseHash(){
 }
 function router(){
   const { route, params } = parseHash();
+  document.body.dataset.route = route;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === route));
   document.querySelectorAll('.main-nav a').forEach(a => {
     const on = a.dataset.route === route;

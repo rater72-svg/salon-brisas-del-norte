@@ -2,6 +2,7 @@
    11. FOOTER
    ========================================================= */
 .site-footer{background:var(--slate);color:var(--white);margin-top:0}
+body[data-route="contacto"] .footer-cta{display:none}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
 .site-footer h4{color:var(--ice);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
 .site-footer p{font-weight:500;font-size:1rem}
