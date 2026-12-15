@@ -27,7 +27,11 @@
   $('#fTerms').checked = true;
   f.requestSubmit(); await w(50);
   ck($('#eGuests').textContent === 'El Paquete Esencial admite hasta 60 invitados. Elige un paquete mayor.', 'error de capacidad');
-  set('fPkg', 'celebracion'); f.requestSubmit(); await w(100);
+  const ep = CONTACT.endpoint, ft = window.fetch;
+  CONTACT.endpoint = 'https://script.google.com/macros/s/PRUEBA/exec';
+  window.fetch = () => Promise.resolve(new Response('{"ok":true}'));
+  set('fPkg', 'celebracion'); f.requestSubmit(); await w(150);
+  CONTACT.endpoint = ep; window.fetch = ft;
   ck($('#success').classList.contains('show'), 'confirmación visible');
 
   // 4. Galería

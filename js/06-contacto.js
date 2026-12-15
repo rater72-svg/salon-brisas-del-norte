@@ -30,7 +30,7 @@ function initContact(){
   form.addEventListener('submit', onSubmit);
   F('newRequest').addEventListener('click', () => {
     form.reset(); syncPkg(); F('msgCount').textContent = '0';
-    F('success').classList.remove('show'); form.style.display = '';
+    F('success').classList.remove('show'); form.style.display = ''; F('sendError').hidden = true;
     location.hash = '#/contacto';
   });
 }
@@ -74,8 +74,9 @@ function validateField(id){
   el.setAttribute('aria-invalid', String(!ok));
   return ok;
 }
-function onSubmit(e){
+async function onSubmit(e){
   e.preventDefault();
+  if (form.dataset.sending) return;
   const ids = Object.keys(RULES);
   const results = ids.map(validateField);
   const firstBad = ids[results.indexOf(false)];
@@ -89,6 +90,38 @@ function onSubmit(e){
     ['Fecha', fecha], ['Evento', F('fType').value], ['Paquete', `${p.name} (${money(p.price)} USD)`],
     ['Invitados', F('fGuests').value], ['Mensaje', F('fMsg').value.trim()]
   ];
+  const waText = `Hola, soy ${data[0][1]}. Quiero cotizar: ${p.name}, ${F('fGuests').value} invitados, ${data[4][1]}, fecha ${fecha}. ${data[7][1]}`;
+  F('waFallback').href = 'https://wa.me/50378459210?text=' + encodeURIComponent(waText);
+  F('sendError').hidden = true;
+
+  if (form.elements.website.value) return showSuccess(data, folio, p, fecha);
+
+  const body = new URLSearchParams({
+    nombre: data[0][1], correo: data[1][1], telefono: data[2][1], fecha, evento: data[4][1],
+    paquete: data[5][1], invitados: data[6][1], mensaje: data[7][1], folio, website: ''
+  });
+  setSending(true);
+  const ok = await sendRequest(body);
+  setSending(false);
+  if (!ok){ F('sendError').hidden = false; F('sendError').scrollIntoView({ behavior:'smooth', block:'nearest' }); return; }
+  showSuccess(data, folio, p, fecha);
+}
+async function sendRequest(body){
+  if (!CONTACT.endpoint) return false;
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch(CONTACT.endpoint, { method:'POST', body: body.toString(), signal: ctrl.signal });
+    const res = await r.json();
+    return !!(res && res.ok);
+  } catch (err) { return false; }
+  finally { clearTimeout(t); }
+}
+function setSending(on){
+  const b = form.querySelector('[type=submit]');
+  b.disabled = on; b.querySelector('.btn-text').textContent = on ? 'Enviando…' : 'Enviar solicitud';
+  if (on) form.dataset.sending = '1'; else delete form.dataset.sending;
+}
+function showSuccess(data, folio, p, fecha){
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   F('summaryList').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   F('folio').textContent = folio;

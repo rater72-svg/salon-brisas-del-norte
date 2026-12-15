@@ -1,6 +1,8 @@
 /* =========================================================
    DATOS DEL NEGOCIO
    ========================================================= */
+const CONTACT = { endpoint: '' };
+
 const PACKAGES = [
   { id:'esencial', name:'Paquete Esencial', price:350, guests:60, hours:4, tier:'tier-1', tag:'Íntimo',
     desc:'Para reuniones familiares, cumpleaños y celebraciones pequeñas.',

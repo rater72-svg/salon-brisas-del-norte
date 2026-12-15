@@ -568,10 +568,12 @@
                 <span class="error-msg">Debes aceptar las políticas para continuar.</span>
               </div>
             </div>
+            <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit"><svg><use href="#i-mail"/></svg>Enviar solicitud</button>
+              <button class="btn btn-primary" type="submit"><svg><use href="#i-mail"/></svg><span class="btn-text">Enviar solicitud</span></button>
               <span class="hint">Los campos con <b>*</b> son obligatorios.</span>
             </div>
+            <p class="send-error" id="sendError" role="alert" hidden><span>No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo, o envíala por <a id="waFallback" href="https://wa.me/50378459210" target="_blank" rel="noopener">WhatsApp</a>.</span></p>
           </form>
 
           <!-- Confirmación -->
