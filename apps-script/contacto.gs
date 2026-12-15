@@ -108,6 +108,7 @@ function enviarCorreo(v, folio, hojaUrl) {
     to: DESTINO,
     replyTo: v('correo'),
     name: REMITENTE,
+    noReply: true,
     subject: linea(`Solicitud ${folio}: ${v('evento')} · ${v('nombre')} · ${v('fecha')}`),
     body: texto,
     htmlBody: html
