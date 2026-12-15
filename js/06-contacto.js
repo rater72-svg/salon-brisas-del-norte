@@ -60,7 +60,7 @@ function applyContactParams(params){
   if (params.get('fecha')){ F('fDate').value = params.get('fecha'); if (CAL.isBooked(F('fDate').value)) validateField('fDate'); }
   if (params.get('evento')) F('fType').value = params.get('evento');
   syncPkg();
-  if (p && pkgById(p)) toast(`${pkgById(p).name} preseleccionado ✓`);
+  if (p && pkgById(p)) toast(`${pkgById(F('fPkg').value).name} preseleccionado ✓`);
 }
 
 const RULES = {

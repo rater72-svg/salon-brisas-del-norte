@@ -44,6 +44,12 @@
     ck(s.value === 'todo' && /\$1,150/.test(lines()), '161 en Celebración: cambia solo a Todo Incluido');
     await poner('todo', 201);
     ck(/200 invitados/.test(warn()), '201: avisa la capacidad máxima');
+    await poner('esencial', 250);
+    ck(!/\$/.test(lines()) && !/\$/.test($('#qqFrom').textContent), 'más de 200: no se muestra ningún precio: ' + lines());
+    g.value = '100.5'; g.dispatchEvent(new Event('input'));
+    const hashAntes = location.hash;
+    $('#quickQuote').requestSubmit(); await w(30);
+    ck(location.hash === hashAntes && /Indica entre 1 y 200/.test($('#toast').textContent), 'invitados con decimales no pasan a Contacto');
     await poner('celebracion', 100);
 
     // Formulario
@@ -81,6 +87,11 @@
     ck($('#guestHint').textContent === 'Con 100 invitados te corresponde el Paquete Celebración.', 'formulario: avisa el cambio: ' + $('#guestHint').textContent);
     const c2 = await enviar();
     ck(c2 && c2.get('paquete') === 'Paquete Celebración ($650 USD)', 'con precio normal se envía como antes: ' + (c2 && c2.get('paquete')));
+
+    await llenar('celebracion', 150);
+    location.hash = '#/contacto?paquete=esencial'; await w(120);
+    ck($('#fPkg').value === 'todo' || $('#fPkg').value === 'celebracion', 'al preseleccionar Esencial con 150 invitados se aplica la regla');
+    ck($('#toast').textContent === pkgById($('#fPkg').value).name + ' preseleccionado ✓', 'el aviso nombra el paquete que quedó: ' + $('#toast').textContent);
 
     await llenar('todo', 201);
     ck(!validateField('fGuests'), 'formulario: 201 invitados no se puede enviar');

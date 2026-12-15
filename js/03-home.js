@@ -64,16 +64,16 @@ function initQuickQuote(){
     if (t.cambio){ sel.value = t.p.id; subio = true; }
     const p = pkgById(sel.value), menor = PACKAGES[PACKAGES.indexOf(p) - 1];
     if (!menor || g <= menor.cotizarHasta) subio = false;
-    const pendiente = !t.excede && g > p.guests;
+    const pendiente = tarifa(p.id, g).pendiente, sinPrecio = pendiente || t.excede;
     const pend = t => `<span class="qq-pend">${t}</span>`;
-    from.textContent = pendiente ? 'Por cotizar' : money(p.price);
-    from.nextElementSibling.hidden = pendiente;
+    from.textContent = t.excede ? '—' : pendiente ? 'Por cotizar' : money(p.price);
+    from.nextElementSibling.hidden = sinPrecio;
     const deposit = Math.round(p.price * 0.3);
     lines.innerHTML = `
-      <div><span>${p.name}</span><span>${pendiente ? pend('Por cotizar') : money(p.price)}</span></div>
+      <div><span>${p.name}</span><span>${t.excede ? pend('—') : pendiente ? pend('Por cotizar') : money(p.price)}</span></div>
       <div><span>${p.hours} horas · hasta ${p.guests} invitados</span><span></span></div>
-      <div><span>Anticipo para apartar (30 %)</span><span>${pendiente ? pend('—') : money(deposit)}</span></div>
-      <div class="total"><span>Total referencial</span><span>${pendiente ? pend('Pendiente de cotización') : money(p.price) + ' USD'}</span></div>`;
+      <div><span>Anticipo para apartar (30 %)</span><span>${sinPrecio ? pend('—') : money(deposit)}</span></div>
+      <div class="total"><span>Total referencial</span><span>${t.excede ? pend('—') : pendiente ? pend('Pendiente de cotización') : money(p.price) + ' USD'}</span></div>`;
     const avisos = [];
     if (date.value && CAL.isBooked(date.value)) avisos.push('Esa fecha ya está reservada. Elige otra o revisa el calendario en Contacto.');
     else if (g > MAX_INVITADOS) avisos.push('La capacidad máxima del salón es de 200 invitados.');
@@ -89,7 +89,7 @@ function initQuickQuote(){
   document.getElementById('quickQuote').addEventListener('submit', e => {
     e.preventDefault();
     const g = +guests.value;
-    if (!g || g < 1 || g > 200){ toast('Indica entre 1 y 200 invitados.'); guests.focus(); return; }
+    if (!Number.isInteger(g) || g < 1 || g > 200){ toast('Indica entre 1 y 200 invitados.'); guests.focus(); return; }
     if (date.value && CAL.isBooked(date.value)){ toast('Esa fecha ya está reservada.'); date.focus(); return; }
     const extra = { invitados: g, evento: document.getElementById('qqType').value };
     if (date.value) extra.fecha = date.value;
