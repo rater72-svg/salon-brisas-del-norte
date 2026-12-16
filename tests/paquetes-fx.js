@@ -10,14 +10,14 @@ window.__prueba = (async () => {
   const amounts = () => $$('#pkgGrid .pkg-amount').map(a => a.textContent.trim());
   const early = amounts();
   ck(early.length === 3, 'tres precios animables (.pkg-amount)');
-  ck(early[2] !== '$1,150', 'el precio está contando al entrar: ' + early[2]);
+  ck(early[2] !== '$2,950', 'el precio está contando al entrar: ' + early[2]);
 
-  const fin = () => JSON.stringify(amounts()) === JSON.stringify(['$350', '$650', '$1,150'])
+  const fin = () => JSON.stringify(amounts()) === JSON.stringify(['$385', '$1,180', '$2,950'])
     && $$('#pkgGrid .pkg li').every(li => getComputedStyle(li).opacity === '1');
   for (let i = 0; i < 50 && !fin(); i++) await w(100);
   ck($('#pkgGrid').classList.contains('pk-in'), 'entrada de tarjetas ejecutada');
   ck($$('#pkgGrid .pkg').every(c => getComputedStyle(c).opacity === '1'), 'tarjetas visibles al terminar');
-  ck(JSON.stringify(amounts()) === JSON.stringify(['$350', '$650', '$1,150']), 'precios finales correctos: ' + amounts());
+  ck(JSON.stringify(amounts()) === JSON.stringify(['$385', '$1,180', '$2,950']), 'precios finales correctos: ' + amounts());
   ck($$('#pkgGrid .pkg li').every(li => getComputedStyle(li).opacity === '1'), 'listas de servicios visibles');
   ck($$('#pkgGrid .pkg-amount').every(a => getComputedStyle(a).color === getComputedStyle(a.closest('.pkg')).color), 'precio con el color de texto de su tarjeta (legible)');
 

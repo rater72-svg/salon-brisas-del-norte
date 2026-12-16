@@ -141,7 +141,7 @@ window.__prueba = (async () => {
     const es = await enviar('es'), en = await enviar('en');
     const dd = k => { const dt = [...document.querySelectorAll('#summaryList dt')].find(x => x.textContent === k); return dt && dt.nextElementSibling; };
     ck(dd('Event') && dd('Event').textContent === 'Quinceañera', 'el resumen en inglés muestra el tipo de evento traducido');
-    ck(dd('Package') && dd('Package').textContent === 'Celebration Package ($650 USD)', 'el resumen en inglés muestra el paquete traducido');
+    ck(dd('Package') && dd('Package').textContent === 'Celebration Package ($1,180 USD)', 'el resumen en inglés muestra el paquete traducido');
     ck(dd('Date') && /^[A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4}$/.test(dd('Date').textContent), 'el resumen en inglés muestra la fecha en inglés: ' + (dd('Date') && dd('Date').textContent));
     ck(dd('Message') && dd('Message').textContent === 'Reunión familiar', 'un mensaje igual a una frase del diccionario no se traduce');
     ck(['Name', 'Email', 'Phone', 'Message'].every(k => dd(k) && dd(k).hasAttribute('data-i18n-skip')), 'nombre, correo, teléfono y mensaje no se traducen');

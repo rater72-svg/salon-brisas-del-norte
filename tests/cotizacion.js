@@ -50,7 +50,7 @@ window.__prueba = (async () => {
     ck(validateField('fGuests'), 'formulario: 75 en Esencial se puede enviar');
     ck($('#guestHint').textContent === 'Pendiente de cotización: el Paquete Esencial es para hasta 60 invitados; te enviaremos un precio a la medida para 75.', 'formulario: nota de pendiente: ' + $('#guestHint').textContent);
     const c1 = await enviar();
-    ck(c1 && c1.get('paquete') === 'Paquete Esencial — Pendiente de cotización (75 invitados; precio base $350 USD)', 'al salón llega el paquete pendiente con precio base: ' + (c1 && c1.get('paquete')));
+    ck(c1 && c1.get('paquete') === 'Paquete Esencial — Pendiente de cotización (75 invitados; precio base $385 USD)', 'al salón llega el paquete pendiente con precio base: ' + (c1 && c1.get('paquete')));
     ck(dd('Paquete') && dd('Paquete').textContent === 'Paquete Esencial · Pendiente de cotización', 'el cliente ve «Pendiente de cotización» sin precio: ' + (dd('Paquete') && dd('Paquete').textContent));
     ck(/pendiente de cotización/.test(decodeURIComponent($('#waConfirm').href)), 'el WhatsApp menciona pendiente de cotización');
 
@@ -58,7 +58,7 @@ window.__prueba = (async () => {
     ck($('#fPkg').value === 'celebracion', 'formulario: 100 en Esencial cambia solo a Celebración');
     ck($('#guestHint').textContent === 'Con 100 invitados te corresponde el Paquete Celebración.', 'formulario: avisa el cambio: ' + $('#guestHint').textContent);
     const c2 = await enviar();
-    ck(c2 && c2.get('paquete') === 'Paquete Celebración ($650 USD)', 'con precio normal se envía como antes: ' + (c2 && c2.get('paquete')));
+    ck(c2 && c2.get('paquete') === 'Paquete Celebración ($1,180 USD)', 'con precio normal se envía como antes: ' + (c2 && c2.get('paquete')));
 
     await llenar('celebracion', 150);
     location.hash = '#/contacto?paquete=esencial'; await w(120);

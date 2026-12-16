@@ -5,15 +5,15 @@ const todaySV = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 1
 const CONTACT = { endpoint: 'https://script.google.com/macros/s/AKfycbyOpLHx1N70scqZv0pH99kOeEP14GiRDNUUyEkbcLM9KmjC8pu-GgknO6p0dGlYXtyjHg/exec' };
 
 const PACKAGES = [
-  { id:'esencial', name:'Paquete Esencial', price:350, guests:60, cotizarHasta:99, hours:4, tier:'tier-1', tag:'Íntimo',
+  { id:'esencial', name:'Paquete Esencial', price:385, guests:60, cotizarHasta:99, hours:4, tier:'tier-1', tag:'Íntimo',
     desc:'Para reuniones familiares, cumpleaños y celebraciones pequeñas.',
-    items:['Salón climatizado por 4 horas','Mesas y sillas tipo Tiffany (básico)','Mantelería blanca','Estacionamiento privado','Limpieza antes y después del evento'] },
-  { id:'celebracion', name:'Paquete Celebración', price:650, guests:120, cotizarHasta:160, hours:6, tier:'tier-2', tag:'Mediano', popular:true,
+    items:['Salón climatizado por 4 horas','Mesas y sillas Tiffany con mantelería blanca','Sistema de audio profesional','Decoración básica (mantelería blanca)','Alimentos no incluidos: puedes traer los tuyos','Limpieza antes y después del evento'] },
+  { id:'celebracion', name:'Paquete Celebración', price:1180, guests:120, cotizarHasta:160, hours:6, tier:'tier-2', tag:'Mediano', popular:true,
     desc:'El equilibrio perfecto para quince años, graduaciones y bodas medianas.',
-    items:['Todo lo del Paquete Esencial','Salón + jardín panorámico por 6 horas','Mobiliario Tiffany completo y mantelería de color','Sistema de audio profesional','Centros de mesa decorativos','Bocadillos para todos los invitados','Coordinador de evento'] },
-  { id:'todo', name:'Paquete Todo Incluido', price:1150, guests:200, cotizarHasta:200, hours:8, tier:'tier-3', tag:'Premium',
+    items:['Salón climatizado + jardín panorámico por 6 horas','Mobiliario Tiffany completo y mantelería a elección','Sistema de audio profesional','Decoración personalizable: centros de mesa y paleta de colores','Bocadillos para 120 invitados','Coordinador de evento y limpieza'] },
+  { id:'todo', name:'Paquete Todo Incluido', price:2950, guests:200, cotizarHasta:200, hours:8, tier:'tier-3', tag:'Premium',
     desc:'Sin preocupaciones: menú, decoración y entretenimiento incluidos.',
-    items:['Todo lo del Paquete Celebración','Uso exclusivo de instalaciones por 8 horas','Menú de 3 tiempos y bebidas','Decoración temática integral y lounge','DJ con iluminación escénica','Pastel decorativo o mesa de postres','Equipo de meseros y coordinador dedicado'] }
+    items:['Uso exclusivo de todas las instalaciones por 8 horas','Mobiliario Tiffany completo y sala lounge','DJ profesional e iluminación escénica','Decoración temática personalizada integral','Menú de 3 tiempos, bebidas y pastel o postres','Coordinador dedicado y equipo de meseros'] }
 ];
 const pkgById = id => PACKAGES.find(p => p.id === id);
 const MAX_INVITADOS = 200;

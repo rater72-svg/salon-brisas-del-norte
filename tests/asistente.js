@@ -12,7 +12,7 @@ window.__prueba = (async () => {
 
     /* Buscador */
     let r = R('¿Cuánto cuesta?');
-    ck(r.id === 'precios' && ['$350', '$650', '$1,150'].every(p => r.texto.includes(p)), 'precios con los tres montos: ' + r.id);
+    ck(r.id === 'precios' && ['$385', '$1,180', '$2,950'].every(p => r.texto.includes(p)), 'precios con los tres montos: ' + r.id);
     ck(R('como aparto mi fecha').id === 'reservar', 'sin tildes ni signos encuentra «reservar»');
     ck(R('PARQUEO?').id === 'parqueo', 'mayúsculas encuentran «parqueo»');
     ck(R('¿Puedo traer mi propia comida?').id === 'proveedores', 'comida propia → proveedores');
@@ -28,7 +28,7 @@ window.__prueba = (async () => {
       ck(R(q, l).id !== 'horas', 'no es la hora de cierre: ' + q + ' → ' + R(q, l).id);
     }
     r = R('Somos como 45 personas');
-    ck(r.id === 'invitados' && /Paquete Esencial/.test(r.texto) && r.texto.includes('$350') && !/Pendiente/.test(r.texto), '45 invitados → Esencial $350: ' + r.texto);
+    ck(r.id === 'invitados' && /Paquete Esencial/.test(r.texto) && r.texto.includes('$385') && !/Pendiente/.test(r.texto), '45 invitados → Esencial $385: ' + r.texto);
     r = R('cuanto cuesta para 80 personas');
     ck(r.id === 'invitados' && /Paquete Esencial/.test(r.texto) && /Pendiente de cotización/.test(r.texto), '80 → Esencial pendiente: ' + r.texto);
     r = R('130 invitados');

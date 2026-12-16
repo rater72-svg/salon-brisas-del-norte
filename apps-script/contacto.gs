@@ -323,7 +323,7 @@ function respuesta(obj) {
 function probarEnvio() {
   const r = doPost({ parameter: {
     nombre: 'Prueba del sitio', correo: destino(), telefono: '+503 7000-0000', fecha: 'sábado, 20 de febrero de 2027',
-    evento: 'Boda', paquete: 'Paquete Celebración ($650 USD)', invitados: '100', mensaje: 'Correo de prueba del formulario.'
+    evento: 'Boda', paquete: 'Paquete Celebración ($1,180 USD)', invitados: '100', mensaje: 'Correo de prueba del formulario.'
   } }).getContent();
   console.log(r);
   return r;

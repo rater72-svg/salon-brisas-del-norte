@@ -36,7 +36,7 @@ window.__prueba = (async () => {
   }
   const base = (extra = {}) => Object.assign({
     nombre: 'María José Hernández', correo: 'maria@ejemplo.com', telefono: '+503 7000-0000',
-    fecha: 'sábado, 20 de febrero de 2027', evento: 'Boda', paquete: 'Paquete Celebración ($650 USD)',
+    fecha: 'sábado, 20 de febrero de 2027', evento: 'Boda', paquete: 'Paquete Celebración ($1,180 USD)',
     invitados: '100', mensaje: 'Queremos cotizar una boda.', website: ''
   }, extra);
 
@@ -72,7 +72,7 @@ window.__prueba = (async () => {
     E = entorno(); r = E.post(base(extra));
     ck(r.ok === false && E.filas.length === 0 && E.correos.length === 0, 'rechaza ' + caso + ': ' + JSON.stringify(r).slice(0, 80));
   }
-  E = entorno(); r = E.post(base({ paquete: 'Paquete Esencial — Pendiente de cotización (80 invitados; precio base $350 USD)', invitados: '80' }));
+  E = entorno(); r = E.post(base({ paquete: 'Paquete Esencial — Pendiente de cotización (80 invitados; precio base $385 USD)', invitados: '80' }));
   ck(r.ok === true, 'acepta «Pendiente de cotización»: ' + JSON.stringify(r));
 
   // 3. Correo larguísimo: no revienta
