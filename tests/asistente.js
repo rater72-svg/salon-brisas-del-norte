@@ -35,6 +35,21 @@
     ck(r.id === 'precios' && /Essential Package/.test(r.texto) && !/Paquete/.test(r.texto), 'en inglés responde en inglés: ' + r.texto);
     ck(R('¿cuánto cuesta?', 'en').id === 'precios' && /Essential Package/.test(R('¿cuánto cuesta?', 'en').texto), 'pregunta en español con el sitio en inglés');
     ck(/Quote pending/.test(R('80 guests', 'en').texto), '80 guests → Quote pending');
+    /* Casos de la revisión */
+    ['puedo traer cohetes', 'se puede llevar pirotecnia', 'can i bring fireworks'].forEach(q =>
+      ck(R(q, /bring/.test(q) ? 'en' : 'es').id === 'reglas', 'prohibido, no «sí»: ' + q + ' → ' + R(q).id));
+    ['se puede llevar licor', 'puedo llevar mi mascota'].forEach(q => ck(!/^S[ií]\./.test(R(q).texto) && R(q).id !== 'proveedores', 'sin datos no dice «sí»: ' + q + ' → ' + R(q).id));
+    ['para 15 años', 'cuanto cuesta para 15 anos', 'para 2027', 'para 1500 dolares que incluye', 'para 4 hrs', 'para 30 dias', 'para 20 mesas', 'hay parqueo para 50 carros']
+      .forEach(q => ck(R(q).id !== 'invitados', 'no son invitados: ' + q));
+    ck(R('hay parqueo para 50 carros').id === 'parqueo', 'parqueo para 50 carros → parqueo');
+    [['somos 120', 120], ['a party for 100', 100, 'en'], ['numero de invitados 100', 100], ['number of guests is 100', 100, 'en'], ['book for 2 adults', 2, 'en'], ['son 2 adultos y 50 niños', 52]]
+      .forEach(([q, n, l]) => { const x = R(q, l || 'es'); ck(x.id === 'invitados' && x.texto.includes(String(n)), `invitados ${n}: ${q} → ${x.id} ${x.texto}`); });
+    ck(R('hola buenas tardes, cuanto cuesta').id === 'precios', 'el saludo no le gana a la pregunta: ' + R('hola buenas tardes, cuanto cuesta').id);
+    ck(R('buenas noches quisiera saber el precio').id === 'precios', 'buenas noches + precio → precios');
+    ck(R('buenas tardes').id === 'saludo', 'solo saludo → saludo');
+    [['whats included in the celebration package', 'incluye', 'en'], ['how much is the security deposit', 'garantia', 'en'], ['is the deposit refundable', 'cancelacion', 'en'],
+     ['cuanto cobran', 'precios'], ['cuanto es el deposito', 'reservar']]
+      .forEach(([q, id, l]) => ck(R(q, l || 'es').id === id, `${q} → ${id}, no ${R(q, l || 'es').id}`));
     const antes = PACKAGES[0].price;
     PACKAGES[0].price = 999;
     ck(R('precios').texto.includes('$999'), 'los precios salen de PACKAGES');

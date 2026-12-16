@@ -1,7 +1,7 @@
 /* =========================================================
    ASISTENTE GUIADO
    ========================================================= */
-.asis{position:fixed;right:20px;bottom:92px;z-index:41;width:370px;max-height:min(600px,calc(100vh - 120px));display:flex;flex-direction:column;
+.asis{position:fixed;right:20px;bottom:92px;z-index:41;width:370px;max-height:min(600px,calc(100vh - var(--header-h) - 104px));max-height:min(600px,calc(100dvh - var(--header-h) - 104px));display:flex;flex-direction:column;
   background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden;
   animation:asisIn .22s cubic-bezier(.2,.7,.2,1)}
 .asis[hidden]{display:none}
@@ -35,7 +35,17 @@
 .asis :focus-visible,.fab-wa:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
 .asis-head :focus-visible{outline-color:var(--white)}
 @media (max-width:600px){
-  .asis{left:12px;right:12px;bottom:88px;width:auto;max-height:calc(100vh - 110px)}
+  .asis{left:12px;right:12px;bottom:88px;width:auto;max-height:calc(100vh - var(--header-h) - 100px);max-height:calc(100dvh - var(--header-h) - 100px)}
 }
+@media (max-height:560px){
+  .asis-chips{display:none}
+  .asis-head{padding:8px 14px}
+  .asis-log{min-height:40px;padding:8px 14px}
+  .asis-form button{width:36px;height:36px}
+  .asis-form input{padding:7px 12px}
+  .asis-form{padding:8px 14px}
+  .asis-wa{margin:0 14px 10px;padding:7px}
+}
+.asis:focus{outline:none}
 @media (prefers-reduced-motion:reduce){ .asis{animation:none} }
 @media print{ .asis{display:none!important} }
