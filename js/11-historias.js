@@ -29,8 +29,9 @@ const HIS = (() => {
   const $ = s => sv.querySelector(s);
   const card = $('.sv-card'), stage = $('.sv-stage'), segsEl = $('.sv-segs'), pauseBtn = $('.sv-pause');
   const ico = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+  // Bootstrap Icons 1.11.3 (pause-fill, play-fill), licencia MIT
+  const ICON_PAUSE = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5m5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5"/></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></svg>';
   const small = src => src.replace('w=1400', 'w=640');
   const slidesOf = s => 1 + s.fotos.length;
 

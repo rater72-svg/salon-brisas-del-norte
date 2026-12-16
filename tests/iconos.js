@@ -21,6 +21,8 @@
       const rotos = usos().filter(i => !ids.has(i));
       ck(rotos.length === 0, `en ${v} todos los íconos existen: ${[...new Set(rotos)].join(', ')}`);
     }
+    const js = await (await fetch('/js/11-historias.js?' + Date.now())).text();
+    ck(!/viewBox="0 0 24 24"/.test(js), 'los botones del visor de historias usan Bootstrap Icons');
     location.hash = '#/paquetes'; await w(120);
     const faq = $$('.faq summary');
     ck(faq.length >= 4 && faq.every(s => s.querySelector('svg[aria-hidden="true"] use[href="#i-question"]')), 'cada pregunta frecuente tiene su ícono');
