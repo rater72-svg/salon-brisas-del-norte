@@ -17,7 +17,7 @@
 .fx .g-item.in:hover img{transform:scale(1.07)}
 /* Zoom de portada */
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06) translateX(-1.5%)}}
-.hero-photos .hero-main img,.page-hero > img{animation:kenburns 20s ease-in-out infinite alternate}
+.hero-photos .hero-main img,.page-hero .ph-media img{animation:kenburns 20s ease-in-out infinite alternate}
 /* Parallax */
 .sp-over{transform:translateY(var(--py,0px));transition:transform .2s linear}
 /* Galería */
@@ -35,6 +35,25 @@
   .fx .fx-wait{opacity:1!important;transform:none!important}
   .fx .fx-title .wi,.fx .fx-img img{transform:none!important;opacity:1!important;transition:none!important}
   .fx .fx-img::before{display:none}
-  .hero-photos .hero-main img,.page-hero > img{animation:none!important}
+  .hero-photos .hero-main img,.page-hero .ph-media img{animation:none!important}
   .hero-photos .hero-over,.sp-over{transform:none!important}
+}
+
+/* ===== Portadas de página: efectos al hacer scroll =====
+   --sp va de 0 (portada completa) a 1 (portada fuera de la pantalla); lo calcula js/07-efectos.js. */
+.page-hero[data-scroll] .container{transform:translateY(calc(var(--sp,0) * -70px));opacity:calc(1 - var(--sp,0) * 1.3)}
+/* Quiénes somos: la foto baja más lento que la página */
+.page-hero[data-scroll="parallax"] .ph-media{transform:translateY(calc(var(--sp,0) * 28%))}
+/* Paquetes: la foto se acerca y se oscurece */
+.page-hero[data-scroll="zoom"] .ph-media{transform:scale(calc(1 + var(--sp,0) * .22))}
+.page-hero[data-scroll="zoom"] .ph-media::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--sp,0) * .55)}
+/* Galería: la portada se recoge como una tarjeta */
+.page-hero[data-scroll="recoger"]{clip-path:inset(calc(var(--sp,0) * 10%) calc(var(--sp,0) * 6%) 0 round calc(var(--sp,0) * 32px))}
+.page-hero[data-scroll="recoger"] .ph-media{transform:scale(calc(1 + var(--sp,0) * .08))}
+/* Contacto: la foto se desenfoca suavemente */
+.page-hero[data-scroll="enfoque"] .ph-media{transform:scale(calc(1.02 + var(--sp,0) * .06));filter:blur(calc(var(--sp,0) * 7px))}
+@media (max-width:640px){ .page-hero[data-scroll="enfoque"] .ph-media{filter:none;opacity:calc(1 - var(--sp,0) * .4)} }
+@media (prefers-reduced-motion:reduce){
+  .page-hero[data-scroll] .container,.page-hero[data-scroll] .ph-media{transform:none!important;opacity:1!important;filter:none!important}
+  .page-hero[data-scroll]{clip-path:none!important}
 }

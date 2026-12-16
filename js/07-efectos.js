@@ -100,9 +100,22 @@ const FX = (() => {
       const off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.dataset.parallax);
       el.style.setProperty('--py', Math.max(-60, Math.min(60, off)).toFixed(1) + 'px');
     });
+    portadas();
     ticking = false;
   }
-  if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+  /* Portadas de página: --sp = cuánto de la portada ya salió de la pantalla (0 a 1) */
+  function portadas(){
+    const cab = (document.querySelector('.site-header') || {}).offsetHeight || 0; // la portada empieza bajo el encabezado fijo
+    document.querySelectorAll('.view.active .page-hero[data-scroll]').forEach(h => {
+      const r = h.getBoundingClientRect();
+      h.style.setProperty('--sp', Math.max(0, Math.min(1, (cab - r.top) / Math.max(1, r.height))).toFixed(3));
+    });
+  }
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+    /* al cambiar de página puede no haber scroll: recalcular para no dejar una portada a medio efecto */
+    addEventListener('hashchange', () => requestAnimationFrame(() => requestAnimationFrame(parallax)));
+  }
 
   function init(){
     document.querySelectorAll('h1.t-serif, h2.t-serif, h1.t-bold, h2.t-bold').forEach(splitTitle);

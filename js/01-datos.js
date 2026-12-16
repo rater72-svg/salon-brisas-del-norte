@@ -60,7 +60,8 @@ const CATS = [
   { id:'exterior', label:'Área Exterior' }, { id:'noche', label:'Eventos Nocturnos' }
 ];
 const catLabel = id => CATS.find(c => c.id === id).label;
-const NAMED = { 'about-hero':U('photo-1464822759023-fed622ff2c3b'), 'about-story':PHOTOS[0].src, 'about-team':PHOTOS[5].src, 'about-garden':PHOTOS[6].src };
+const NAMED = { 'about-hero':U('photo-1464822759023-fed622ff2c3b'), 'about-story':PHOTOS[0].src, 'about-team':PHOTOS[5].src, 'about-garden':PHOTOS[6].src,
+  'pkg-hero':PHOTOS[12].src, 'gal-hero':PHOTOS[11].src, 'contact-hero':PHOTOS[6].src };
 
 /* Placeholder */
 function placeholder(label){
