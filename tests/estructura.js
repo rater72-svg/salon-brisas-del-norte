@@ -4,7 +4,8 @@ window.__prueba = (async () => {
   const html = await (await fetch('/index.html?' + Date.now())).text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   ck(doc.querySelectorAll('style').length === 0, 'index.html todavía tiene <style> en línea');
-  const inline = [...doc.querySelectorAll('script:not([src])')].filter(s => s.textContent.trim());
+  // El bloque JSON-LD es solo datos para buscadores: el navegador no lo ejecuta.
+  const inline = [...doc.querySelectorAll('script:not([src]):not([type="application/ld+json"])')].filter(s => s.textContent.trim());
   ck(inline.length === 0, 'index.html todavía tiene ' + inline.length + ' <script> en línea');
   const css = [...doc.querySelectorAll('link[rel=stylesheet]')].map(l => l.getAttribute('href')).filter(h => !/^https?:/.test(h));
   const js = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src')).filter(h => !/^https?:/.test(h));
