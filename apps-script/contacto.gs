@@ -1,9 +1,13 @@
 /* =========================================================
    FORMULARIO DE CONTACTO
    ========================================================= */
-const DESTINO = 'arnulfo.jimenez@grandecenter.org';
+/* El correo que recibe las solicitudes se guarda en Configuración del proyecto →
+   Propiedades del script, con el nombre DESTINO (así no queda escrito en el código). */
+const destino = () => PropertiesService.getScriptProperties().getProperty('DESTINO') || '';
 const REMITENTE = 'Sitio web · Salón Brisas del Norte';
-const MAX_POR_HORA = 5;
+const MAX_POR_HORA = 5;           // por correo
+const MAX_TOTAL_POR_HORA = 15;    // de todos los visitantes juntos
+const MAX_TOTAL_POR_DIA = 60;     // protege la cuota diaria de correos de Google
 const NOMBRE_HOJA = 'Solicitudes · Salón Brisas del Norte';
 const ESTADOS = ['Nueva', 'Contactado', 'Reservado', 'Descartado'];
 const PESTANA_FECHAS = 'Fechas reservadas';
@@ -14,21 +18,41 @@ const CAMPOS = [
   ['evento', 'Tipo de evento'], ['paquete', 'Paquete'], ['invitados', 'Invitados'], ['mensaje', 'Mensaje']
 ];
 const ENCABEZADOS = ['Recibida', 'Folio'].concat(CAMPOS.map(c => c[1]), ['Estado']);
+const LARGO = { nombre: 100, correo: 254, telefono: 30, fecha: 60, evento: 40, paquete: 160, invitados: 3, mensaje: 1500 };
+const EVENTOS = ['Boda', 'Quince años', 'Evento corporativo', 'Graduación', 'Reunión familiar', 'Otro'];
+const PAQUETES = ['Paquete Esencial', 'Paquete Celebración', 'Paquete Todo Incluido'];
+const VALIDO = {
+  nombre: s => s.split(/\s+/).filter(w => w.length > 1).length >= 2,
+  correo: s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s),
+  telefono: s => s.replace(/\D/g, '').length >= 8 && /^[+\d\s()-]+$/.test(s),
+  evento: s => EVENTOS.indexOf(s) >= 0,
+  paquete: s => PAQUETES.some(n => s === n || s.indexOf(n + ' (') === 0 || s.indexOf(n + ' — ') === 0),
+  invitados: s => /^\d{1,3}$/.test(s) && +s >= 1 && +s <= 200,
+  mensaje: s => s.length >= 10
+};
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return respuesta({ ok: true });
 
-  const v = k => String(p[k] || '').trim().slice(0, 2000);
+  const v = k => String(p[k] || '').trim();
   const faltan = CAMPOS.map(([k]) => k).filter(k => !v(k));
   if (faltan.length) return respuesta({ ok: false, error: 'Faltan campos: ' + faltan.join(', ') });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('correo'))) return respuesta({ ok: false, error: 'Correo no válido' });
+  const largos = CAMPOS.map(([k]) => k).filter(k => v(k).length > LARGO[k]);
+  if (largos.length) return respuesta({ ok: false, error: 'Texto demasiado largo: ' + largos.join(', ') });
+  const invalidos = Object.keys(VALIDO).filter(k => !VALIDO[k](v(k)));
+  if (invalidos.length) return respuesta({ ok: false, error: 'Revisa: ' + invalidos.join(', ') });
 
-  const cache = CacheService.getScriptCache(), clave = 'envios:' + v('correo').toLowerCase();
-  const envios = Number(cache.get(clave) || 0);
-  if (envios >= MAX_POR_HORA) return respuesta({ ok: false, error: 'Demasiados envíos, intenta más tarde' });
+  const cache = CacheService.getScriptCache();
+  const clave = 'envios:' + huella(v('correo').toLowerCase());
+  const hora = 'envios-total:' + Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd-HH');
+  const dia = 'envios-dia:' + Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd');
+  const envios = Number(cache.get(clave) || 0), totalHora = Number(cache.get(hora) || 0), totalDia = Number(cache.get(dia) || 0);
+  if (envios >= MAX_POR_HORA || totalHora >= MAX_TOTAL_POR_HORA || totalDia >= MAX_TOTAL_POR_DIA)
+    return respuesta({ ok: false, error: 'Demasiados envíos, intenta más tarde' });
 
-  let folio = v('folio') || 'BN-' + String(Date.now()).slice(-6);
+  // El folio lo genera siempre el servidor: nunca se usa el que manda el navegador.
+  let folio = 'BN-' + String(Date.now()).slice(-6);
 
   let guardada = false, hojaUrl = '';
   try { const r = guardarFila(v, folio); hojaUrl = r.url; folio = r.folio; guardada = true; } catch (err) { console.error('Hoja: ' + err); }
@@ -38,7 +62,14 @@ function doPost(e) {
 
   if (!guardada && !enviado) return respuesta({ ok: false, error: 'No se pudo registrar la solicitud' });
   cache.put(clave, String(envios + 1), 3600);
+  cache.put(hora, String(totalHora + 1), 3600);
+  cache.put(dia, String(totalDia + 1), 21600);
   return respuesta({ ok: true, folio: folio });
+}
+
+function huella(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s)
+    .map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 }
 
 /* Hoja de cálculo */
@@ -104,8 +135,10 @@ function enviarCorreo(v, folio, hojaUrl) {
     `<p style="color:#4F3B15;font-size:13px;margin-top:20px">Responde a este correo para escribirle directamente al cliente.</p></div>`;
   const texto = `Nueva solicitud de cotización (${folio})\n\n` + CAMPOS.map(([k, l]) => `${l}: ${v(k)}`).join('\n') +
     (hojaUrl ? `\n\nTodas las solicitudes: ${hojaUrl}` : '');
+  const para = destino();
+  if (!para) { console.error('Falta la propiedad DESTINO: la solicitud se guardó en la hoja pero no se envió correo.'); throw new Error('Sin DESTINO'); }
   MailApp.sendEmail({
-    to: DESTINO,
+    to: para,
     replyTo: v('correo'),
     name: REMITENTE,
     noReply: true,
@@ -289,8 +322,8 @@ function respuesta(obj) {
 
 function probarEnvio() {
   const r = doPost({ parameter: {
-    nombre: 'Prueba del sitio', correo: DESTINO, telefono: '+503 7000-0000', fecha: 'sábado, 20 de febrero de 2027',
-    evento: 'Boda', paquete: 'Paquete Celebración ($650 USD)', invitados: '100', mensaje: 'Correo de prueba del formulario.', folio: 'BN-PRUEBA'
+    nombre: 'Prueba del sitio', correo: destino(), telefono: '+503 7000-0000', fecha: 'sábado, 20 de febrero de 2027',
+    evento: 'Boda', paquete: 'Paquete Celebración ($650 USD)', invitados: '100', mensaje: 'Correo de prueba del formulario.'
   } }).getContent();
   console.log(r);
   return r;
