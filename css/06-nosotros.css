@@ -46,5 +46,31 @@
 .events-row .event-type:hover{background:var(--ice)}
 .events-row svg{width:30px;height:30px;color:var(--slate);margin:0 auto 10px;display:block}
 .events-row h3{font-size:1rem;margin:0}
-.standards{max-width:760px;margin-top:64px}
+/* Nuestros estándares: panel azul con tres tarjetas */
+.standards{margin-top:72px;border-radius:24px;padding:56px 56px 48px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--slate) 0%,#0a3375 100%)}
+.standards::after{content:"";position:absolute;right:-60px;bottom:-40px;width:340px;height:200px;pointer-events:none;opacity:.08;
+  background:var(--white);clip-path:polygon(0 100%,30% 35%,45% 60%,65% 10%,100% 100%)}
+.std-head{max-width:640px;position:relative;z-index:1}
+.standards .std-head .sec-title{color:var(--white);margin:6px 0 0}
+.standards .ed-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:0;margin:36px 0 0;position:relative;z-index:1}
+.standards .ed-rows li{display:flex;flex-direction:column;gap:20px;padding:28px 26px;border:1px solid rgba(255,255,255,.18);border-radius:20px;
+  background:rgba(255,255,255,.06);transition:transform .35s var(--ease),background-color .3s,border-color .3s}
+.standards .ed-rows li:hover{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:rgba(255,212,130,.55)}
+.std-ic{width:56px;height:56px;border-radius:16px;background:var(--gold);color:var(--ink);display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.std-ic svg{width:26px;height:26px}
+.std-n{display:block;font-size:.78rem;font-weight:800;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.standards .ed-rows h3{color:var(--white);font-size:1.18rem;margin-bottom:6px}
+.standards .ed-rows p{color:var(--ice)}
+.standards .hero-actions{position:relative;z-index:1;margin-top:36px}
+.standards .btn-dark{background:var(--gold);color:var(--ink)}
+.standards .link-arrow{color:var(--white);border-bottom-color:var(--gold)}
+.standards .link-arrow:hover{color:var(--gold)}
+@media (max-width:860px){
+  .standards{padding:40px 24px 36px;border-radius:20px}
+  .standards .ed-rows{grid-template-columns:1fr;gap:14px}
+  .standards .ed-rows li{flex-direction:row;align-items:flex-start;gap:16px;padding:20px}
+  .std-ic{width:48px;height:48px;flex:none}
+}
 .nums-4{grid-template-columns:repeat(2,1fr)}

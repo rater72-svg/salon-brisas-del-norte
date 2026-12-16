@@ -481,6 +481,7 @@ const I18N_EN = (() => {
     'Nacimos en el corazón de Chalatenango': 'Born in the <em>heart</em> of Chalatenango',
     'La montaña es parte de cada fiesta': 'The mountains are part of <em>every party</em>',
     'Un espacio, cientos de celebraciones': 'One space, <em>hundreds</em> of celebrations',
+    'Lo que cuidamos en cada evento': 'What we look after at <em>every event</em>',
     '7 años celebrando.': '7 years <span>celebrating.</span>',
     'Paquetes para cada celebración.': 'Packages for every <span>celebration.</span>',
     'Compara en detalle.': 'Compare <span>in detail.</span>',
