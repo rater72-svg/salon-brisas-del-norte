@@ -477,7 +477,7 @@ const I18N_EN = (() => {
     'Tu fiesta, en movimiento': 'Your party, <em>in motion</em>',
     'Momentos en Brisas del Norte': 'Moments at <em>Brisas del Norte</em>',
     'Lo que dicen nuestros invitados': 'What <em>our guests</em> say',
-    'Hospitalidad chalateca con vista a las montañas': '<em>Chalatenango</em> hospitality with mountain views',
+    'Hospitalidad chalateca con vista a las montañas': '<span>Chalatenango</span> hospitality with mountain views',
     'Nacimos en el corazón de Chalatenango': 'Born in the <em>heart</em> of Chalatenango',
     'La montaña es parte de cada fiesta': 'The mountains are part of <em>every party</em>',
     'Un espacio, cientos de celebraciones': 'One space, <em>hundreds</em> of celebrations',
