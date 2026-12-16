@@ -1,0 +1,36 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;background:var(--white)}
+  .cv{position:relative;width:960px;height:300px;overflow:hidden;background:var(--white)}
+  .cv svg{position:absolute;inset:0}
+  .slate{fill:var(--slate)} .gold{fill:var(--gold)} .pastel{fill:var(--pastel)} .amber{fill:var(--amber)}
+  .r{rx:var(--radius-card)}
+  .txt{position:absolute;left:48px;bottom:40px;width:420px}
+  .name{font-family:var(--font-serif);font-weight:300;font-size:64px;line-height:.95;letter-spacing:-.02em;color:var(--ink);margin:0}
+  .tag{font-family:var(--font-sans);font-size:14px;color:var(--earth);margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="cv">
+  <svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+    <!-- blocks: slate 320×300 slab bleeding top/right/bottom (x 640); gold 112×112 and pastel 104×72 — radius-card corners
+         arrangement: one tall slab with satellites, stepping down toward the slab like the site's sections stepping into its slate bands
+         pattern: literal motif — the zigzag mountain ridge the site uses between sections (pastel back ridge, amber front ridge) cut across the slab; chosen because the README names the ridge as the brand's own graphic
+         steps & radii: gutter 24 between blocks, radius-card 20 on satellites, ridge peaks on a 40px pitch -->
+    <rect class="pastel r" x="512" y="40" width="104" height="72"/>
+    <rect class="gold r" x="504" y="136" width="112" height="112"/>
+    <rect class="slate" x="640" y="0" width="320" height="300"/>
+    <path class="pastel" d="M640 236 L680 196 L720 224 L760 178 L800 218 L840 186 L880 230 L920 190 L960 214 L960 300 L640 300 Z"/>
+    <path class="amber" d="M640 266 L676 236 L716 258 L756 226 L796 256 L836 232 L876 262 L916 236 L960 254 L960 300 L640 300 Z"/>
+  </svg>
+  <div class="txt">
+    <h1 class="name">Salón Brisas<br>del Norte</h1>
+    <p class="tag">Salón de eventos con vista a la sierra · Chalatenango, El Salvador</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,360 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-14T20:10:00Z"
+  },
+  "title": "Kit de marca · Salón Brisas del Norte",
+  "namespace": "BrisasDelNorte",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Icons"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "logo.png",
+        "logo-original.jpg",
+        "logo-marca.webp",
+        "logo-intro.webp",
+        "favicon.png",
+        "favicon-32.png",
+        "apple-touch-icon.png"
+      ],
+      "files": {
+        "logo.png": {
+          "name": "logo.png",
+          "blob": "5b94311c160ca0b9da0b0dd7ebcad8ac",
+          "size": 477021,
+          "type": "image/png"
+        },
+        "logo-original.jpg": {
+          "name": "logo-original.jpg",
+          "blob": "845c8d6c49f584b607bc936b230ebdd0",
+          "size": 140129,
+          "type": "image/jpeg"
+        },
+        "logo-marca.webp": {
+          "name": "logo-marca.webp",
+          "blob": "407b2b437f28ed51b9571cd9b856f277",
+          "size": 14446,
+          "type": "image/webp"
+        },
+        "logo-intro.webp": {
+          "name": "logo-intro.webp",
+          "blob": "d8ea96ad9363bb8ca7afcecb0bdf46c2",
+          "size": 71576,
+          "type": "image/webp"
+        },
+        "favicon.png": {
+          "name": "favicon.png",
+          "blob": "b15628660d9a27edbf87d67e9ce9a5ab",
+          "size": 4224,
+          "type": "image/png"
+        },
+        "favicon-32.png": {
+          "name": "favicon-32.png",
+          "blob": "7c0f239d4f9e17a4bb87f448631aa129",
+          "size": 1713,
+          "type": "image/png"
+        },
+        "apple-touch-icon.png": {
+          "name": "apple-touch-icon.png",
+          "blob": "e29a552f81228599b9b68846aadd7d90",
+          "size": 14912,
+          "type": "image/png"
+        }
+      }
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "brief.svg",
+        "cal-check.svg",
+        "cal.svg",
+        "cap.svg",
+        "car.svg",
+        "cash-stack.svg",
+        "cash.svg",
+        "chair.svg",
+        "chat.svg",
+        "check.svg",
+        "clipboard.svg",
+        "clock.svg",
+        "crown.svg",
+        "fb.svg",
+        "grid.svg",
+        "heart.svg",
+        "home.svg",
+        "ig.svg",
+        "left.svg",
+        "mail.svg",
+        "mountain.svg",
+        "phone.svg",
+        "piggy.svg",
+        "pin.svg",
+        "question.svg",
+        "repeat.svg",
+        "right.svg",
+        "shield.svg",
+        "snow.svg",
+        "sound.svg",
+        "spark.svg",
+        "star.svg",
+        "tree.svg",
+        "truck.svg",
+        "tt.svg",
+        "users.svg",
+        "wa.svg",
+        "x.svg"
+      ],
+      "files": {
+        "mountain.svg": {
+          "name": "mountain.svg",
+          "blob": "a93a33969f3a5372371cee3098a98a67",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "brief.svg": {
+          "name": "brief.svg",
+          "blob": "7f2b59e9ab84f1e13c43eb836e171f40",
+          "size": 507,
+          "type": "image/svg+xml"
+        },
+        "cal-check.svg": {
+          "name": "cal-check.svg",
+          "blob": "2a9e6896f0e26589ea299935a10241d1",
+          "size": 427,
+          "type": "image/svg+xml"
+        },
+        "cal.svg": {
+          "name": "cal.svg",
+          "blob": "98cf06f9fa594522ddde777eeef671bc",
+          "size": 384,
+          "type": "image/svg+xml"
+        },
+        "cap.svg": {
+          "name": "cap.svg",
+          "blob": "996478bc2bc6af6ccceeba8bcd76b99c",
+          "size": 568,
+          "type": "image/svg+xml"
+        },
+        "car.svg": {
+          "name": "car.svg",
+          "blob": "e773e75cdaddf4b1fb6440ac3e071d35",
+          "size": 1185,
+          "type": "image/svg+xml"
+        },
+        "cash-stack.svg": {
+          "name": "cash-stack.svg",
+          "blob": "5a25ad57267644b142abe63881be2c40",
+          "size": 333,
+          "type": "image/svg+xml"
+        },
+        "cash.svg": {
+          "name": "cash.svg",
+          "blob": "b2c4cc2a11b61f9276a27d79efb96ab2",
+          "size": 907,
+          "type": "image/svg+xml"
+        },
+        "chair.svg": {
+          "name": "chair.svg",
+          "blob": "98a82e723662a10c64c48e28f64c81ca",
+          "size": 2947,
+          "type": "image/svg+xml"
+        },
+        "chat.svg": {
+          "name": "chat.svg",
+          "blob": "b9f34b16f06fbd1088ea00d63253833c",
+          "size": 654,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "d835255b8dc1d62ebabdfa0c33aabc46",
+          "size": 330,
+          "type": "image/svg+xml"
+        },
+        "clipboard.svg": {
+          "name": "clipboard.svg",
+          "blob": "1b4e393e2ebd346989fb2a211d6493f9",
+          "size": 609,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "name": "clock.svg",
+          "blob": "90a18c0e4147fbdc32cb5e59752a6ce7",
+          "size": 274,
+          "type": "image/svg+xml"
+        },
+        "crown.svg": {
+          "name": "crown.svg",
+          "blob": "e43afc844e5d570040f2c32f52c27991",
+          "size": 453,
+          "type": "image/svg+xml"
+        },
+        "fb.svg": {
+          "name": "fb.svg",
+          "blob": "b5a44c35221aec8c884ada9ada52671a",
+          "size": 404,
+          "type": "image/svg+xml"
+        },
+        "grid.svg": {
+          "name": "grid.svg",
+          "blob": "2254ae08a423a3cbc26d636c5ab308fa",
+          "size": 724,
+          "type": "image/svg+xml"
+        },
+        "heart.svg": {
+          "name": "heart.svg",
+          "blob": "56daf72eb1205362b524ab98881760ee",
+          "size": 430,
+          "type": "image/svg+xml"
+        },
+        "home.svg": {
+          "name": "home.svg",
+          "blob": "d06a2775a86ca00b4e37af125074a389",
+          "size": 387,
+          "type": "image/svg+xml"
+        },
+        "ig.svg": {
+          "name": "ig.svg",
+          "blob": "36d0ae856db8976079db7657cfbe1714",
+          "size": 1564,
+          "type": "image/svg+xml"
+        },
+        "left.svg": {
+          "name": "left.svg",
+          "blob": "a0ed5b3130aece2571ca92e6431ce597",
+          "size": 253,
+          "type": "image/svg+xml"
+        },
+        "mail.svg": {
+          "name": "mail.svg",
+          "blob": "b5e29040e1c7a5f4ce837aeff7520a2d",
+          "size": 390,
+          "type": "image/svg+xml"
+        },
+        "phone.svg": {
+          "name": "phone.svg",
+          "blob": "6d4ef916d71d983e567ab6b134562db4",
+          "size": 808,
+          "type": "image/svg+xml"
+        },
+        "piggy.svg": {
+          "name": "piggy.svg",
+          "blob": "3ae9b36f9fa04765f563a290cc1162bb",
+          "size": 1508,
+          "type": "image/svg+xml"
+        },
+        "pin.svg": {
+          "name": "pin.svg",
+          "blob": "5f530857e0f3555894ef2a8d537f93cc",
+          "size": 430,
+          "type": "image/svg+xml"
+        },
+        "question.svg": {
+          "name": "question.svg",
+          "blob": "46f21cccd68e0ec6f259ed78b6616b5f",
+          "size": 674,
+          "type": "image/svg+xml"
+        },
+        "repeat.svg": {
+          "name": "repeat.svg",
+          "blob": "6cebfbb411a0ada9bae7b992ab31a979",
+          "size": 529,
+          "type": "image/svg+xml"
+        },
+        "right.svg": {
+          "name": "right.svg",
+          "blob": "9f5423dabb027d11863793ca834bd146",
+          "size": 254,
+          "type": "image/svg+xml"
+        },
+        "shield.svg": {
+          "name": "shield.svg",
+          "blob": "bb7cdc5802f55473573db99fb1401405",
+          "size": 1026,
+          "type": "image/svg+xml"
+        },
+        "snow.svg": {
+          "name": "snow.svg",
+          "blob": "a4db511592a40837669f4e8bb9d4eb7d",
+          "size": 925,
+          "type": "image/svg+xml"
+        },
+        "sound.svg": {
+          "name": "sound.svg",
+          "blob": "7b5585dec63d56c9cbde9e378f508f0f",
+          "size": 427,
+          "type": "image/svg+xml"
+        },
+        "spark.svg": {
+          "name": "spark.svg",
+          "blob": "63028c0a8ddb8ba0be5baadb6ebd369d",
+          "size": 970,
+          "type": "image/svg+xml"
+        },
+        "star.svg": {
+          "name": "star.svg",
+          "blob": "91247ae9641d15b3575b77220edcc1d5",
+          "size": 367,
+          "type": "image/svg+xml"
+        },
+        "tree.svg": {
+          "name": "tree.svg",
+          "blob": "ae3babd8f8a4c99354b3e5e25d497f55",
+          "size": 552,
+          "type": "image/svg+xml"
+        },
+        "truck.svg": {
+          "name": "truck.svg",
+          "blob": "7a0dc6c396cb8521bcc79169fe8790b8",
+          "size": 608,
+          "type": "image/svg+xml"
+        },
+        "tt.svg": {
+          "name": "tt.svg",
+          "blob": "93246c53291db49e2a82e52bfaaf0742",
+          "size": 246,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "name": "users.svg",
+          "blob": "cbf6f09ba75c14588ba1717bbaaa1710",
+          "size": 669,
+          "type": "image/svg+xml"
+        },
+        "wa.svg": {
+          "name": "wa.svg",
+          "blob": "054871a7b1a242d6b1f314b409475039",
+          "size": 1158,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "name": "x.svg",
+          "blob": "04a34a47229aeabd5b88489b21d79dfb",
+          "size": 281,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-16T15:05:00Z",
+    "via": "Claude Code · rater72-svg/salon-brisas-del-norte@6a14b4b",
+    "note": "Íconos: pasan a Bootstrap Icons (37), salvo la montaña de la marca."
+  }
+}

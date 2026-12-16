@@ -1,0 +1,43 @@
+/* Kit de marca · Salón Brisas del Norte — generated from tokens.json */
+:root, [data-theme="light"] {
+  --ice: #eaf2ff;
+  --pastel: #add0ff;
+  --sky: #ffd482;
+  --steel: #8f5e01;
+  --slate: #003e8f;
+  --gold: #ffd482;
+  --amber: #8f5e01;
+  --earth: #4f3b15;
+  --white: #ffffff;
+  --ink: #14243a;
+  --ink-2: var(--earth);
+  --line: #e3eaf5;
+  --shadow: 0 6px 24px rgba(20,36,58,.08);
+  --shadow-lg: 0 14px 40px rgba(20,36,58,.14);
+}
+:root {
+  --max: 1200px;
+  --header-h: 76px;
+  --gutter: 24px;
+  --gap-cards: 20px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-btn: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.portada { font-family: var(--font-serif); font-size: 59.2px; line-height: 1.06; font-weight: 300; letter-spacing: -0.02em; }
+.titulo-pagina { font-family: var(--font-serif); font-size: 64px; line-height: 1.06; font-weight: 300; letter-spacing: -0.02em; }
+.titulo-seccion { font-family: var(--font-serif); font-size: 46.4px; line-height: 1.06; font-weight: 300; letter-spacing: -0.02em; }
+.cita { font-family: var(--font-serif); font-size: 20px; line-height: 1.45; font-weight: 400; font-style: italic; }
+.titulo-datos { font-family: var(--font-sans); font-size: 60.8px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.precio { font-family: var(--font-sans); font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.encabezado-1 { font-family: var(--font-sans); font-size: 41.6px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
+.encabezado-2 { font-family: var(--font-sans); font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
+.encabezado-3 { font-family: var(--font-sans); font-size: 18.4px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+.cuerpo { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; }
+.chip-texto { font-family: var(--font-sans); font-size: 14.4px; line-height: 1.6; font-weight: 600; }
+.antetitulo { font-family: var(--font-sans); font-size: 11px; line-height: 1.6; font-weight: 700; letter-spacing: 0.24em; }
+.etiqueta { font-family: var(--font-sans); font-size: 12.48px; line-height: 1.6; font-weight: 700; letter-spacing: 0.08em; }
