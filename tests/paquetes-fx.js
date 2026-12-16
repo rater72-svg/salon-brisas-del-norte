@@ -21,17 +21,18 @@ window.__prueba = (async () => {
   ck($$('#pkgGrid .pkg li').every(li => getComputedStyle(li).opacity === '1'), 'listas de servicios visibles');
   ck($$('#pkgGrid .pkg-amount').every(a => getComputedStyle(a).color === getComputedStyle(a.closest('.pkg')).color), 'precio con el color de texto de su tarjeta (legible)');
 
-  // Brillo
+  // Al pasar el cursor: solo crece un poco (sin inclinación ni brillo que siga al mouse)
   const card = $('#pkgGrid .pkg.tier-1');
-  ck(!!card.querySelector('.pkg-glare'), 'capa de brillo en cada tarjeta');
+  ck(!card.querySelector('.pkg-glare'), 'sin capa de brillo que siga al cursor');
   const r = card.getBoundingClientRect();
   card.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + 10, clientY: r.top + 10, pointerType: 'mouse' }));
   await w(60);
-  ck(/rotateX/.test(card.style.transform), 'inclinación 3D al mover el cursor');
-  ck(card.style.getPropertyValue('--mx') !== '', 'brillo sigue al cursor (--mx)');
-  card.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true, pointerType: 'mouse' }));
-  await w(60);
-  ck(!/rotateX/.test(card.style.transform), 'vuelve a su lugar al salir el cursor');
+  ck(!card.style.transform && !card.style.getPropertyValue('--mx'), 'mover el cursor no inclina la tarjeta');
+  const reglas = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } });
+  const hover = sel => (reglas.find(x => x.selectorText === sel) || {}).style || {};
+  ck(hover('.pkg:hover').transform === 'scale(1.03)', 'al pasar el cursor la tarjeta crece un poco: ' + hover('.pkg:hover').transform);
+  ck(hover('.pkg.tier-2:hover').transform === 'scale(1.06)', 'el paquete popular crece desde su tamaño destacado: ' + hover('.pkg.tier-2:hover').transform);
+  ck(/transform/.test(getComputedStyle(card).transitionProperty) && parseFloat(getComputedStyle(card).transitionDuration) > 0, 'el cambio de tamaño es suave');
 
   // Paquete popular
   const pop = $('#pkgGrid .pkg.tier-2');

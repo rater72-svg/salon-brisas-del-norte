@@ -45,31 +45,7 @@ const PK = (() => {
     io.observe(grid);
   }
 
-  /* Inclinación y brillo */
-  function tilt(e){
-    if (e.pointerType !== 'mouse' || animating) return;
-    const card = e.currentTarget, r = card.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-    const s = card.classList.contains('tier-2') && wide() ? 1.03 : 1;
-    card.style.transition = 'transform .08s linear';
-    card.style.transform = `perspective(1000px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg) translateY(-8px) scale(${s})`;
-    card.style.setProperty('--mx', ((nx + .5) * 100).toFixed(1) + '%');
-    card.style.setProperty('--my', ((ny + .5) * 100).toFixed(1) + '%');
-    card.style.setProperty('--tx', (-nx * 18).toFixed(1));
-    card.style.setProperty('--ty', (-ny * 18).toFixed(1));
-  }
-  function untilt(e){
-    const card = e.currentTarget;
-    card.style.transition = '';
-    card.style.transform = '';
-    card.style.setProperty('--tx', 0); card.style.setProperty('--ty', 0);
-  }
-  function init(){
-    if (!on) return;
-    grid.querySelectorAll('.pkg').forEach(card => {
-      card.addEventListener('pointermove', tilt);
-      card.addEventListener('pointerleave', untilt);
-    });
-  }
+  /* Al pasar el cursor solo crecen un poco (CSS, .pkg:hover); ya no se inclinan ni llevan brillo */
+  function init(){}
   return { init, replay };
 })();

@@ -5,7 +5,6 @@ function renderPackages(){
   const ico = id => `<svg><use href="#${id}"/></svg>`;
   document.getElementById('pkgGrid').innerHTML = PACKAGES.map((p, i) => `
     <article class="pkg ${p.tier}" aria-label="${p.name}">
-      <span class="pkg-glare" aria-hidden="true"></span>
       ${p.popular ? '<span class="badge">★ El más popular</span>' : ''}
       <span class="tag">${p.tag}</span>
       <h3>${p.name}</h3>

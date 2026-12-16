@@ -3,10 +3,10 @@
    ========================================================= */
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
 .pkg{position:relative;border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
-.pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.pkg:hover{transform:scale(1.03);box-shadow:var(--shadow-lg)}
 .pkg.tier-1{background:var(--ice);border:1.5px solid var(--pastel)}
 .pkg.tier-2{background:var(--slate);color:var(--white);box-shadow:0 18px 40px rgba(0,62,143,.4);transform:scale(1.03)}
-.pkg.tier-2:hover{transform:scale(1.03) translateY(-6px)}
+.pkg.tier-2:hover{transform:scale(1.06)}
 .pkg.tier-3{background:var(--pastel);border:1.5px solid var(--sky)}
 .pkg .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);font-size:.78rem;font-weight:800;
   letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
@@ -17,7 +17,7 @@
 .pkg{overflow:hidden}
 .pkg-num{position:absolute;right:18px;top:6px;font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:6rem;line-height:1;opacity:.14;pointer-events:none}
 .pkg.tier-2{overflow:visible}
-.pkg > *:not(.pkg-num):not(.badge):not(.pkg-glare){position:relative}
+.pkg > *:not(.pkg-num):not(.badge){position:relative}
 .pkg .price small{font-size:1rem;font-weight:600}
 .pkg .specs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
 .pkg .spec{background:var(--white);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center}
