@@ -20,6 +20,13 @@
     ck(R('¿Dónde quedan?').id === 'ubicacion' && /3ª Avenida Sur #14/.test(R('¿Dónde quedan?').texto), 'ubicación con la dirección');
     ck(/\$60/.test(R('¿Cuánto cuesta la hora extra?').texto), 'hora extra $60: ' + R('¿Cuánto cuesta la hora extra?').id);
     ck(R('¿si cancelo me devuelven el anticipo?').id === 'cancelacion', 'cancelación');
+    for (const q of ['¿Hasta qué hora puede durar la fiesta?', 'a que hora termina el evento', '¿A qué hora hay que cerrar?', 'hora de cierre', '¿Podemos seguir hasta las 2 de la mañana?']) {
+      const c = R(q); ck(c.id === 'horas' && /1:00 a\.m\./.test(c.texto), 'hora de cierre 1:00 a.m. («' + q + '»): ' + c.id);
+    }
+    ck(/1:00 a\.m\./.test(R('¿Cuánto cuesta la hora extra?').texto), 'la respuesta de horas menciona el cierre');
+    for (const [q, l] of [['what time can I visit the venue', 'en'], ['¿hasta qué hora atienden por teléfono?', 'es'], ['¿cuándo cierran las reservas para diciembre?', 'es'], ['¿A qué hora puedo visitar el salón?', 'es']]) {
+      ck(R(q, l).id !== 'horas', 'no es la hora de cierre: ' + q + ' → ' + R(q, l).id);
+    }
     r = R('Somos como 45 personas');
     ck(r.id === 'invitados' && /Paquete Esencial/.test(r.texto) && r.texto.includes('$350') && !/Pendiente/.test(r.texto), '45 invitados → Esencial $350: ' + r.texto);
     r = R('cuanto cuesta para 80 personas');
@@ -35,6 +42,7 @@
     ck(r.id === 'precios' && /Essential Package/.test(r.texto) && !/Paquete/.test(r.texto), 'en inglés responde en inglés: ' + r.texto);
     ck(R('¿cuánto cuesta?', 'en').id === 'precios' && /Essential Package/.test(R('¿cuánto cuesta?', 'en').texto), 'pregunta en español con el sitio en inglés');
     ck(/Quote pending/.test(R('80 guests', 'en').texto), '80 guests → Quote pending');
+    for (const q of ['what time does the party have to end', 'how late can we stay']) { const c = R(q, 'en'); ck(c.id === 'horas' && /1:00 a\.m\./.test(c.texto), 'closing time in English («' + q + '»): ' + c.id); }
     /* Casos de la revisión */
     ['puedo traer cohetes', 'se puede llevar pirotecnia', 'can i bring fireworks'].forEach(q =>
       ck(R(q, /bring/.test(q) ? 'en' : 'es').id === 'reglas', 'prohibido, no «sí»: ' + q + ' → ' + R(q).id));
