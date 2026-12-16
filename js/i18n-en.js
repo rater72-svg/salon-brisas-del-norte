@@ -190,8 +190,13 @@ const I18N_EN = (() => {
     'Claro. Agenda tu visita de lunes a sábado de 8:00 a.m. a 6:00 p.m. (hora de El Salvador) por WhatsApp al +503 7845-9210.':
       'Of course. Schedule your visit Monday through Saturday, 8:00 a.m. to 6:00 p.m. (El Salvador time), on WhatsApp at +503 7845-9210.',
     'Leer las políticas de reserva': 'Read the booking policies',
-    'Filtra por categoría y haz clic en cualquier foto para verla en pantalla completa.': 'Filter by category and click any photo to see it full screen.',
+    'Filtra por categoría, pasa las páginas y haz clic en cualquier foto para verla en pantalla completa.': 'Filter by category, flip through the pages and click any photo to see it full screen.',
     'Filtrar fotos por categoría': 'Filter photos by category',
+    'Galería de fotos': 'Photo gallery',
+    'carrusel': 'carousel',
+    'diapositiva': 'slide',
+    'Página anterior': 'Previous page',
+    'Página siguiente': 'Next page',
     'Experiencias vividas': 'Real experiences',
     'Así celebraron algunos de nuestros clientes. Toca un círculo para ver su historia completa o pasa el cursor sobre un video para verlo en movimiento.':
       'This is how some of our clients celebrated. Tap a circle to see their full story, or hover over a video to watch it play.',
@@ -512,6 +517,8 @@ const I18N_EN = (() => {
     [/^(Paquete .+) \((\$[\d,]+) USD\)$/, (m, tx) => nombre(m[1], tx) + ' (' + m[2] + ' USD)'],
     [/^Ver foto: (.+)$/, (m, tx) => 'View photo: ' + nombre(m[1], tx)],
     [/^Ampliar foto: (.+)$/, (m, tx) => 'Enlarge photo: ' + nombre(m[1], tx)],
+    [/^Página (\d+) de (\d+)$/, m => 'Page ' + m[1] + ' of ' + m[2]],
+    [/^Ir a la página (\d+)$/, m => 'Go to page ' + m[1]],
     [/^Ver la historia de (.+)$/, (m, tx) => 'View ' + nombre(m[1], tx) + '’s story'],
     [/^Abrir historia: (.+), (.+)$/, (m, tx) => 'Open story: ' + nombre(m[1], tx) + ', ' + nombre(m[2], tx)],
     [/^Historia de (.+)$/, (m, tx) => nombre(m[1], tx) + '’s story'],

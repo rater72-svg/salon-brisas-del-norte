@@ -52,7 +52,6 @@
   .pkg-picker{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .lb-stage{padding:0 8px;gap:6px}
-  .g-item:nth-child(5n+1){grid-column:auto}
   .contact-info{padding:16px}
   .lb-btn{width:42px;height:42px}
   .hero-photos{height:300px}

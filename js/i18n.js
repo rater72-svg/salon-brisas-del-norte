@@ -2,7 +2,7 @@
    IDIOMA
    ========================================================= */
 const I18N = (() => {
-  const ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
+  const ATTRS = ['placeholder', 'aria-label', 'aria-roledescription', 'alt', 'title'];
   const TITULOS = 'h1.t-serif, h2.t-serif, h1.t-bold, h2.t-bold';
   const SALTAR = '[data-i18n-skip], script, style, textarea, input, select option[data-i18n-skip], [data-i18n-html], .fx-title';
   const norm = s => s.replace(/\s+/g, ' ').trim();

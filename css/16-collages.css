@@ -33,19 +33,10 @@
 .ac-badge b{display:block;font-size:1.35rem;letter-spacing:0;order:2}
 .about-collage .sp-note{left:0;bottom:0}
 
-/* Galería */
-.gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
-.gallery .g-item{aspect-ratio:auto;height:100%}
-.gallery .g-item:nth-child(8n+1){grid-column:span 2;grid-row:span 2}
-.gallery .g-item:nth-child(8n+4){grid-row:span 2}
-.gallery .g-item:nth-child(8n+6){grid-column:span 2}
-.gallery .g-item:nth-child(8n+7){grid-row:span 2}
 
 @media (max-width:860px){
   .hero-photos .hero-top{right:20px;top:20px;width:120px;height:90px;border-width:5px!important}
   .moments{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-template-areas:"a a" "a a" "b c" "d c" "e f"}
-  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
-  .gallery .g-item:nth-child(8n+6){grid-column:span 2}
 }
 @media (max-width:600px){
   .about-collage{grid-template-rows:180px 130px 100px}
