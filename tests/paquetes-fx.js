@@ -33,6 +33,13 @@ window.__prueba = (async () => {
   ck(hover('.pkg:hover').transform === 'scale(1.03)', 'al pasar el cursor la tarjeta crece un poco: ' + hover('.pkg:hover').transform);
   ck(hover('.pkg.tier-2:hover').transform === 'scale(1.06)', 'el paquete popular crece desde su tamaño destacado: ' + hover('.pkg.tier-2:hover').transform);
   ck(/transform/.test(getComputedStyle(card).transitionProperty) && parseFloat(getComputedStyle(card).transitionDuration) > 0, 'el cambio de tamaño es suave');
+  // Nitidez: sin capa 3D ni will-change, que hacen que el texto se vea borroso al crecer
+  ck(getComputedStyle(card).willChange === 'auto', 'la tarjeta no usa will-change: ' + getComputedStyle(card).willChange);
+  ck(getComputedStyle(card).transformStyle === 'flat' && getComputedStyle($('#pkgGrid')).perspective === 'none', 'sin espacio 3D en las tarjetas');
+  // Al pasar el cursor no cambia nada más: ni sombra, ni destello del botón, ni íconos que giran
+  const h1 = hover('.pkg:hover');
+  ck(!h1.boxShadow && !h1.filter, 'al pasar el cursor no aparece sombra ni desenfoque');
+  ck(!reglas.some(x => /\.pkg:hover \.btn::after|\.pkg li:hover svg/.test(x.selectorText || '')), 'sin destello del botón ni íconos que giran al pasar el cursor');
 
   // Paquete popular
   const pop = $('#pkgGrid .pkg.tier-2');

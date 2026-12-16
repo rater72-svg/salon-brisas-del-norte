@@ -2,8 +2,9 @@
    7. PAQUETES
    ========================================================= */
 .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-.pkg{position:relative;border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
-.pkg:hover{transform:scale(1.03);box-shadow:var(--shadow-lg)}
+.pkg{position:relative;border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease)}
+/* Al pasar el cursor, únicamente crece un poco (sin capa 3D ni will-change: así el texto se mantiene nítido) */
+.pkg:hover{transform:scale(1.03)}
 .pkg.tier-1{background:var(--ice);border:1.5px solid var(--pastel)}
 .pkg.tier-2{background:var(--slate);color:var(--white);box-shadow:0 18px 40px rgba(0,62,143,.4);transform:scale(1.03)}
 .pkg.tier-2:hover{transform:scale(1.06)}

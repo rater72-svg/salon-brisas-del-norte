@@ -2,9 +2,7 @@
    15. TARJETAS DE PAQUETES
    ========================================================= */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-.pkg-grid{perspective:1400px}
 .pkg .t-bold > .pkg-amount{color:inherit}
-.pkg{transform-style:preserve-3d;will-change:transform}
 /* Paquete popular */
 .pkg.tier-2::before{content:"";position:absolute;inset:-3px;border-radius:23px;padding:3px;pointer-events:none;
   background:conic-gradient(from var(--ang),var(--ice),var(--steel) 25%,var(--white) 50%,var(--pastel) 75%,var(--ice));
@@ -14,16 +12,7 @@
 .pkg.tier-2{animation:pk-glow 3.2s ease-in-out infinite}
 @keyframes pk-glow{0%,100%{box-shadow:0 18px 40px rgba(0,62,143,.35)}50%{box-shadow:0 22px 60px rgba(0,62,143,.6),0 0 0 6px rgba(173,208,255,.35)}}
 @keyframes pk-float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
-/* Destello del botón */
-.pkg .btn{position:relative;overflow:hidden}
-.pkg .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
-  transform:translateX(-120%);transition:transform .8s var(--ease);pointer-events:none}
-.pkg:hover .btn::after{transform:translateX(120%)}
-/* Íconos de la lista */
-.pkg li svg{transition:transform .35s var(--ease)}
-.pkg li:hover svg{transform:scale(1.25) rotate(-8deg)}
 .pk-anim:not(.pk-in) .pkg,.pk-anim:not(.pk-in) .pkg li,.pk-anim:not(.pk-in) .pkg .spec{opacity:0}
 @media (prefers-reduced-motion:reduce){
   .pkg.tier-2,.pkg.tier-2::before,.pkg .badge{animation:none!important}
-  .pkg .btn::after{display:none}
 }

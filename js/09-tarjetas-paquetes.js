@@ -15,7 +15,7 @@ const PK = (() => {
     anime.set([...cards, ...items, ...specs], { opacity: 0 });
     grid.classList.add('pk-in');
     animating = true;
-    anime({ targets: cards, translateY: [90, 0], rotateX: [22, 0], opacity: [0, 1],
+    anime({ targets: cards, perspective: [1000, 1000], translateY: [90, 0], rotateX: [22, 0], opacity: [0, 1],
             scale: el => [.88, el.classList.contains('tier-2') && wide() ? 1.03 : 1],
             duration: 1300, delay: anime.stagger(170), easing: 'easeOutExpo',
             complete: () => { cards.forEach(c => { c.style.transform = ''; }); animating = false; } });
