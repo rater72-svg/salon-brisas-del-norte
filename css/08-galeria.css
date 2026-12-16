@@ -14,15 +14,22 @@
 .g-item .g-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:var(--white);font-weight:700;font-size:.92rem;
   background:linear-gradient(180deg,transparent,rgba(20,36,58,.82))}
 .g-item .g-tag{position:absolute;top:12px;left:12px;background:var(--white);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,36,58,.94);display:none;flex-direction:column}
-.lightbox.open{display:flex;animation:fadeIn .3s}
+/* Abre y cierra con fundido y escala (250 ms); cerrado queda oculto e inalcanzable con visibility */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,36,58,.94);display:flex;flex-direction:column;
+  visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .25s}
+.lightbox.open{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s}
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
+  .lightbox{background:rgba(20,36,58,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:var(--white)}
-.lb-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:var(--white);display:grid;place-items:center;transition:.2s}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:var(--white);display:grid;place-items:center;transition:background-color .2s,border-color .2s}
 .lb-btn:hover{background:var(--slate);border-color:var(--slate)}
 .lightbox :focus-visible{outline-color:var(--ice)}
 .lb-btn svg{width:22px;height:22px}
 .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;min-height:0}
-.lb-figure{margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-height:100%;min-width:0}
+.lb-figure{margin:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-height:100%;min-width:0;
+  transform:scale(.96);transition:transform .25s var(--ease)}
+.lightbox.open .lb-figure{transform:none}
 .lb-figure img{max-width:100%;max-height:72vh;border-radius:12px;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .lb-figure figcaption{color:var(--white);text-align:center;margin-top:16px;max-width:680px}
 .lb-figure figcaption b{display:block;font-size:1.1rem}

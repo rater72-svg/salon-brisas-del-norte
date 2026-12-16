@@ -3,10 +3,13 @@
    ========================================================= */
 const VID = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Empiezan pausados con «movimiento reducido» o con el ahorro de datos del teléfono:
+     así no gastan datos móviles hasta que el cliente toca reproducir. */
+  const pausaInicial = () => reduce || !!(navigator.connection && navigator.connection.saveData);
   const items = [...document.querySelectorAll('[data-vid]')].map(box => ({
     box, v: box.querySelector('video'), btn: box.querySelector('.vid-toggle'),
     bar: box.querySelector('.vid-progress'), visible: false,
-    user: reduce
+    user: pausaInicial()
   }));
 
   function setBtn(s){
@@ -67,5 +70,5 @@ const VID = (() => {
     });
     requestAnimationFrame(progress);
   }
-  return { init, replay };
+  return { init, replay, pausaInicial };
 })();

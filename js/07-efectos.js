@@ -48,7 +48,7 @@ const FX = (() => {
 
   /* Aparición al hacer scroll */
   const GRUPOS = '.listing-body .ed-rows, .amenities, .listing-body .chips, .book-steps, #miniPkgs, #reviews .cards-3, .nums, .ed-cols, .events-row, .standards .ed-rows, .faq, .contact-info';
-  const SUELTOS = '.split-head p.muted, .listing-body .lead';
+  const SUELTOS = '.split-head p.muted, .listing-body .lead, .hero-panel > .kicker, .hero-panel > p, .hero-panel > .hero-actions';
   const ioSubir = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(entries => {
     if (document.documentElement.classList.contains('intro-on')) return;
     entries.forEach(e => { if (e.isIntersecting) { ioSubir.unobserve(e.target); mostrar(e.target); } });
@@ -61,7 +61,7 @@ const FX = (() => {
   }
   function mostrar(el){
     piezas(el).forEach((p, i) => {
-      const turno = p.fxTurno, retraso = Math.min(i, 6) * 90;
+      const turno = p.fxTurno, retraso = (parseInt(p.dataset.fxDelay, 10) || 0) + Math.min(i, 6) * 90;
       p.style.setProperty('--fxd', retraso + 'ms');
       p.classList.add('fx-go');
       void p.offsetWidth;

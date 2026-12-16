@@ -22,7 +22,7 @@ window.__prueba = (async () => {
     const sizes = new Set(mom.map(m => { const r = m.getBoundingClientRect(); return Math.round(r.width / 10) + 'x' + Math.round(r.height / 10); }));
     ck(sizes.size >= 3, 'Momentos usa 3+ tamaños de recuadro: ' + [...sizes]);
     mom[0].click(); await w(250);
-    ck($('#lightbox') && getComputedStyle($('#lightbox')).display !== 'none', 'Momentos abre el lightbox');
+    ck($('#lightbox') && $('#lightbox').classList.contains('open') && getComputedStyle($('#lightbox')).visibility === 'visible', 'Momentos abre el lightbox');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await w(150);
   }
 

@@ -16,8 +16,8 @@
 .fx .g-item.done img{transition:transform .5s var(--ease)}
 .fx .g-item.in:hover img{transform:scale(1.07)}
 /* Zoom de portada */
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.hero-photos .hero-main img,.page-hero > img{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06) translateX(-1.5%)}}
+.hero-photos .hero-main img,.page-hero > img{animation:kenburns 20s ease-in-out infinite alternate}
 /* Parallax */
 .sp-over{transform:translateY(var(--py,0px));transition:transform .2s linear}
 /* Galería */
