@@ -2,7 +2,8 @@
    10. LEGALES
    ========================================================= */
 .legal{max-width:820px;margin:0 auto}
-.legal h2{font-size:1.25rem;margin-top:32px}
+.legal h2{font-size:1.25rem;margin-top:32px;display:flex;align-items:center;gap:10px}
+.legal h2 svg{width:22px;height:22px;flex:none;color:var(--slate)}
 .legal ul{padding-left:20px}
 .legal li{margin-bottom:6px}
 .legal-meta{color:var(--ink-2);font-size:.92rem}

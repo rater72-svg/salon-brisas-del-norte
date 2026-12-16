@@ -90,7 +90,10 @@ const ASIS = (() => {
     log.textContent = '';
     mensaje('bot', u.saludo);
     chips.textContent = '';
-    u.sugerencias.forEach(s => { const b = el('button', null, s); b.type = 'button'; b.addEventListener('click', () => preguntar(s)); chips.appendChild(b); });
+    u.sugerencias.forEach((s, i) => {
+      const b = el('button'); b.type = 'button';
+      b.innerHTML = '<svg aria-hidden="true"><use href="#' + u.iconos[i] + '"/></svg>';
+      b.appendChild(document.createTextNode(s)); b.addEventListener('click', () => preguntar(s)); chips.appendChild(b); });
     if (teniaFoco) input.focus();
   }
 

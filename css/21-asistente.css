@@ -19,9 +19,10 @@
   color:var(--slate);font-weight:700;font-size:.82rem;text-decoration:none}
 .asis-accion:hover{background:var(--slate);color:var(--white)}
 .asis-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
-.asis-chips button{border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.asis-chips button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--pastel);background:var(--white);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
 .asis-usado .asis-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .asis-usado .asis-chips button{flex:none}
+.asis-chips button svg{width:14px;height:14px;flex:none;color:var(--slate)}
 .asis-chips button:hover{background:var(--ice);border-color:var(--slate)}
 .asis-form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .asis-form input{flex:1;min-width:0;border:1.5px solid var(--pastel);border-radius:999px;padding:10px 14px;font:inherit;font-size:.9rem;color:var(--ink)}

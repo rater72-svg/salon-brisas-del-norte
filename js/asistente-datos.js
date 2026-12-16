@@ -18,6 +18,7 @@ const ASIS_DATOS = (() => {
       saludo: '¡Hola! Soy el asistente del salón. Pregúntame sobre precios, capacidad, fechas o cómo reservar.',
       placeholder: 'Escribe tu pregunta…', enviar: 'Enviar', wa: 'Seguir por WhatsApp', tu: 'Tú', bot: 'Asistente',
       waTexto: 'Hola, quiero información sobre Salón Brisas del Norte', waPregunta: 'Hola, tengo una pregunta: ',
+      iconos: ['i-cash', 'i-users', 'i-cal-check', 'i-cal', 'i-pin', 'i-truck'],
       sugerencias: ['¿Cuánto cuesta?', '¿Cuántos invitados caben?', '¿Cómo aparto mi fecha?', '¿Qué fechas hay libres?', '¿Puedo visitar el salón?', '¿Puedo traer mis proveedores?']
     },
     en: {
@@ -25,6 +26,7 @@ const ASIS_DATOS = (() => {
       saludo: 'Hi! I’m the venue’s assistant. Ask me about prices, capacity, dates or how to book.',
       placeholder: 'Type your question…', enviar: 'Send', wa: 'Continue on WhatsApp', tu: 'You', bot: 'Assistant',
       waTexto: 'Hola, quiero información sobre Salón Brisas del Norte', waPregunta: 'Hola, tengo una pregunta: ',
+      iconos: ['i-cash', 'i-users', 'i-cal-check', 'i-cal', 'i-pin', 'i-truck'],
       sugerencias: ['How much does it cost?', 'How many guests fit?', 'How do I book my date?', 'Which dates are free?', 'Can I visit the venue?', 'Can I bring my own vendors?']
     }
   };
