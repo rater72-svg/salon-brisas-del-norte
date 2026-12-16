@@ -17,6 +17,12 @@ function initContact(){
   F('pkgPicker').addEventListener('change', e => { sel.value = e.target.value; syncPkg(true); validateField('fPkg'); });
   sel.addEventListener('change', () => syncPkg(true));
   F('fDate').min = tomorrowISO();
+  /* Un clic en cualquier parte del campo abre el selector de fechas, no solo el ícono.
+     Se puede seguir escribiendo la fecha con el teclado y usar el calendario de disponibilidad. */
+  F('fDate').addEventListener('click', e => {
+    const f = e.currentTarget;
+    if (typeof f.showPicker === 'function') { try { f.showPicker(); } catch (err) { /* ya abierto o sin permiso: se queda como estaba */ } }
+  });
   F('fMsg').addEventListener('input', () => F('msgCount').textContent = F('fMsg').value.length);
   F('fGuests').addEventListener('input', () => syncPkg());
 

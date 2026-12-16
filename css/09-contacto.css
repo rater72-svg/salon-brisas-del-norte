@@ -57,3 +57,7 @@
 .info-list{grid-template-columns:minmax(0,1fr)}
 .info-list li > *{min-width:0}
 .info-list a,.info-list span{overflow-wrap:anywhere}
+
+/* El campo de fecha abre el selector con un clic en cualquier parte */
+#fDate{cursor:pointer}
+#fDate::-webkit-calendar-picker-indicator{cursor:pointer}
