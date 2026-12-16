@@ -26,8 +26,9 @@ function router(){
   closeMenu();
   if (route === 'contacto') applyContactParams(params);
   const target = params.get('s');
-  if (target && document.querySelector(target)) {
-    setTimeout(() => document.querySelector(target).scrollIntoView({behavior:'smooth'}), 50);
+  const destino = target && /^#[\w-]+$/.test(target) ? document.querySelector(target) : null;
+  if (destino) {
+    setTimeout(() => destino.scrollIntoView({behavior:'smooth'}), 50);
   } else {
     window.scrollTo(0, 0);
   }

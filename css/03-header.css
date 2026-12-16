@@ -27,3 +27,11 @@ body[data-route="contacto"] .header-cta .btn{display:none}
 .hamburger[aria-expanded="true"] span{background:transparent}
 .hamburger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
 .hamburger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* Celulares muy angostos (320 px o página muy ampliada) */
+@media (max-width:360px){
+  .logo{gap:6px;min-width:0}
+  .logo-img{height:32px}
+  .logo-word b{font-size:1.08rem}
+  .logo-word small{font-size:.56rem;letter-spacing:.16em}
+}

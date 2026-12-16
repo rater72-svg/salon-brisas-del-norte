@@ -53,3 +53,7 @@
 .send-error::before{content:"!";flex:0 0 auto;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--slate);color:var(--white);font-size:.78rem;font-weight:800}
 .send-error a{color:var(--slate);text-decoration:underline}
 .btn[disabled]{opacity:.7;cursor:progress;transform:none}
+
+.info-list{grid-template-columns:minmax(0,1fr)}
+.info-list li > *{min-width:0}
+.info-list a,.info-list span{overflow-wrap:anywhere}

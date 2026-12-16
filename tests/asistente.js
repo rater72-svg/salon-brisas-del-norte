@@ -1,5 +1,5 @@
 // Asistente guiado del botón flotante
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const hasta = async (fn, ms = 3000) => { const t = Date.now(); while (Date.now() - t < ms) { if (fn()) return true; await w(40); } return !!fn(); };
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };

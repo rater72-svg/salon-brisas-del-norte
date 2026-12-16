@@ -1,5 +1,5 @@
 // Regresión
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (cond, msg) => { if (!cond) fallos.push(msg); };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

@@ -1,5 +1,5 @@
 // Videos
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const ir = y => window.scrollTo({ top: y, behavior: 'instant' });
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };

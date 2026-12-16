@@ -345,6 +345,8 @@ const I18N_EN = (() => {
       'A modern event venue with views of the Chalatenango mountains. Weddings, quinceañeras, graduations and corporate events for up to 200 guests, in the heart of Chalatenango Sur.',
     'Navegación': 'Navigation',
     'Contacto directo': 'Direct contact',
+    'Nuestros paquetes': 'Our packages',
+    'Elige un tipo de evento.': 'Choose an event type.',
     '© 2026 Salón Brisas del Norte. Todos los derechos reservados.': '© 2026 Salón Brisas del Norte. All rights reserved.',
     'Enlaces legales': 'Legal links',
     'Escribir por WhatsApp al +503 7845-9210': 'Message us on WhatsApp at +503 7845-9210',

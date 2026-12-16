@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -13,28 +15,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script src="js/intro-guard.js?v=2026121605"></script>
-<link rel="stylesheet" href="css/01-tokens.css?v=2026121605">
-<link rel="stylesheet" href="css/02-base.css?v=2026121605">
-<link rel="stylesheet" href="css/03-header.css?v=2026121605">
-<link rel="stylesheet" href="css/04-vistas.css?v=2026121605">
-<link rel="stylesheet" href="css/05-home.css?v=2026121605">
-<link rel="stylesheet" href="css/06-nosotros.css?v=2026121605">
-<link rel="stylesheet" href="css/07-paquetes.css?v=2026121605">
-<link rel="stylesheet" href="css/08-galeria.css?v=2026121605">
-<link rel="stylesheet" href="css/09-contacto.css?v=2026121605">
-<link rel="stylesheet" href="css/10-legales.css?v=2026121605">
-<link rel="stylesheet" href="css/11-footer.css?v=2026121605">
-<link rel="stylesheet" href="css/12-responsive.css?v=2026121605">
-<link rel="stylesheet" href="css/13-efectos.css?v=2026121605">
-<link rel="stylesheet" href="css/14-motion.css?v=2026121605">
-<link rel="stylesheet" href="css/15-tarjetas-paquetes.css?v=2026121605">
-<link rel="stylesheet" href="css/16-collages.css?v=2026121605">
-<link rel="stylesheet" href="css/17-videos.css?v=2026121605">
-<link rel="stylesheet" href="css/18-historias.css?v=2026121605">
-<link rel="stylesheet" href="css/19-calendario.css?v=2026121605">
-<link rel="stylesheet" href="css/20-idioma.css?v=2026121605">
-<link rel="stylesheet" href="css/21-asistente.css?v=2026121605">
+<script src="js/intro-guard.js?v=2026121607"></script>
+<link rel="stylesheet" href="css/01-tokens.css?v=2026121607">
+<link rel="stylesheet" href="css/02-base.css?v=2026121607">
+<link rel="stylesheet" href="css/03-header.css?v=2026121607">
+<link rel="stylesheet" href="css/04-vistas.css?v=2026121607">
+<link rel="stylesheet" href="css/05-home.css?v=2026121607">
+<link rel="stylesheet" href="css/06-nosotros.css?v=2026121607">
+<link rel="stylesheet" href="css/07-paquetes.css?v=2026121607">
+<link rel="stylesheet" href="css/08-galeria.css?v=2026121607">
+<link rel="stylesheet" href="css/09-contacto.css?v=2026121607">
+<link rel="stylesheet" href="css/10-legales.css?v=2026121607">
+<link rel="stylesheet" href="css/11-footer.css?v=2026121607">
+<link rel="stylesheet" href="css/12-responsive.css?v=2026121607">
+<link rel="stylesheet" href="css/13-efectos.css?v=2026121607">
+<link rel="stylesheet" href="css/14-motion.css?v=2026121607">
+<link rel="stylesheet" href="css/15-tarjetas-paquetes.css?v=2026121607">
+<link rel="stylesheet" href="css/16-collages.css?v=2026121607">
+<link rel="stylesheet" href="css/17-videos.css?v=2026121607">
+<link rel="stylesheet" href="css/18-historias.css?v=2026121607">
+<link rel="stylesheet" href="css/19-calendario.css?v=2026121607">
+<link rel="stylesheet" href="css/20-idioma.css?v=2026121607">
+<link rel="stylesheet" href="css/21-asistente.css?v=2026121607">
 </head>
 
 <body>
@@ -110,7 +112,7 @@
 
     <div class="header-cta">
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es" class="on">ES</span><span data-l="en">EN</span></button>
-      <a class="btn btn-primary" href="#/contacto"><svg><use href="#i-cal"/></svg><span class="btn-label">Reservar fecha</span></a>
+      <a class="btn btn-primary" href="#/contacto" aria-label="Reservar fecha"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="btn-label">Reservar fecha</span></a>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
   </div>
@@ -428,6 +430,7 @@
         </div>
         <p class="muted">Precios referenciales en USD. Al cotizar, ajustamos montaje, menú y decoración a tu evento.</p>
       </div>
+      <h2 class="sr-only">Nuestros paquetes</h2>
       <div class="pkg-grid" id="pkgGrid"></div>
 
       <!-- Tabla comparativa -->
@@ -521,17 +524,17 @@
             <div class="form-grid">
               <div class="field full">
                 <label for="fName">Nombre completo <span class="req">*</span></label>
-                <input id="fName" name="nombre" type="text" autocomplete="name" placeholder="Ej. María José Hernández">
+                <input id="fName" name="nombre" type="text" maxlength="100" autocomplete="name" placeholder="Ej. María José Hernández">
                 <span class="error-msg" id="eName">Ingresa tu nombre y apellido.</span>
               </div>
               <div class="field">
                 <label for="fEmail">Correo electrónico <span class="req">*</span></label>
-                <input id="fEmail" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                <input id="fEmail" name="correo" type="email" maxlength="254" autocomplete="email" placeholder="tucorreo@ejemplo.com">
                 <span class="error-msg">Ingresa un correo válido.</span>
               </div>
               <div class="field">
                 <label for="fPhone">Teléfono / WhatsApp <span class="req">*</span></label>
-                <input id="fPhone" name="telefono" type="tel" autocomplete="tel" placeholder="+503 7000-0000">
+                <input id="fPhone" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="+503 7000-0000">
                 <span class="error-msg">Ingresa un número de al menos 8 dígitos.</span>
               </div>
               <div class="field">
@@ -557,6 +560,7 @@
                   <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
                   <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
                 </select>
+                <span class="error-msg">Elige un tipo de evento.</span>
               </div>
               <div class="field full">
                 <label for="fMsg">Mensaje <span class="req">*</span></label>
@@ -566,7 +570,7 @@
               </div>
               <div class="field full">
                 <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
-                  <input type="checkbox" id="fTerms" style="margin-top:5px;width:18px;height:18px;accent-color:var(--slate)">
+                  <input type="checkbox" id="fTerms" style="margin-top:0;width:24px;height:24px;flex:none;accent-color:var(--slate)">
                   <span>Acepto las <a href="#/politicas">Políticas de Reserva y Uso</a> y la <a href="#/privacidad">Política de Privacidad</a>.</span>
                 </label>
                 <span class="error-msg">Debes aceptar las políticas para continuar.</span>
@@ -639,7 +643,7 @@
           </div>
 
           <div class="map-wrap">
-            <iframe title="Mapa de ubicación: Barrio El Centro, Chalatenango, El Salvador" loading="lazy"
+            <iframe title="Mapa de ubicación: Barrio El Centro, Chalatenango, El Salvador" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
               src="https://www.google.com/maps?q=Parque%20Central%20Chalatenango%2C%20El%20Salvador&z=16&output=embed"></iframe>
             <div class="map-foot">
               <span><b>Chalatenango, El Salvador</b><br><span class="muted">Barrio El Centro</span></span>
@@ -784,7 +788,7 @@
         <p>Salón de eventos moderno con vista a las montañas chalatecas. Bodas, quince años, graduaciones y eventos corporativos para hasta 200 invitados, en el corazón de Chalatenango Sur.</p>
       </div>
       <div>
-        <h4>Navegación</h4>
+        <h2>Navegación</h2>
         <ul>
           <li><a href="#/home">Inicio</a></li>
           <li><a href="#/quienes-somos">Quiénes somos</a></li>
@@ -794,7 +798,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contacto directo</h4>
+        <h2>Contacto directo</h2>
         <ul class="contact-mini">
           <li><svg><use href="#i-pin"/></svg><span>Barrio El Centro, 3ª Av. Sur #14, Chalatenango Sur</span></li>
           <li><svg><use href="#i-phone"/></svg><span><a href="tel:+50323014890">+503 2301-4890</a> / <a href="https://wa.me/50378459210" target="_blank" rel="noopener">+503 7845-9210</a></span></li>
@@ -858,23 +862,23 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-<script src="js/i18n-en.js?v=2026121605"></script>
-<script src="js/i18n.js?v=2026121605"></script>
-<script src="js/01-datos.js?v=2026121605"></script>
-<script src="js/02-router.js?v=2026121605"></script>
-<script src="js/03-home.js?v=2026121605"></script>
-<script src="js/04-paquetes.js?v=2026121605"></script>
-<script src="js/05-galeria.js?v=2026121605"></script>
-<script src="js/06-contacto.js?v=2026121605"></script>
-<script src="js/07-efectos.js?v=2026121605"></script>
-<script src="js/08-motion.js?v=2026121605"></script>
-<script src="js/09-tarjetas-paquetes.js?v=2026121605"></script>
-<script src="js/10-videos.js?v=2026121605"></script>
-<script src="js/11-historias.js?v=2026121605"></script>
-<script src="js/13-calendario.js?v=2026121605"></script>
-<script src="js/asistente-datos.js?v=2026121605"></script>
-<script src="js/14-asistente.js?v=2026121605"></script>
-<script src="js/12-main.js?v=2026121605"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" integrity="sha384-oLmuahJgYYR1aWgZwdMQQ2AClE6A2eEwV2x1Z7cbIHehfkkmommQLH3wX1NDEszb" crossorigin="anonymous"></script>
+<script src="js/i18n-en.js?v=2026121607"></script>
+<script src="js/i18n.js?v=2026121607"></script>
+<script src="js/01-datos.js?v=2026121607"></script>
+<script src="js/02-router.js?v=2026121607"></script>
+<script src="js/03-home.js?v=2026121607"></script>
+<script src="js/04-paquetes.js?v=2026121607"></script>
+<script src="js/05-galeria.js?v=2026121607"></script>
+<script src="js/06-contacto.js?v=2026121607"></script>
+<script src="js/07-efectos.js?v=2026121607"></script>
+<script src="js/08-motion.js?v=2026121607"></script>
+<script src="js/09-tarjetas-paquetes.js?v=2026121607"></script>
+<script src="js/10-videos.js?v=2026121607"></script>
+<script src="js/11-historias.js?v=2026121607"></script>
+<script src="js/13-calendario.js?v=2026121607"></script>
+<script src="js/asistente-datos.js?v=2026121607"></script>
+<script src="js/14-asistente.js?v=2026121607"></script>
+<script src="js/12-main.js?v=2026121607"></script>
 </body>
 </html>

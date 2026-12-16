@@ -1,5 +1,5 @@
 // Paleta
-(async () => {
+window.__prueba = (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const get = async f => (await fetch('/' + f + '?' + Date.now())).text();
   const index = await get('index.html');

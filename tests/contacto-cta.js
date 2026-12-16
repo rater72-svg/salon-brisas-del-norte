@@ -1,5 +1,5 @@
 // Botones de Reservar fecha en la vista Contacto
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const $ = s => document.querySelector(s);

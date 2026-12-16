@@ -1,5 +1,5 @@
 // Íconos: una sola familia (Bootstrap Icons) salvo la marca
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

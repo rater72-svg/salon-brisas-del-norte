@@ -1,5 +1,5 @@
 // Apps Script del formulario, ejecutado con servicios de Google simulados (no envía nada real)
-(async () => {
+window.__prueba = (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const fuente = await (await fetch('/apps-script/contacto.gs?' + Date.now())).text();
 

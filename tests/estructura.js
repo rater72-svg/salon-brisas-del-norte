@@ -1,5 +1,5 @@
 // Estructura de archivos
-(async () => {
+window.__prueba = (async () => {
   const fallos = [], ck = (c, m) => { if (!c) fallos.push(m); };
   const html = await (await fetch('/index.html?' + Date.now())).text();
   const doc = new DOMParser().parseFromString(html, 'text/html');

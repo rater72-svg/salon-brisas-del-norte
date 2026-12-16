@@ -20,8 +20,14 @@ function initContact(){
   F('fMsg').addEventListener('input', () => F('msgCount').textContent = F('fMsg').value.length);
   F('fGuests').addEventListener('input', () => syncPkg());
 
-  /* Validación */
-  ['fName','fEmail','fPhone','fDate','fGuests','fPkg','fMsg'].forEach(id => {
+  /* Validación: cada campo anuncia su mensaje de error */
+  form.querySelectorAll('.field').forEach((f, i) => {
+    const el = f.querySelector('input:not([type=radio]), select, textarea'), msg = f.querySelector('.error-msg');
+    if (!el || !msg) return;
+    msg.id = msg.id || 'err-' + (el.id || i);
+    el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), msg.id].filter(Boolean).join(' '));
+  });
+  ['fName','fEmail','fPhone','fDate','fGuests','fPkg','fType','fMsg'].forEach(id => {
     F(id).addEventListener('blur', () => validateField(id));
     F(id).addEventListener('input', () => { if (F(id).closest('.field').classList.contains('invalid')) validateField(id); });
   });
@@ -70,6 +76,7 @@ const RULES = {
   fDate:  v => !!v && v >= tomorrowISO(),
   fGuests:v => { const n = +v; return Number.isInteger(n) && n >= 1 && n <= 200; },
   fPkg:   v => !!pkgById(v),
+  fType:  v => [...F('fType').options].some(o => o.value && o.value === v),
   fMsg:   v => v.trim().length >= 10,
   fTerms: () => F('fTerms').checked
 };

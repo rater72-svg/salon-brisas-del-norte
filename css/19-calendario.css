@@ -45,3 +45,8 @@
   .cal-nav span{min-width:0;font-size:.88rem}
   .cal-head h2{font-size:1.05rem}
 }
+
+@media (max-width:360px){
+  .cal-head{flex-wrap:wrap}
+  .cal-nav{width:100%;justify-content:space-between}
+}

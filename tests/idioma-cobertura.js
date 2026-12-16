@@ -1,5 +1,5 @@
 // Idioma: cobertura de la traducción
-(async () => {
+window.__prueba = (async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   const $ = s => document.querySelector(s);
   const norm = s => s.replace(/\s+/g, ' ').trim();

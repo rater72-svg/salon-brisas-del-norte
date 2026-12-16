@@ -118,6 +118,7 @@
 .sv-who{flex:1;min-width:0;line-height:1.25}
 .sv-name{display:block;font-weight:800;font-size:.95rem}
 .sv-meta{display:block;font-size:.8rem;color:var(--pastel)}
+.story-viewer :focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 .sv-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--white);display:grid;place-items:center;transition:background .2s}
 .sv-btn:hover,.sv-btn:focus-visible{background:rgba(255,255,255,.16)}
 .sv-btn:focus-visible{outline:2px solid var(--gold)}
