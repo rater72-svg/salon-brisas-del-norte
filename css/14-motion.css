@@ -5,16 +5,27 @@
 .intro-on body > *:not(#intro){visibility:hidden}
 .intro{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,var(--white) 0%,var(--ice) 100%);
   display:flex;align-items:center;justify-content:center;overflow:hidden}
-.intro-inner{position:relative;z-index:2;text-align:center;padding:0 24px;margin-top:-6vh}
-.intro-img{display:block;width:min(340px,72vw);height:auto;margin:0 auto;opacity:0}
+/* Foto del salón: abajo en tonos azules de la marca, arriba a color dentro de la máscara líquida */
+.intro-foto{position:absolute;inset:0;z-index:0;background:var(--slate);touch-action:none}
+.intro-base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.08)}
+.intro-foto::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,#1d58a8 0%,var(--slate) 55%,#0a3375 100%);mix-blend-mode:multiply;opacity:.92}
+.intro-color{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;pointer-events:none}
+.intro-inner{position:relative;z-index:2;text-align:center;margin-top:-6vh;padding:30px 36px 28px;border-radius:24px;max-width:min(460px,88vw);
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(20,36,58,.28)}
+.intro-img{display:block;width:min(260px,60vw);height:auto;margin:0 auto;opacity:0}
 .intro-kicker{margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);opacity:0}
 .intro-ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh;z-index:1}
-.intro-ridges path{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linejoin:round;opacity:.9}
-.intro-ridges path:nth-child(2){stroke:var(--steel)}
-.intro-ridges path:nth-child(3){stroke:var(--sky)}
-.intro-skip{position:absolute;right:24px;bottom:24px;z-index:3;background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+.intro-ridges{pointer-events:none}
+.intro-ridges path{fill:none;stroke:var(--white);stroke-width:1.6;stroke-linejoin:round;opacity:.75}
+.intro-ridges path:nth-child(2){stroke:var(--gold)}
+.intro-ridges path:nth-child(3){stroke:var(--pastel)}
+.intro-pista{margin:12px 0 0;font-size:.92rem;color:var(--ink-2);opacity:0}
+.intro-entrar{margin-top:16px;border:0;border-radius:12px;background:var(--slate);color:var(--white);font-weight:800;font-size:1rem;
+  padding:13px 34px;cursor:pointer;opacity:0;box-shadow:0 8px 22px rgba(0,62,143,.35);transition:background-color .2s}
+.intro-entrar:hover{background:var(--ink)}
+.intro-skip{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(20,36,58,.35);border:1.5px solid var(--white);color:var(--white);
   border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem}
-.intro-skip:hover{background:var(--ink);color:var(--white)}
+.intro-skip:hover{background:var(--white);color:var(--ink)}
 .intro svg path.pre{stroke-dasharray:3000;stroke-dashoffset:3000}
 
 /* Franjas de cordillera */
@@ -29,4 +40,11 @@
 .ridge-dark .l2{fill:var(--steel)}
 .ridge-dark .l3{fill:var(--slate)}
 .mg .ridge:not(.drawn) .r-layer{opacity:0}
+@media (max-width:640px){
+  .intro-inner{max-width:min(300px,84vw);padding:20px 22px 20px;margin-top:-10vh}
+  .intro-img{width:min(170px,46vw)}
+  .intro-kicker{font-size:.66rem;letter-spacing:.2em}
+  .intro-pista{font-size:.82rem}
+  .intro-entrar{padding:11px 28px}
+}
 @media (prefers-reduced-motion:reduce){ .intro{display:none!important} .mg .ridge .r-layer{opacity:1!important} }

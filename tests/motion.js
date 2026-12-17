@@ -11,7 +11,7 @@ window.__prueba = (async () => {
     return { fase: 'recargando' };
   }
   sessionStorage.removeItem('mgTest');
-  for (let i = 0; i < 40 && $('#intro'); i++) await w(150);
+  for (let i = 0; i < 80 && $('#intro'); i++) await w(150); // se va sola a los 8 s
   await w(900);
 
   ck(typeof anime === 'function', 'Anime.js cargado');
