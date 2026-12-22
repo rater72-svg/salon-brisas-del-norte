@@ -12,7 +12,6 @@
   .events-row .event-type:nth-child(n+4){border-top:1px solid var(--pastel)}
   .pkg-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
   .pkg.tier-2,.pkg.tier-2:hover{transform:none}
-  .contact-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-grid > div:first-child{grid-column:1/-1}
 }
@@ -47,12 +46,9 @@
   .amenities{grid-template-columns:1fr}
   .nums{grid-template-columns:1fr}
   .events-grid{grid-template-columns:repeat(2,1fr)}
-  .form-card{padding:22px}
-  .form-grid{grid-template-columns:1fr}
   .pkg-picker{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .lb-stage{padding:0 8px;gap:6px}
-  .contact-info{padding:16px}
   .lb-btn{width:42px;height:42px}
   .hero-photos{height:300px}
   .hero-meta{gap:18px}

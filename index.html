@@ -74,28 +74,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script src="js/intro-guard.js?v=2026121617"></script>
-<link rel="stylesheet" href="css/01-tokens.css?v=2026121617">
-<link rel="stylesheet" href="css/02-base.css?v=2026121617">
-<link rel="stylesheet" href="css/03-header.css?v=2026121617">
-<link rel="stylesheet" href="css/04-vistas.css?v=2026121617">
-<link rel="stylesheet" href="css/05-home.css?v=2026121617">
-<link rel="stylesheet" href="css/06-nosotros.css?v=2026121617">
-<link rel="stylesheet" href="css/07-paquetes.css?v=2026121617">
-<link rel="stylesheet" href="css/08-galeria.css?v=2026121617">
-<link rel="stylesheet" href="css/09-contacto.css?v=2026121617">
-<link rel="stylesheet" href="css/10-legales.css?v=2026121617">
-<link rel="stylesheet" href="css/11-footer.css?v=2026121617">
-<link rel="stylesheet" href="css/12-responsive.css?v=2026121617">
-<link rel="stylesheet" href="css/13-efectos.css?v=2026121617">
-<link rel="stylesheet" href="css/14-motion.css?v=2026121617">
-<link rel="stylesheet" href="css/15-tarjetas-paquetes.css?v=2026121617">
-<link rel="stylesheet" href="css/16-collages.css?v=2026121617">
-<link rel="stylesheet" href="css/17-videos.css?v=2026121617">
-<link rel="stylesheet" href="css/18-historias.css?v=2026121617">
-<link rel="stylesheet" href="css/19-calendario.css?v=2026121617">
-<link rel="stylesheet" href="css/20-idioma.css?v=2026121617">
-<link rel="stylesheet" href="css/21-asistente.css?v=2026121617">
+<script src="js/intro-guard.js?v=2026122201"></script>
+<link rel="stylesheet" href="css/01-tokens.css?v=2026122201">
+<link rel="stylesheet" href="css/02-base.css?v=2026122201">
+<link rel="stylesheet" href="css/03-header.css?v=2026122201">
+<link rel="stylesheet" href="css/04-vistas.css?v=2026122201">
+<link rel="stylesheet" href="css/05-home.css?v=2026122201">
+<link rel="stylesheet" href="css/06-nosotros.css?v=2026122201">
+<link rel="stylesheet" href="css/07-paquetes.css?v=2026122201">
+<link rel="stylesheet" href="css/08-galeria.css?v=2026122201">
+<link rel="stylesheet" href="css/09-contacto.css?v=2026122201">
+<link rel="stylesheet" href="css/10-legales.css?v=2026122201">
+<link rel="stylesheet" href="css/11-footer.css?v=2026122201">
+<link rel="stylesheet" href="css/12-responsive.css?v=2026122201">
+<link rel="stylesheet" href="css/13-efectos.css?v=2026122201">
+<link rel="stylesheet" href="css/14-motion.css?v=2026122201">
+<link rel="stylesheet" href="css/15-tarjetas-paquetes.css?v=2026122201">
+<link rel="stylesheet" href="css/16-collages.css?v=2026122201">
+<link rel="stylesheet" href="css/17-videos.css?v=2026122201">
+<link rel="stylesheet" href="css/18-historias.css?v=2026122201">
+<link rel="stylesheet" href="css/19-calendario.css?v=2026122201">
+<link rel="stylesheet" href="css/20-idioma.css?v=2026122201">
+<link rel="stylesheet" href="css/21-asistente.css?v=2026122201">
 </head>
 
 <body>
@@ -594,87 +594,19 @@
       <p>Cuéntanos sobre tu evento y te responderemos en menos de 24 horas hábiles.</p>
     </div>
   </div>
-  <div class="section">
-    <div class="container">
-
-      <div class="contact-grid">
-        <!-- Formulario -->
-        <div class="form-card">
-          <form id="contactForm" novalidate>
-            <div class="form-grid">
-              <div class="field full">
-                <label for="fName">Nombre completo <span class="req">*</span></label>
-                <input id="fName" name="nombre" type="text" maxlength="100" autocomplete="name" placeholder="Ej. María José Hernández">
-                <span class="error-msg" id="eName">Ingresa tu nombre y apellido.</span>
-              </div>
-              <div class="field">
-                <label for="fEmail">Correo electrónico <span class="req">*</span></label>
-                <input id="fEmail" name="correo" type="email" maxlength="254" autocomplete="email" placeholder="tucorreo@ejemplo.com">
-                <span class="error-msg">Ingresa un correo válido.</span>
-              </div>
-              <div class="field">
-                <label for="fPhone">Teléfono / WhatsApp <span class="req">*</span></label>
-                <input id="fPhone" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="+503 7000-0000">
-                <span class="error-msg">Ingresa un número de al menos 8 dígitos.</span>
-              </div>
-              <div class="field">
-                <label for="fDate">Fecha tentativa del evento <span class="req">*</span></label>
-                <input id="fDate" name="fecha" type="date">
-                <span class="error-msg" id="eDate">Elige una fecha a partir de mañana.</span>
-              </div>
-              <div class="field">
-                <label for="fGuests">Cantidad estimada de invitados <span class="req">*</span></label>
-                <input id="fGuests" name="invitados" type="number" min="1" max="200" placeholder="Ej. 100">
-                <span class="error-msg" id="eGuests">Indica entre 1 y 200 invitados.</span>
-                <span class="hint" id="guestHint"></span>
-              </div>
-              <div class="field full">
-                <label for="fPkg">Tipo de paquete <span class="req">*</span></label>
-                <select id="fPkg" name="paquete"></select>
-                <div class="pkg-picker" id="pkgPicker" aria-hidden="true" style="margin-top:6px"></div>
-                <span class="error-msg">Selecciona un paquete.</span>
-              </div>
-              <div class="field full">
-                <label for="fType">Tipo de evento</label>
-                <select id="fType" name="evento">
-                  <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
-                  <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
-                </select>
-                <span class="error-msg">Elige un tipo de evento.</span>
-              </div>
-              <div class="field full">
-                <label for="fMsg">Mensaje <span class="req">*</span></label>
-                <textarea id="fMsg" name="mensaje" maxlength="800" placeholder="Cuéntanos sobre tu evento: horario, decoración, menú, necesidades especiales…"></textarea>
-                <span class="error-msg">Escribe un mensaje de al menos 10 caracteres.</span>
-                <span class="hint"><span id="msgCount">0</span>/800 caracteres</span>
-              </div>
-              <div class="field full">
-                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
-                  <input type="checkbox" id="fTerms" style="margin-top:0;width:24px;height:24px;flex:none;accent-color:var(--slate)">
-                  <span>Acepto las <a href="#/politicas">Políticas de Reserva y Uso</a> y la <a href="#/privacidad">Política de Privacidad</a>.</span>
-                </label>
-                <span class="error-msg">Debes aceptar las políticas para continuar.</span>
-              </div>
-            </div>
-            <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="form-actions">
-              <button class="btn btn-primary" type="submit"><svg><use href="#i-mail"/></svg><span class="btn-text">Enviar solicitud</span></button>
-              <span class="hint">Los campos con <b>*</b> son obligatorios.</span>
-            </div>
-            <p class="send-error" id="sendError" role="alert" hidden><span>No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo, o envíala por <a id="waFallback" href="https://wa.me/50378459210" target="_blank" rel="noopener">WhatsApp</a>.</span></p>
-          </form>
-
-          <!-- Confirmación -->
-          <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
-            <div class="success-icon"><svg><use href="#i-check"/></svg></div>
-            <h2 class="t-bold" style="font-size:2.2rem">¡Solicitud <span>recibida!</span></h2>
-            <p class="muted">Gracias. Hemos registrado tu solicitud con el folio <b id="folio"></b>. Un coordinador te contactará en menos de 24 horas hábiles.</p>
-            <div class="summary"><dl id="summaryList"></dl></div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <a class="btn btn-primary" id="waConfirm" href="https://wa.me/50378459210" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Confirmar por WhatsApp</a>
-              <button class="btn btn-secondary" type="button" id="newRequest">Enviar otra solicitud</button>
-            </div>
+  <div class="ct-ancho ct-mosaico">
+        <!-- Información directa -->
+        <div class="ct-info">
+          <div class="info-card ct-horario">
+            <div class="ct-cab"><h2>Horario de atención</h2><span class="open-badge" id="openBadge">—</span></div>
+            <table class="hours">
+              <tr><td>Lunes a Sábado</td><td>8:00 a.m. – 6:00 p.m. <small class="tz">(hora de El Salvador)</small></td></tr>
+              <tr><td>Domingo</td><td>Solo eventos programados</td></tr>
+            </table>
           </div>
+          <div class="info-card ct-dato"><span class="icon-bubble"><svg><use href="#i-phone"/></svg></span><div><b>Teléfono</b><br><a href="tel:+50323014890">+503 2301-4890</a></div></div>
+          <div class="info-card ct-dato ct-oro"><span class="icon-bubble"><svg><use href="#i-wa"/></svg></span><div><b>WhatsApp</b><br><a href="https://wa.me/50378459210" target="_blank" rel="noopener">+503 7845-9210</a></div></div>
+          <div class="info-card ct-dato ct-correo"><span class="icon-bubble"><svg><use href="#i-mail"/></svg></span><div><b>Correo</b><br><a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a></div></div>
         </div>
 
         <!-- Disponibilidad -->
@@ -698,41 +630,102 @@
           <p class="cal-note">Disponibilidad actualizada por el salón; tu fecha se confirma al reservar.</p>
         </div>
 
-        <!-- Información directa -->
-        <div class="contact-info band-ice">
-          <div class="info-card">
-            <h2 style="font-size:1.2rem">Información de contacto</h2>
-            <ul class="info-list">
-              <li><span class="icon-bubble"><svg><use href="#i-pin"/></svg></span><div><b>Dirección</b><br>Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, Chalatenango Sur, El Salvador<br><span class="muted">A 2 cuadras del Parque Central José Matías Delgado</span></div></li>
-              <li><span class="icon-bubble"><svg><use href="#i-phone"/></svg></span><div><b>Teléfono</b><br><a href="tel:+50323014890">+503 2301-4890</a></div></li>
-              <li><span class="icon-bubble"><svg><use href="#i-wa"/></svg></span><div><b>WhatsApp</b><br><a href="https://wa.me/50378459210" target="_blank" rel="noopener">+503 7845-9210</a></div></li>
-              <li><span class="icon-bubble"><svg><use href="#i-mail"/></svg></span><div><b>Correo</b><br><a href="mailto:reservas@brisasdelnortesv.com">reservas@brisasdelnortesv.com</a></div></li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-              <h2 style="font-size:1.2rem;margin:0">Horario de atención</h2>
-              <span class="open-badge" id="openBadge">—</span>
+        <!-- Formulario -->
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <ol class="pasos" id="pasos" aria-label="Pasos del formulario">
+              <li aria-current="step"><span>1</span>Tu evento</li>
+              <li><span>2</span>Paquete</li>
+              <li><span>3</span>Tus datos</li>
+            </ol>
+            <div class="form-grid">
+              <div class="field" data-paso="0">
+                <label for="fDate">Fecha tentativa del evento <span class="req">*</span></label>
+                <input id="fDate" name="fecha" type="date">
+                <span class="error-msg" id="eDate">Elige una fecha a partir de mañana.</span>
+              </div>
+              <div class="field" data-paso="0">
+                <label for="fGuests">Cantidad estimada de invitados <span class="req">*</span></label>
+                <input id="fGuests" name="invitados" type="number" min="1" max="200" placeholder="Ej. 100">
+                <span class="error-msg" id="eGuests">Indica entre 1 y 200 invitados.</span>
+                <span class="hint" id="guestHint"></span>
+              </div>
+              <div class="field" data-paso="0">
+                <label for="fType">Tipo de evento</label>
+                <select id="fType" name="evento">
+                  <option value="Boda">Boda</option><option value="Quince años">Quince años</option><option value="Evento corporativo">Evento corporativo</option>
+                  <option value="Graduación">Graduación</option><option value="Reunión familiar">Reunión familiar</option><option value="Otro">Otro</option>
+                </select>
+                <span class="error-msg">Elige un tipo de evento.</span>
+              </div>
+              <div class="field full" data-paso="1" hidden>
+                <label for="fPkg">Tipo de paquete <span class="req">*</span></label>
+                <select id="fPkg" name="paquete"></select>
+                <div class="pkg-picker" id="pkgPicker" aria-hidden="true" style="margin-top:6px"></div>
+                <span class="error-msg">Selecciona un paquete.</span>
+              </div>
+              <div class="field full" data-paso="1" hidden>
+                <label for="fMsg">Mensaje <span class="req">*</span></label>
+                <textarea id="fMsg" name="mensaje" maxlength="800" placeholder="Cuéntanos sobre tu evento: horario, decoración, menú, necesidades especiales…"></textarea>
+                <span class="error-msg">Escribe un mensaje de al menos 10 caracteres.</span>
+                <span class="hint"><span id="msgCount">0</span>/800 caracteres</span>
+              </div>
+              <div class="field" data-paso="2" hidden>
+                <label for="fName">Nombre completo <span class="req">*</span></label>
+                <input id="fName" name="nombre" type="text" maxlength="100" autocomplete="name" placeholder="Ej. María José Hernández">
+                <span class="error-msg" id="eName">Ingresa tu nombre y apellido.</span>
+              </div>
+              <div class="field" data-paso="2" hidden>
+                <label for="fEmail">Correo electrónico <span class="req">*</span></label>
+                <input id="fEmail" name="correo" type="email" maxlength="254" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+                <span class="error-msg">Ingresa un correo válido.</span>
+              </div>
+              <div class="field" data-paso="2" hidden>
+                <label for="fPhone">Teléfono / WhatsApp <span class="req">*</span></label>
+                <input id="fPhone" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="+503 7000-0000">
+                <span class="error-msg">Ingresa un número de al menos 8 dígitos.</span>
+              </div>
+              <div class="field full" data-paso="2" hidden>
+                <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
+                  <input type="checkbox" id="fTerms" style="margin-top:0;width:24px;height:24px;flex:none;accent-color:var(--slate)">
+                  <span>Acepto las <a href="#/politicas">Políticas de Reserva y Uso</a> y la <a href="#/privacidad">Política de Privacidad</a>.</span>
+                </label>
+                <span class="error-msg">Debes aceptar las políticas para continuar.</span>
+              </div>
             </div>
-            <table class="hours">
-              <tr><td>Lunes a Sábado</td><td>8:00 a.m. – 6:00 p.m. <small class="tz">(hora de El Salvador)</small></td></tr>
-              <tr><td>Domingo</td><td>Solo eventos programados</td></tr>
-            </table>
-            <a class="btn wa-btn btn-block" style="margin-top:18px" href="https://wa.me/50378459210?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Sal%C3%B3n%20Brisas%20del%20Norte" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
-          </div>
+            <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="pasos-pie">
+              <div class="pasos-nav">
+                <button class="btn btn-secondary" type="button" id="pasoAtras" hidden>Atrás</button>
+                <button class="btn btn-primary" type="button" id="pasoSig">Siguiente</button>
+              </div>
+              <div class="form-actions" id="formActions" hidden>
+                <button class="btn btn-primary" type="submit"><svg><use href="#i-mail"/></svg><span class="btn-text">Enviar solicitud</span></button>
+                <span class="hint">Los campos con <b>*</b> son obligatorios.</span>
+              </div>
+            </div>
+            <p class="send-error" id="sendError" role="alert" hidden><span>No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo, o envíala por <a id="waFallback" href="https://wa.me/50378459210" target="_blank" rel="noopener">WhatsApp</a>.</span></p>
+          </form>
 
-          <div class="map-wrap">
-            <iframe title="Mapa de ubicación: Barrio El Centro, Chalatenango, El Salvador" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-              src="https://www.google.com/maps?q=Parque%20Central%20Chalatenango%2C%20El%20Salvador&z=16&output=embed"></iframe>
-            <div class="map-foot">
-              <span><b>Chalatenango, El Salvador</b><br><span class="muted">Barrio El Centro</span></span>
-              <a class="btn btn-soft" href="https://www.google.com/maps/search/?api=1&query=Parque+Central+Chalatenango+El+Salvador" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
+          <!-- Confirmación -->
+          <div class="success" id="success" role="status" aria-live="polite" tabindex="-1">
+            <div class="success-icon"><svg><use href="#i-check"/></svg></div>
+            <h2 class="t-bold" style="font-size:2.2rem">¡Solicitud <span>recibida!</span></h2>
+            <p class="muted">Gracias. Hemos registrado tu solicitud con el folio <b id="folio"></b>. Un coordinador te contactará en menos de 24 horas hábiles.</p>
+            <div class="summary"><dl id="summaryList"></dl></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn btn-primary" id="waConfirm" href="https://wa.me/50378459210" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Confirmar por WhatsApp</a>
+              <button class="btn btn-secondary" type="button" id="newRequest">Enviar otra solicitud</button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+
+        <!-- Ubicación -->
+        <div class="info-card ct-dato ct-azul"><span class="icon-bubble"><svg><use href="#i-pin"/></svg></span><div><b>Dirección</b><br>Barrio El Centro, 3ª Avenida Sur #14, Chalatenango, Chalatenango Sur, El Salvador<br><span class="muted">A 2 cuadras del Parque Central José Matías Delgado</span></div><a class="btn btn-soft" href="https://www.google.com/maps/search/?api=1&query=Parque+Central+Chalatenango+El+Salvador" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a></div>
+        <div class="ct-mapa">
+          <iframe title="Mapa de ubicación: Barrio El Centro, Chalatenango, El Salvador" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              src="https://www.google.com/maps?q=Parque%20Central%20Chalatenango%2C%20El%20Salvador&z=16&output=embed"></iframe>
+        </div>
   </div>
 </section>
 
@@ -943,22 +936,22 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" integrity="sha384-oLmuahJgYYR1aWgZwdMQQ2AClE6A2eEwV2x1Z7cbIHehfkkmommQLH3wX1NDEszb" crossorigin="anonymous"></script>
-<script src="js/i18n-en.js?v=2026121617"></script>
-<script src="js/i18n.js?v=2026121617"></script>
-<script src="js/01-datos.js?v=2026121617"></script>
-<script src="js/02-router.js?v=2026121617"></script>
-<script src="js/03-home.js?v=2026121617"></script>
-<script src="js/04-paquetes.js?v=2026121617"></script>
-<script src="js/05-galeria.js?v=2026121617"></script>
-<script src="js/06-contacto.js?v=2026121617"></script>
-<script src="js/07-efectos.js?v=2026121617"></script>
-<script src="js/08-motion.js?v=2026121617"></script>
-<script src="js/09-tarjetas-paquetes.js?v=2026121617"></script>
-<script src="js/10-videos.js?v=2026121617"></script>
-<script src="js/11-historias.js?v=2026121617"></script>
-<script src="js/13-calendario.js?v=2026121617"></script>
-<script src="js/asistente-datos.js?v=2026121617"></script>
-<script src="js/14-asistente.js?v=2026121617"></script>
-<script src="js/12-main.js?v=2026121617"></script>
+<script src="js/i18n-en.js?v=2026122201"></script>
+<script src="js/i18n.js?v=2026122201"></script>
+<script src="js/01-datos.js?v=2026122201"></script>
+<script src="js/02-router.js?v=2026122201"></script>
+<script src="js/03-home.js?v=2026122201"></script>
+<script src="js/04-paquetes.js?v=2026122201"></script>
+<script src="js/05-galeria.js?v=2026122201"></script>
+<script src="js/06-contacto.js?v=2026122201"></script>
+<script src="js/07-efectos.js?v=2026122201"></script>
+<script src="js/08-motion.js?v=2026122201"></script>
+<script src="js/09-tarjetas-paquetes.js?v=2026122201"></script>
+<script src="js/10-videos.js?v=2026122201"></script>
+<script src="js/11-historias.js?v=2026122201"></script>
+<script src="js/13-calendario.js?v=2026122201"></script>
+<script src="js/asistente-datos.js?v=2026122201"></script>
+<script src="js/14-asistente.js?v=2026122201"></script>
+<script src="js/12-main.js?v=2026122201"></script>
 </body>
 </html>

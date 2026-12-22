@@ -19,7 +19,7 @@ window.__prueba = (async () => {
     location.hash = '#/galeria'; await w(150); scrollTo(0, 0); location.hash = '#/home'; await w(300);
 
     const grupos = ['.listing-body .ed-rows', '.amenities', '.listing-body .chips', '.book-steps', '#miniPkgs', '#reviews .cards-3', '[data-view=home] .nums',
-      '.ed-cols', '.events-row', '.standards .ed-rows', '[data-view=quienes-somos] .nums', '.faq', '.contact-info'];
+      '.ed-cols', '.events-row', '.standards .ed-rows', '[data-view=quienes-somos] .nums', '.faq', '.ct-info'];
     grupos.forEach(s => ck($(s) && $(s).hasAttribute('data-fx-group'), 'grupo con efecto: ' + s));
     ck($$('[data-view=home] .split-head p.muted').every(p => p.hasAttribute('data-fx')) && $('.listing-body .lead').hasAttribute('data-fx'), 'párrafos de introducción con efecto');
     ck(!$('#contactForm [data-fx], #contactForm[data-fx], #contactForm [data-fx-group]'), 'el formulario no se anima');

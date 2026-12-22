@@ -99,8 +99,8 @@ window.__prueba = (async () => {
 
     // Ubicación
     if (innerWidth > 1024) {
-      const f = $('.form-card').getBoundingClientRect(), c = $('#calCard').getBoundingClientRect();
-      ck(c.left > f.right - 5 && c.top < f.bottom, 'en escritorio la tarjeta va a la derecha del formulario');
+      const f = $('.ct-info').getBoundingClientRect(), c = $('#calCard').getBoundingClientRect();
+      ck(c.left > f.right - 5 && c.top < f.bottom, 'en escritorio el calendario va a la derecha de la información');
     }
   } finally {
     window.fetch = original; CONTACT.endpoint = ep;

@@ -1,15 +1,40 @@
 /* =========================================================
    9. CONTACTO
    ========================================================= */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
-.form-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* Mosaico: información a la izquierda, calendario a la derecha; formulario, dirección y mapa debajo */
+.ct-ancho{width:100%;max-width:1480px;margin:0 auto;padding:0 40px}
+.ct-mosaico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:48px;padding-bottom:64px}
+.ct-mosaico .info-card{margin:0}
+.ct-info{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ct-horario,.ct-correo{grid-column:1/-1}
+.ct-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ct-cab h2{font-size:1.2rem;margin:0}
+.ct-dato{display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.ct-dato .icon-bubble{width:52px;height:52px}
+.ct-dato b{font-size:1.05rem}
+.ct-dato a:not(.btn){color:inherit;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);overflow-wrap:anywhere}
+.info-card.ct-oro{background:var(--gold);border-color:var(--gold)}
+.ct-oro a:not(.btn){border-color:var(--ink)}
+.info-card.ct-correo{flex-direction:row;justify-content:flex-start;align-items:center;background:var(--ice);border-color:var(--ice)}
+.info-card.ct-azul{background:var(--slate);border-color:var(--slate);color:var(--white)}
+.ct-azul .muted{color:var(--ice)}
+.ct-azul .btn{justify-content:center}
+.ct-mapa{grid-column:span 3;border-radius:20px;overflow:hidden;background:var(--ice)}
+.ct-mapa iframe{display:block;width:100%;height:100%;min-height:400px;border:0}
+/* En Contacto, encabezado, portada y pie van al mismo ancho que el mosaico */
+@media (min-width:601px){
+  body[data-route="contacto"] .site-header .container,body[data-route="contacto"] .page-hero .container,
+  body[data-route="contacto"] .site-footer .container{max-width:1480px;padding-left:40px;padding-right:40px}
+}
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow);grid-column:1/-1}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px}
+.field[hidden],.pasos-nav [hidden],.form-actions[hidden]{display:none}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
 .field label{font-weight:700;font-size:.9rem}
 .field label .req{color:var(--slate)}
 .field input,.field select,.field textarea{font:inherit;color:var(--ink);padding:12px 14px;border:1.5px solid var(--sky);border-radius:12px;background:var(--white);transition:border .2s,box-shadow .2s}
-.field textarea{min-height:120px;resize:vertical}
+.field textarea{min-height:84px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--slate);box-shadow:0 0 0 4px var(--ice)}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--ink);border-width:2px;background:#fff}
 .error-msg{font-size:.84rem;color:var(--ink);font-weight:600;display:none;align-items:center;gap:6px}
@@ -24,8 +49,22 @@
 .pkg-option:hover span{background:var(--ice)}
 .pkg-option input:checked + span{border:2px solid var(--slate);background:var(--ice);box-shadow:0 0 0 3px rgba(0,62,143,.18)}
 .pkg-option input:focus-visible + span{outline:3px solid var(--slate);outline-offset:2px}
+/* Pasos del formulario */
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px;padding:0}
+.pasos li{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:3px solid var(--line);font-weight:700;color:var(--ink-2)}
+.pasos li span{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--slate);font-size:.85rem}
+.pasos li[aria-current],.pasos li.hecho{border-color:var(--slate);color:var(--ink)}
+.pasos li[aria-current] span,.pasos li.hecho span{background:var(--slate);color:var(--white)}
+.pasos-pie{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pasos-nav{display:flex;gap:12px}
+.pasos-pie .form-actions{margin-top:0}
+/* El paquete se elige en las tarjetas; la lista queda para teclado y lectores de pantalla */
+.field:has(> #fPkg){position:relative}
+.field #fPkg{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+.field #fPkg:focus-visible ~ .pkg-picker{outline:3px solid var(--slate);outline-offset:4px;border-radius:12px}
+.field.invalid .pkg-option span{border-color:var(--ink)}
 .form-actions{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
-.success{display:none;text-align:left}
+.success{display:none;text-align:left;max-width:760px}
 .success.show{display:block;animation:fadeIn .4s}
 .success-icon{width:64px;height:64px;border-radius:50%;background:var(--ice);color:var(--slate);display:grid;place-items:center;margin-bottom:16px}
 .success-icon svg{width:34px;height:34px}
@@ -43,10 +82,6 @@
 .hours td:last-child{text-align:right;font-weight:600}
 .open-badge{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ice)}
 .open-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--slate)}
-.map-wrap{border-radius:20px;overflow:hidden;border:1.5px solid var(--pastel);background:var(--ice);position:relative}
-.map-wrap iframe{width:100%;height:280px;border:0;display:block}
-.map-foot{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--white)}
-.wa-btn{background:var(--slate);color:var(--white)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .send-error{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:var(--radius-sm);background:var(--ice);border-left:4px solid var(--slate);color:var(--ink);font-weight:600;font-size:.92rem}
 .send-error[hidden]{display:none}
@@ -61,3 +96,28 @@
 /* El campo de fecha abre el selector con un clic en cualquier parte */
 #fDate{cursor:pointer}
 #fDate::-webkit-calendar-picker-indicator{cursor:pointer}
+
+@media (max-width:1000px){
+  .ct-mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ct-azul,.ct-mapa{grid-column:1/-1}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .ct-ancho{padding:0 18px}
+  .ct-mosaico,.ct-info{gap:14px}
+  .ct-mosaico{padding-top:28px;padding-bottom:40px}
+  .ct-dato{padding:16px}
+  .ct-dato a:not(.btn){font-size:.88rem;white-space:nowrap}
+  .ct-correo{gap:12px}
+  .ct-mapa iframe{min-height:300px}
+  .form-card{padding:22px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .pasos{gap:6px}
+  .pasos li{font-size:.82rem;gap:6px}
+  .pasos li span{width:24px;height:24px}
+}
+@media (max-width:360px){
+  .ct-dato{padding:14px 12px}
+  .ct-dato a:not(.btn){font-size:.8rem}
+  .ct-correo .icon-bubble{width:40px;height:40px}
+}

@@ -1,24 +1,19 @@
 /* =========================================================
    CALENDARIO DE DISPONIBILIDAD
    ========================================================= */
-.contact-grid{grid-template-areas:"form cal" "form info"}
-.contact-grid > .form-card{grid-area:form}
-.contact-grid > .cal-card{grid-area:cal}
-.contact-grid > .contact-info{grid-area:info}
-
-.cal-card{background:var(--white);border:1.5px solid var(--pastel);border-radius:20px;padding:22px 22px 18px}
+.cal-card{grid-column:span 2;background:var(--white);border:1.5px solid var(--pastel);border-radius:20px;padding:30px 32px 26px}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.cal-head h2{font-size:1.2rem;margin:0}
+.cal-head h2{font-size:1.5rem;margin:0}
 .cal-nav{display:flex;align-items:center;gap:6px}
 .cal-nav span{min-width:128px;white-space:nowrap;text-align:center;font-weight:700;color:var(--ink);text-transform:capitalize;font-size:.95rem}
 .cal-nav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pastel);background:var(--white);color:var(--slate);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .cal-nav button:hover:not(:disabled){background:var(--ice)}
 .cal-nav button:disabled{opacity:.35;cursor:default}
 
-.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-dow{margin-bottom:4px}
 .cal-dow span{text-align:center;font-size:.72rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
-.cal-day{aspect-ratio:1;border:1.5px solid var(--pastel);border-radius:10px;background:var(--white);color:var(--ink);font-family:inherit;font-weight:600;font-size:.9rem;line-height:1;cursor:pointer;padding:0}
+.cal-day{aspect-ratio:1.45;border:1.5px solid var(--pastel);border-radius:10px;background:var(--white);color:var(--ink);font-family:inherit;font-weight:600;font-size:.9rem;line-height:1;cursor:pointer;padding:0}
 .cal-day:hover:not(:disabled){border-color:var(--slate);background:var(--ice)}
 .cal-day:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
 .cal-day.is-past{border-color:transparent;background:transparent;color:var(--ink-2);opacity:.45;cursor:default}
@@ -37,11 +32,10 @@
 .cal-legend .lg-selected{background:var(--slate);border-color:var(--slate)}
 .cal-note{margin:10px 0 0;font-size:.78rem;color:var(--ink-2)}
 
-@media (max-width:1024px){
-  .contact-grid{grid-template-areas:"cal" "form" "info"}
-}
 @media (max-width:560px){
   .cal-card{padding:18px 14px 14px}
+  .cal-day{aspect-ratio:1}
+  .cal-dow,.cal-grid{gap:4px}
   .cal-nav span{min-width:0;font-size:.88rem}
   .cal-head h2{font-size:1.05rem}
 }

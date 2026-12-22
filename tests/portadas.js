@@ -46,9 +46,9 @@ window.__prueba = (async () => {
   location.hash = '#/paquetes'; await w(700);
   if (!reduce) ck(parseFloat(document.querySelector('[data-view=paquetes] .page-hero').style.getPropertyValue('--sp') || 0) < 0.05, 'al volver a Paquetes, la portada está completa');
 
-  // En Contacto el formulario sigue cerca: empieza dentro de la primera pantalla
+  // En Contacto el calendario, por donde empieza la reserva, asoma en la primera pantalla
   location.hash = '#/contacto'; await w(600); await ir(0);
-  ck(document.getElementById('contactForm').getBoundingClientRect().top < innerHeight, 'en Contacto el formulario empieza dentro de la primera pantalla');
+  ck(document.getElementById('calCard').getBoundingClientRect().top < innerHeight * .75, 'en Contacto el calendario se ve en la primera pantalla');
   location.hash = '#/home';
   return { ok: fallos.length === 0, fallos };
 })();

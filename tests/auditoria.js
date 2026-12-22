@@ -37,7 +37,8 @@ window.__prueba = (async () => {
       ck(msg && msg.id && ids.includes(msg.id), 'el campo ' + id + ' anuncia su mensaje de error');
     }
     for (const [id, max] of [['fName', 100], ['fEmail', 254], ['fPhone', 30]]) ck(+document.getElementById(id).maxLength === max, 'largo máximo en ' + id);
-    const t = $('#fTerms').getBoundingClientRect();
+    irPaso(2); // la casilla está en el último paso
+    const t = $('#fTerms').getBoundingClientRect(); irPaso(0);
     ck(t.width >= 24 && t.height >= 24, 'casilla de políticas de al menos 24 px: ' + Math.round(t.width));
     // evento inválido desde la dirección
     const tipo = $('#fType'); const antes = tipo.value; tipo.value = 'no-existe';

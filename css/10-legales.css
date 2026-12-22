@@ -11,9 +11,6 @@
 
 /* Galería, contacto y franja de cierre */
 .gallery{grid-auto-flow:dense}
-.contact-info{padding:24px;border-radius:24px}
-.contact-info .info-card{border:0}
-.contact-info .map-wrap{border:0}
 .footer-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:56px 0;border-bottom:1px solid rgba(173,208,255,.35)}
 .site-footer .t-bold > span:not(.w){color:var(--gold)}
 .btn-light,.site-footer .btn-light{background:var(--white);color:var(--ink)}
@@ -25,7 +22,7 @@
 .events-row .event-type+.event-type{border-left:1px solid var(--pastel)}
 .events-row .event-type:hover{transform:none;background:var(--ice)}
 .events-row h3{overflow-wrap:anywhere;hyphens:auto}
-.field,.contact-grid > *,.form-grid > *{min-width:0}
+.field,.ct-mosaico > *,.form-grid > *{min-width:0}
 .field select{max-width:100%}
 /* Contraste */
 .band-ice .kicker,.band-ice .mp-tag,.kicker{color:var(--ink)}

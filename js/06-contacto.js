@@ -39,6 +39,7 @@ function initContact(){
   });
   F('fTerms').addEventListener('change', () => validateField('fTerms'));
 
+  initPasos();
   CAL.onChange(() => { if (F('fDate').value && CAL.isBooked(F('fDate').value)) validateField('fDate'); });
   form.addEventListener('submit', onSubmit);
   F('newRequest').addEventListener('click', () => {
@@ -46,6 +47,37 @@ function initContact(){
     F('success').classList.remove('show'); form.style.display = ''; F('sendError').hidden = true;
     location.hash = '#/contacto';
   });
+}
+
+/* Formulario por pasos: cada campo dice su paso con data-paso (0 a 2) */
+let paso = 0;
+const camposPaso = i => [...form.querySelectorAll(`[data-paso="${i}"]`)].map(c => c.querySelector('input:not([type=radio]), select, textarea').id);
+const pasoDe = id => +F(id).closest('[data-paso]').dataset.paso;
+function irPaso(i, enfocar){
+  paso = i;
+  form.querySelectorAll('[data-paso]').forEach(c => { c.hidden = +c.dataset.paso !== i; });
+  [...F('pasos').children].forEach((li, k) => {
+    li.classList.toggle('hecho', k < i);
+    k === i ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+  });
+  const ultimo = i === F('pasos').children.length - 1;
+  F('pasoAtras').hidden = i === 0; F('pasoSig').hidden = ultimo; F('formActions').hidden = !ultimo;
+  if (enfocar) F(camposPaso(i)[0]).focus({ preventScroll: true });
+}
+function avanzarPaso(){
+  const malos = camposPaso(paso).filter(id => !validateField(id));
+  malos.length ? F(malos[0]).focus() : irPaso(paso + 1, true);
+}
+function initPasos(){
+  F('pasoSig').addEventListener('click', avanzarPaso);
+  F('pasoAtras').addEventListener('click', () => irPaso(paso - 1, true));
+  /* Enter avanza al paso siguiente; en el último, envía */
+  form.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input') && !F('pasoSig').hidden){ e.preventDefault(); avanzarPaso(); }
+  });
+  form.addEventListener('reset', () => irPaso(0));
+  /* Al tocar un día del calendario se vuelve al paso de la fecha */
+  F('calGrid').addEventListener('click', e => { if (paso && e.target.closest('.cal-day:not([disabled])')) irPaso(0); });
 }
 let subioForm = false;
 function syncPkg(manual){
@@ -103,8 +135,8 @@ async function onSubmit(e){
   syncPkg();
   const ids = Object.keys(RULES);
   const results = ids.map(validateField);
-  const firstBad = ids[results.indexOf(false)];
-  if (firstBad){ F(firstBad).focus(); toast('Revisa los campos marcados.'); return; }
+  const firstBad = ids.filter((id, i) => !results[i]).sort((a, b) => pasoDe(a) - pasoDe(b))[0];
+  if (firstBad){ irPaso(pasoDe(firstBad)); F(firstBad).focus(); toast('Revisa los campos marcados.'); return; }
 
   const p = pkgById(F('fPkg').value);
   const fecha = new Date(F('fDate').value + 'T12:00:00').toLocaleDateString('es-SV', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
