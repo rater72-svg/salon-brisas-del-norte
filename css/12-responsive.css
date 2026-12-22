@@ -26,8 +26,8 @@
   .hero-ed{grid-template-columns:1fr;min-height:0}
   .hero-photos{height:380px}
   .hero-photos .hero-over{right:20px;bottom:-56px;width:130px;height:165px;border-width:6px!important}
-  .hero-caption{bottom:72px;left:20px}
-  .hero-photos .show-all{left:20px;bottom:24px}
+  .hero-caption{bottom:72px;left:24px}
+  .hero-photos .show-all{left:24px;bottom:24px}
   .hero-panel{padding:80px 24px 44px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .two-col,.mv-grid,.cards-3,.split-head{grid-template-columns:1fr}
