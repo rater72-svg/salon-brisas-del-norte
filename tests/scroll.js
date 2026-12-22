@@ -18,14 +18,14 @@ window.__prueba = (async () => {
     I18N.set('es');
     location.hash = '#/galeria'; await w(150); scrollTo(0, 0); location.hash = '#/home'; await w(300);
 
-    const grupos = ['.listing-body .ed-rows', '.amenities', '.listing-body .chips', '.book-steps', '#miniPkgs', '#reviews .cards-3', '[data-view=home] .nums',
+    const grupos = ['.listing-body .ed-rows', '.amenities', '.listing-body .chips', '.book-steps', '#miniPkgs', '#revFotos', '[data-view=home] .nums',
       '.ed-cols', '.events-row', '.standards .ed-rows', '[data-view=quienes-somos] .nums', '.faq', '.ct-info'];
     grupos.forEach(s => ck($(s) && $(s).hasAttribute('data-fx-group'), 'grupo con efecto: ' + s));
     ck($$('[data-view=home] .split-head p.muted').every(p => p.hasAttribute('data-fx')) && $('.listing-body .lead').hasAttribute('data-fx'), 'párrafos de introducción con efecto');
     ck(!$('#contactForm [data-fx], #contactForm[data-fx], #contactForm [data-fx-group]'), 'el formulario no se anima');
 
     // Antes de verse: oculto sin mover el diseño
-    const reseñas = $('#reviews .cards-3'), tarjeta = reseñas.children[0];
+    const reseñas = $('#revFotos'), tarjeta = reseñas.children[0];
     ck(tarjeta.classList.contains('fx-wait') && getComputedStyle(tarjeta).opacity === '0', 'las reseñas esperan ocultas antes de verse');
     const alto = reseñas.getBoundingClientRect().height;
 
@@ -56,7 +56,7 @@ window.__prueba = (async () => {
 
     // Volver a abrir la página repite el efecto
     location.hash = '#/home'; await w(250);
-    ck($('#reviews .cards-3').children[0].classList.contains('fx-wait') || $('#reviews .cards-3').getBoundingClientRect().top < innerHeight, 'al volver a Inicio el efecto se prepara de nuevo');
+    ck($('#revFotos').children[0].classList.contains('fx-wait') || $('#revFotos').getBoundingClientRect().top < innerHeight, 'al volver a Inicio el efecto se prepara de nuevo');
 
     // Hover sigue funcionando después
     await ver($('#miniPkgs'));
@@ -73,7 +73,7 @@ window.__prueba = (async () => {
     // Durante la intro no se gasta el efecto
     html.classList.add('intro-on');
     location.hash = '#/galeria'; await w(100); location.hash = '#/home'; await w(200);
-    const rv = $('#reviews .cards-3'); await ver(rv); await w(600);
+    const rv = $('#revFotos'); await ver(rv); await w(600);
     ck(rv.children[0].classList.contains('fx-wait'), 'con la intro encima las reseñas siguen esperando');
     html.classList.remove('intro-on'); FX.replay($('[data-view=home]'));
     ck(await hasta(() => !rv.children[0].classList.contains('fx-wait')), 'al terminar la intro las reseñas aparecen');

@@ -47,7 +47,7 @@ const FX = (() => {
   }
 
   /* Aparición al hacer scroll */
-  const GRUPOS = '.listing-body .ed-rows, .amenities, .listing-body .chips, .book-steps, #miniPkgs, #reviews .cards-3, .nums, .ed-cols, .events-row, .standards .ed-rows, .faq, .ct-info';
+  const GRUPOS = '.listing-body .ed-rows, .amenities, .listing-body .chips, .book-steps, #miniPkgs, #revFotos, .nums, .ed-cols, .events-row, .standards .ed-rows, .faq, .ct-info';
   const SUELTOS = '.split-head p.muted, .listing-body .lead, .hero-panel > .kicker, .hero-panel > p, .hero-panel > .hero-actions';
   const ioSubir = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(entries => {
     if (document.documentElement.classList.contains('intro-on')) return;

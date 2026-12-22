@@ -51,3 +51,20 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-quote]');
   if (b) goContact(b.dataset.quote);
 });
+
+/* Reseñas: una foto abierta a la vez; se abre al tocarla o al pasar el cursor */
+function initReviews(){
+  const paneles = [...document.querySelectorAll('#revFotos .rev-panel')];
+  const abrir = panel => paneles.forEach(p => {
+    const on = p === panel;
+    p.classList.toggle('on', on);
+    p.querySelector('blockquote').inert = !on;
+    p.querySelector('button').setAttribute('aria-expanded', on);
+  });
+  const conCursor = matchMedia('(hover:hover)').matches;
+  paneles.forEach(p => {
+    p.querySelector('button').addEventListener('click', () => abrir(p));
+    if (conCursor) p.addEventListener('mouseenter', () => abrir(p));
+  });
+  abrir(paneles[0]);
+}

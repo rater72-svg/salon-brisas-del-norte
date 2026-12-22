@@ -61,7 +61,8 @@ const CATS = [
 ];
 const catLabel = id => CATS.find(c => c.id === id).label;
 const NAMED = { 'about-hero':U('photo-1464822759023-fed622ff2c3b'), 'about-story':PHOTOS[0].src, 'about-team':PHOTOS[5].src, 'about-garden':PHOTOS[6].src,
-  'pkg-hero':PHOTOS[12].src, 'gal-hero':PHOTOS[11].src, 'contact-hero':PHOTOS[6].src };
+  'pkg-hero':PHOTOS[12].src, 'gal-hero':PHOTOS[11].src, 'contact-hero':PHOTOS[6].src,
+  'rev-boda':PHOTOS[6].src, 'rev-quince':PHOTOS[7].src, 'rev-empresa':PHOTOS[15].src };
 
 /* Placeholder */
 function placeholder(label){
