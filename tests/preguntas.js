@@ -15,6 +15,27 @@ window.__prueba = (async () => {
   ck(abiertas() === '0', 'también al regresar a una anterior');
   await tocar(0);
   ck(abiertas() === '', 'tocar la abierta la cierra');
+
+  // Transición: a medio camino una se pliega mientras la otra se despliega
+  await w(600); // espera a que termine de cerrarse la última
+  const alto = i => preguntas[i].offsetHeight, cerrada = alto(0);
+  await tocar(0); await w(600);
+  const abierta = alto(0), cerrada1 = alto(1);
+  ck(abierta > cerrada + 20, `abierta ocupa más que cerrada (${cerrada} → ${abierta})`);
+  preguntas[1].querySelector('summary').click();
+  let cierra = false, abre = false, saltos = 0, previo = abierta;
+  for (const t0 = performance.now(); performance.now() - t0 < 600;) {
+    await new Promise(requestAnimationFrame);
+    const a = alto(0), b = alto(1);
+    if (a > cerrada + 2 && a < abierta - 2) cierra = true;
+    if (b > cerrada1 + 2) abre = true;
+    if (a > previo + 1) saltos++;
+    previo = a;
+  }
+  ck(cierra, 'la anterior se pliega poco a poco');
+  ck(abre && !saltos, 'la nueva se despliega y el cierre no da saltos: ' + saltos);
+  ck(alto(0) === cerrada, `al terminar no queda hueco (${alto(0)} frente a ${cerrada})`);
+  await tocar(1);
   location.hash = '#/home';
   return { ok: fallos.length === 0, fallos };
 })();

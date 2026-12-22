@@ -48,4 +48,14 @@ table.compare{width:100%;border-collapse:collapse;min-width:640px;background:var
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--slate);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:10px 0 0;color:var(--ink-2)}
+.faq details p{margin:0;padding-top:10px;color:var(--ink-2)}
+/* La respuesta se despliega al abrir y se pliega al cerrar, también cuando se cierra por abrir otra */
+@media (prefers-reduced-motion:no-preference){
+  .faq details::details-content{display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .45s var(--ease),content-visibility .45s allow-discrete}
+  .faq details[open]::details-content{grid-template-rows:1fr}
+  .faq details p{min-height:0;overflow:hidden;padding-top:0;opacity:0;transform:translateY(-8px);
+    transition:padding-top .45s var(--ease),opacity .3s ease,transform .45s var(--ease)}
+  .faq details[open] p{padding-top:10px;opacity:1;transform:none}
+  .faq summary::after{transition:transform .45s var(--ease)}
+}
